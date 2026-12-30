@@ -5,18 +5,20 @@ import { openSupportEmail } from '@/features/support/services/supportMail';
 
 // A readable long-form page: title card, intro, then numbered sections made of paragraphs and
 // bullet lists (see content/terms.js and content/privacy.js). Public on the web, so the same
-// page is reachable without logging in (store listing, footer links). From 1024 px a contents
-// list sits beside the text, which keeps a readable line length.
+// page is reachable without logging in (store listing, footer links).
+// Layout: one column on a phone; from 1024 px a contents list on the left; from 1280 px the
+// title card and the "write to us" card move to a right column. The text keeps a readable
+// line length (52rem at most) at every width.
 const sectionId = index => `section-${index + 1}`;
 
 export default function LegalDocument({ doc, icon }) {
   return (
     <article className="app-page pb-8">
       <ScreenHeader title={doc.title} />
-      <div className="px-4 lg:grid lg:grid-cols-[16rem_minmax(0,52rem)] lg:gap-10">
+      <div className="px-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 xl:grid-cols-[15rem_minmax(0,52rem)_16rem]">
         <nav
           aria-label="Contents"
-          className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto lg:block">
+          className="sticky top-20 hidden max-h-[calc(100dvh-6rem)] self-start overflow-y-auto lg:row-span-3 lg:block">
           <p className="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">
             Contents
           </p>
@@ -33,20 +35,22 @@ export default function LegalDocument({ doc, icon }) {
           </ol>
         </nav>
 
-        <div>
-          <div className="flex items-center rounded-2xl bg-white p-3 shadow-sm">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50">
-              <AppIcon name={icon} size={20} color="#2563eb" />
-            </span>
-            <div className="ml-3 flex-1">
-              <p className="text-sm font-bold text-slate-900">{doc.title}</p>
-              <p className="text-[11px] text-slate-500">
-                Last updated {LEGAL_LAST_UPDATED}
-              </p>
-            </div>
+        <div className="flex items-center rounded-2xl bg-white p-3 shadow-sm lg:col-start-2 xl:col-start-3 xl:row-start-1 xl:self-start">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50">
+            <AppIcon name={icon} size={20} color="#2563eb" />
+          </span>
+          <div className="ml-3 flex-1">
+            <p className="text-sm font-bold text-slate-900">{doc.title}</p>
+            <p className="text-[11px] text-slate-500">
+              Last updated {LEGAL_LAST_UPDATED}
+            </p>
           </div>
+        </div>
 
-          <p className="mt-4 text-sm leading-6 text-slate-700">{doc.intro}</p>
+        <div className="lg:col-start-2 xl:row-span-3 xl:row-start-1">
+          <p className="mt-4 text-sm leading-6 text-slate-700 xl:mt-0">
+            {doc.intro}
+          </p>
 
           {doc.sections.map((section, index) => (
             <section
@@ -84,27 +88,27 @@ export default function LegalDocument({ doc, icon }) {
               ) : null}
             </section>
           ))}
-
-          <button
-            type="button"
-            onClick={() =>
-              openSupportEmail({ subject: `Question about: ${doc.title}` })
-            }
-            className="mt-7 flex w-full items-center rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50">
-              <AppIcon name="mail" size={16} color="#2563eb" />
-            </span>
-            <span className="ml-3 flex-1">
-              <span className="block text-sm font-semibold text-slate-900">
-                Questions? Write to us
-              </span>
-              <span className="block text-[11px] text-slate-500">
-                {SUPPORT.email}
-              </span>
-            </span>
-            <AppIcon name="chevron-right" size={16} color="#94a3b8" />
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() =>
+            openSupportEmail({ subject: `Question about: ${doc.title}` })
+          }
+          className="mt-7 flex w-full items-center self-start rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50 lg:col-start-2 xl:col-start-3 xl:row-start-2 xl:mt-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50">
+            <AppIcon name="mail" size={16} color="#2563eb" />
+          </span>
+          <span className="ml-3 flex-1">
+            <span className="block text-sm font-semibold text-slate-900">
+              Questions? Write to us
+            </span>
+            <span className="block text-[11px] text-slate-500">
+              {SUPPORT.email}
+            </span>
+          </span>
+          <AppIcon name="chevron-right" size={16} color="#94a3b8" />
+        </button>
       </div>
     </article>
   );
