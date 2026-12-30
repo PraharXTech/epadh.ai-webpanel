@@ -9,12 +9,14 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export const uploadOmrSheet = async ({ sheet, testId }) => {
   if (!USE_MOCK_API) {
+    // Web change from mobile: a browser FormData takes the Blob / File itself, not a
+    // `{ uri, name, type }` object (the web pickers keep it as `blob` / `file`).
     const form = new FormData();
-    form.append('sheet', {
-      uri: sheet.uri,
-      name: sheet.kind === 'pdf' ? sheet.name : 'omr-sheet.jpg',
-      type: sheet.kind === 'pdf' ? 'application/pdf' : 'image/jpeg',
-    });
+    form.append(
+      'sheet',
+      sheet.kind === 'pdf' ? sheet.file : sheet.blob,
+      sheet.kind === 'pdf' ? sheet.name : 'omr-sheet.jpg',
+    );
     if (testId) {
       form.append('testId', testId);
     }

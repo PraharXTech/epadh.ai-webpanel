@@ -16,9 +16,9 @@ import {
 } from '../store/settingsSlice';
 import { stepTime, TIME_STEP_MINUTES } from '../utils/reminders';
 
-// What the Settings screen needs for reminders. Turning one on asks the phone for
+// What the Settings screen needs for reminders. Turning one on asks the browser for
 // permission first (in a way the student can follow); if it is refused the switch
-// stays off and the alert offers the phone's notification settings.
+// stays off and the alert says how to allow notifications.
 export default function useReminderSettings() {
   const dispatch = useDispatch();
   const t = useT();
@@ -37,18 +37,15 @@ export default function useReminderSettings() {
     }
     dispatch(setNotificationPermission(status));
     if (status !== 'granted') {
+      // Web change from mobile: a page cannot open the browser's settings, so the alert
+      // only says where the switch is (one OK, which the web shows as a toast).
       showAlert(
         t('settings.permissionTitle'),
         t('settings.permissionBody'),
-        [
-          {
-            text: t('settings.openSettings'),
-            onPress: () => openNotificationSettings().catch(() => {}),
-          },
-          { text: t('common.cancel'), style: 'cancel' },
-        ],
+        null,
         { tone: 'warning', icon: 'bell' },
       );
+      openNotificationSettings().catch(() => {});
       return false;
     }
     return true;
@@ -73,5 +70,8 @@ export default function useReminderSettings() {
           stepTime(reminders.study, direction * TIME_STEP_MINUTES),
         ),
       ),
+    // Web addition: the page has a time input, so any minute can be set directly.
+    setStudyTime: ({ hour, minute }) =>
+      dispatch(updateStudyReminder({ hour, minute })),
   };
 }

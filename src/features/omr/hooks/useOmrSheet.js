@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { pickPdf } from '@/services/media/documentPicker';
+import { pdfFromFile, pickPdf } from '@/services/media/documentPicker';
 import {
   captureOmrSheet,
   pickOmrSheet,
   pickerErrorMessage,
+  processImageFile,
 } from '@/services/media/photoPicker';
 import { showAlert } from '@/services/alerts/alertStore';
 import { ensureOnline } from '@/services/network/ensureOnline';
@@ -46,6 +47,32 @@ export default function useOmrSheet() {
     }
   };
 
+  // Web addition: a file dropped on the page. A PDF is checked like a picked one, an image
+  // goes through the same crop and shrink as a picked photo.
+  const dropFile = async file => {
+    if (!file || uploading) {
+      return;
+    }
+    if (file.type === 'application/pdf') {
+      const pdf = pdfFromFile(file);
+      const problem = pdfProblem(pdf);
+      if (problem) {
+        warn(problem);
+      } else {
+        setSheet(pdfSheet(pdf));
+      }
+      return;
+    }
+    try {
+      const image = await processImageFile(file, 'omr');
+      if (image) {
+        setSheet(imageSheet(image));
+      }
+    } catch (e) {
+      warn(pickerErrorMessage(e));
+    }
+  };
+
   const clear = () => setSheet(null);
 
   // Resolves to the upload result, or null when offline / failed (the student has
@@ -67,5 +94,5 @@ export default function useOmrSheet() {
     }
   };
 
-  return { sheet, uploading, choose, clear, scan };
+  return { sheet, uploading, choose, dropFile, clear, scan };
 }

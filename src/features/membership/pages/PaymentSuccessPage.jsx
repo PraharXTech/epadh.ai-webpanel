@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, useNavigate } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
@@ -56,8 +57,11 @@ export default function PaymentSuccessPage() {
   const { receipt } = useSelector(selectCheckout);
   const plan = useSelector(selectPlans).find(p => p.id === receipt?.planId);
 
+  const [leaving, setLeaving] = useState(false);
+
   const done = () => {
-    // Navigate first: with the receipt cleared this page would send itself to Membership.
+    // `leaving` keeps the page from sending itself to Membership once the receipt is cleared.
+    setLeaving(true);
     navigate(PATHS.home, { replace: true });
     dispatch(clearCheckout());
   };
@@ -73,7 +77,7 @@ export default function PaymentSuccessPage() {
   };
 
   if (!receipt) {
-    return <Navigate to={PATHS.membership} replace />;
+    return leaving ? null : <Navigate to={PATHS.membership} replace />;
   }
 
   return (

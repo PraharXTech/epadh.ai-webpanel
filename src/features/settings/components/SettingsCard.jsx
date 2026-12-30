@@ -1,0 +1,182 @@
+import { useId } from 'react';
+import { Link } from 'react-router-dom';
+import AppIcon from '@/components/common/AppIcon';
+
+// A titled white card of rows (same look as the Profile menus).
+export function SettingsCard({ title, children }) {
+  return (
+    <section>
+      <h2 className="mb-1.5 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+        {title}
+      </h2>
+      <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+const RowBody = ({ icon, label, hint, labelId }) => (
+  <>
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50">
+      <AppIcon name={icon} size={16} color="#2563eb" />
+    </span>
+    <span className="ml-3 min-w-0 flex-1">
+      <span id={labelId} className="block text-sm font-semibold text-slate-900">
+        {label}
+      </span>
+      {hint ? (
+        <span className="block text-[11px] text-slate-500">{hint}</span>
+      ) : null}
+    </span>
+  </>
+);
+
+// One row: icon, label, optional hint, and whatever goes on the right (`right`). With `to`
+// the row is a link, with `onPress` a button. `first` drops the divider above it.
+// `labelId` lets the control on the right be named by the row's label.
+export function SettingsRow({
+  icon,
+  label,
+  hint,
+  right,
+  onPress,
+  to,
+  first = false,
+  labelId,
+}) {
+  const style = `flex w-full items-center px-3 py-2.5 text-left ${
+    first ? '' : 'border-t border-slate-100'
+  }`;
+  const body = (
+    <RowBody icon={icon} label={label} hint={hint} labelId={labelId} />
+  );
+  if (to) {
+    return (
+      <Link to={to} className={`${style} hover:bg-slate-50`}>
+        {body}
+        <AppIcon name="chevron-right" size={16} color="#94a3b8" />
+      </Link>
+    );
+  }
+  if (onPress) {
+    return (
+      <button
+        type="button"
+        onClick={onPress}
+        className={`${style} hover:bg-slate-50`}>
+        {body}
+        {right}
+      </button>
+    );
+  }
+  return (
+    <div className={style}>
+      {body}
+      {right}
+    </div>
+  );
+}
+
+// The whole row is the switch (role="switch"), as on mobile where the row toggles too.
+export function SwitchRow({ value, onValueChange, first = false, ...row }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={Boolean(value)}
+      onClick={() => onValueChange(!value)}
+      className={`flex w-full items-center px-3 py-2.5 text-left hover:bg-slate-50 ${
+        first ? '' : 'border-t border-slate-100'
+      }`}>
+      <RowBody {...row} />
+      <span
+        aria-hidden="true"
+        className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${
+          value ? 'bg-blue-600' : 'bg-slate-300'
+        }`}>
+        <span
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${
+            value ? 'left-[18px]' : 'left-0.5'
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
+const Step = ({ icon, label, onPress, disabled }) => (
+  <button
+    type="button"
+    onClick={onPress}
+    disabled={disabled}
+    aria-label={label}
+    className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40">
+    <AppIcon name={icon} size={16} color="#2563eb" />
+  </button>
+);
+
+// "− value +" control for the right side of a row.
+export function Stepper({
+  value,
+  onLower,
+  onRaise,
+  lowerLabel,
+  raiseLabel,
+  lowerDisabled,
+  raiseDisabled,
+}) {
+  return (
+    <span className="flex items-center">
+      <Step
+        icon="minus"
+        label={lowerLabel}
+        onPress={onLower}
+        disabled={lowerDisabled}
+      />
+      <span
+        aria-live="polite"
+        className="mx-2 min-w-[56px] text-center text-sm font-extrabold text-slate-900">
+        {value}
+      </span>
+      <Step
+        icon="plus"
+        label={raiseLabel}
+        onPress={onRaise}
+        disabled={raiseDisabled}
+      />
+    </span>
+  );
+}
+
+// Pick one of a few options. `options`: [{ id, label }]. A radio group for screen readers.
+export function Segmented({ options, value, onChange, label }) {
+  const name = useId();
+  return (
+    <span
+      role="radiogroup"
+      aria-label={label}
+      className="flex rounded-full bg-slate-100 p-0.5">
+      {options.map(option => {
+        const active = option.id === value;
+        return (
+          <label
+            key={option.id}
+            className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-300 ${
+              active ? 'bg-blue-600 text-white' : 'text-slate-600'
+            }`}>
+            <input
+              type="radio"
+              name={name}
+              value={option.id}
+              checked={active}
+              onChange={() => onChange(option.id)}
+              className="sr-only"
+            />
+            {option.label}
+          </label>
+        );
+      })}
+    </span>
+  );
+}

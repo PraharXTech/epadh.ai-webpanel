@@ -167,3 +167,22 @@
     animation: none;
   }
 }
+
+/* OMR scanner: the line that sweeps over the sheet while it is being checked. */
+@keyframes omr-sweep {
+  from {
+    top: 0;
+  }
+  to {
+    top: calc(100% - 56px);
+  }
+}
+.omr-scan-line {
+  animation: omr-sweep 1.3s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .omr-scan-line {
+    animation: none;
+    top: calc(50% - 28px);
+  }
+}

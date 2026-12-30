@@ -10,7 +10,7 @@ import {
   selectSyllabusTree,
 } from '@/store/selectors/syllabusSelectors';
 import { selectEntitlements } from '@/store/selectors/userSelectors';
-import { dayKey } from '@/utils/date';
+import useToday from '@/hooks/useToday';
 import { regeneratePlan, setPlan } from './store/planSlice';
 import {
   buildDailyPlan,
@@ -36,7 +36,9 @@ export default function usePlan() {
 
   const pro = hasFeature(entitlements, 'studyPlanner');
   const topics = useMemo(() => planTopics(tree), [tree]);
-  const today = dayKey();
+  // Web change from mobile: useToday() instead of dayKey(), so a page left open overnight
+  // moves to the new day's plan (and the render stays pure: no clock read in it).
+  const today = useToday();
   const generatedBy = pro ? 'ai' : 'rules';
 
   useEffect(() => {
@@ -64,7 +66,8 @@ export default function usePlan() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan.day, plan.generatedBy, plan.version, today, generatedBy, topics]);
 
-  const now = Date.now();
+  // Start of today: all isTaskDone needs from the clock.
+  const now = new Date(`${today}T00:00:00`).getTime();
   const tasks = plan.tasks.map(task => ({
     ...task,
     done: isTaskDone(task, {

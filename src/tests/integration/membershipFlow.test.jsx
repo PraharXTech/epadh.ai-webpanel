@@ -231,7 +231,7 @@ describe('membership and payments', () => {
     });
 
     it('does not leave the checkout and processing pages in the history', async () => {
-      const { router } = at('/membership/checkout/pro-monthly');
+      const { router } = at('/membership', '/membership/checkout/pro-monthly');
       await waitFor(
         () => expect(where(router)).toBe('/membership/success'),
         SLOW,
@@ -280,12 +280,13 @@ describe('membership and payments', () => {
       });
       return checkout().orderId;
     };
+    // start away from Membership: it would pick up the saved pending order on its own
     const processing = (state, router) =>
       router.navigate('/membership/processing', { state });
 
     it('a cancelled payment leaves the student on Free and offers to try again', async () => {
       const orderId = await begin('pro-monthly');
-      const { router } = at('/membership');
+      const { router } = at('/elsewhere');
       await act(async () =>
         processing(
           { planId: 'pro-monthly', orderId, outcome: 'cancelled' },
@@ -309,7 +310,7 @@ describe('membership and payments', () => {
 
     it('Cancel in the failure dialog goes back to Membership', async () => {
       const orderId = await begin('pro-monthly');
-      const { router } = at('/membership');
+      const { router } = at('/elsewhere');
       await act(async () =>
         processing(
           { planId: 'pro-monthly', orderId, outcome: 'failed' },
@@ -333,7 +334,7 @@ describe('membership and payments', () => {
       { timeout: 20000 },
       async () => {
         const orderId = await begin('pro-monthly');
-        const { router } = at('/membership');
+        const { router } = at('/elsewhere');
         await act(async () =>
           processing(
             { planId: 'pro-monthly', orderId, outcome: 'pending' },
@@ -353,7 +354,7 @@ describe('membership and payments', () => {
 
     it('holds the student on the page while the payment is being confirmed', async () => {
       const orderId = await begin('pro-monthly');
-      const { router } = at('/membership');
+      const { router } = at('/elsewhere');
       await act(async () =>
         processing(
           { planId: 'pro-monthly', orderId, outcome: 'success' },
@@ -364,7 +365,7 @@ describe('membership and payments', () => {
       await act(async () => router.navigate('/membership'));
       expect(where(router)).toBe('/membership/processing');
       expect(
-        await screen.findByText(/confirming your payment/i),
+        await screen.findByText(/We are confirming your payment/),
       ).toBeInTheDocument();
 
       const event = new Event('beforeunload', { cancelable: true });
@@ -398,7 +399,7 @@ describe('membership and payments', () => {
       });
       expect(store.getState().membership.history).toHaveLength(1);
       // the reload keeps router state, but the pending order is gone
-      const { router } = at('/membership');
+      const { router } = at('/elsewhere');
       await act(async () =>
         processing(
           { planId: 'pro-monthly', orderId, outcome: 'success' },

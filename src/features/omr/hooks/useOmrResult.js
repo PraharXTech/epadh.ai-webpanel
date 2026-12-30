@@ -11,20 +11,24 @@ import { summarizeResult } from '../utils/omrResult';
 // Loads the graded sheet and its leaderboard, and files the scan in the history list.
 // The result is what the student came for, so a leaderboard that fails to load only
 // blanks that tab instead of the whole screen.
+// Web change from mobile (lint, same behaviour): instead of setting 'loading' at the start of
+// every load, the state remembers which load it belongs to (`key`); while that is not the
+// current one the hook reports 'loading' and keeps the last result on screen.
 export default function useOmrResult(scanId) {
   const dispatch = useDispatch();
   const studentName = useSelector(selectProfile)?.name;
+  const [attempt, setAttempt] = useState(0);
+  const key = `${scanId}|${studentName ?? ''}|${attempt}`;
   const [state, setState] = useState({
+    key: null,
     status: 'loading', // loading | ready | error
     result: null,
     leaderboard: null,
     leaderboardFailed: false,
   });
-  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    setState(prev => ({ ...prev, status: 'loading' }));
 
     Promise.allSettled([
       fetchOmrResult({ scanId, studentName }),
@@ -35,6 +39,7 @@ export default function useOmrResult(scanId) {
       }
       if (result.status === 'rejected') {
         setState({
+          key,
           status: 'error',
           result: null,
           leaderboard: null,
@@ -44,6 +49,7 @@ export default function useOmrResult(scanId) {
       }
       dispatch(recordScan(summarizeResult(result.value)));
       setState({
+        key,
         status: 'ready',
         result: result.value,
         leaderboard:
@@ -55,8 +61,13 @@ export default function useOmrResult(scanId) {
     return () => {
       cancelled = true;
     };
-  }, [scanId, studentName, attempt, dispatch]);
+  }, [key, scanId, studentName, dispatch]);
 
   const reload = useCallback(() => setAttempt(n => n + 1), []);
-  return { ...state, reload };
+  const { key: loadedKey, ...rest } = state;
+  return {
+    ...rest,
+    status: loadedKey === key ? state.status : 'loading',
+    reload,
+  };
 }

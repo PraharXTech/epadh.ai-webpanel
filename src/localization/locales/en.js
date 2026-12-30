@@ -18,8 +18,11 @@ export default {
   'settings.streakReminderHint': 'At 8 pm, only if you have not studied today',
   'settings.permissionTitle': 'Notifications are off',
   'settings.permissionBody':
-    'Allow notifications for epadh.ai in your phone settings to get reminders.',
-  'settings.openSettings': 'Open settings',
+    'Allow notifications for this site in your browser to get reminders: click the lock icon next to the address, then Notifications.',
+  'settings.openSettings': 'OK',
+  'settings.inTabNote':
+    'Reminders arrive while epadh.ai is open in a browser tab (it can be in the background).',
+  'settings.notSupported': 'This browser cannot show notifications.',
 
   'settings.voice': 'Voice',
   'settings.readAloud': 'Read AI replies aloud',

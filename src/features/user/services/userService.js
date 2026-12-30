@@ -3,6 +3,7 @@
 //   selectExams -> PUT /me/exams  { examIds } (the exams the student prepares for; all come from the admin's exam list)
 import { apiClient } from '@/api/client';
 import { USE_MOCK_API } from '@/config/env';
+import { recallImage } from '@/services/media/imageRegistry';
 
 const delay = (ms = 400) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -53,8 +54,11 @@ export const saveAvatar = async uri => {
       await apiClient.delete('/me/avatar');
       return { avatarUrl: null };
     }
+    // Web change from mobile: a browser FormData takes the image itself. `uri` is the small
+    // data: URL the page keeps; the full-size crop is still in memory right after picking.
+    const image = recallImage(uri) ?? (await (await fetch(uri)).blob());
     const form = new FormData();
-    form.append('avatar', { uri, name: 'avatar.jpg', type: 'image/jpeg' });
+    form.append('avatar', image, 'avatar.jpg');
     const { data } = await apiClient.post('/me/avatar', form, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });

@@ -6,6 +6,7 @@ import BottomBar from '@/components/layout/BottomBar';
 import Sidebar from '@/components/layout/Sidebar';
 import TopBar from '@/components/layout/TopBar';
 import { fetchNotifications } from '@/features/notifications/store/notificationsSlice';
+import useReminderSync from '@/features/settings/hooks/useReminderSync';
 import useEntitlementRefresh from '@/hooks/useEntitlementRefresh';
 import useReconnectSync from '@/hooks/useReconnectSync';
 
@@ -20,6 +21,9 @@ export default function AppLayout() {
 
   // A plan bought elsewhere, or one that expired, is picked up when the student returns to the tab.
   useEntitlementRefresh();
+
+  // Study and streak reminders follow the Settings switches (in-tab until Web Push exists).
+  useReminderSync();
 
   // So the bell shows what is waiting without opening the list first.
   useEffect(() => {

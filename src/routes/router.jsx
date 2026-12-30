@@ -30,17 +30,28 @@ import MockTestsPage from '@/features/mock/pages/MockTestsPage';
 import PyqPapersPage from '@/features/pyq/pages/PyqPapersPage';
 import PyqViewerPage from '@/features/pyq/pages/PyqViewerPage';
 import TestsPage from '@/features/tests/pages/TestsPage';
+import PerformancePage from '@/features/analytics/pages/PerformancePage';
+import WeakTopicsPage from '@/features/analytics/pages/WeakTopicsPage';
+import HistoryPage from '@/features/history/pages/HistoryPage';
+import StudyPlanPage from '@/features/plan/pages/StudyPlanPage';
+import OmrHistoryPage from '@/features/omr/pages/OmrHistoryPage';
+import OmrResultPage from '@/features/omr/pages/OmrResultPage';
+import OmrScanPage from '@/features/omr/pages/OmrScanPage';
+import DeleteAccountPage from '@/features/profile/pages/DeleteAccountPage';
+import EditProfilePage from '@/features/profile/pages/EditProfilePage';
+import ProfilePage from '@/features/profile/pages/ProfilePage';
+import SettingsPage from '@/features/settings/pages/SettingsPage';
+import HelpSupportPage from '@/features/support/pages/HelpSupportPage';
+import NotificationsPage from '@/features/notifications/pages/NotificationsPage';
+import PrivacyPage from '@/features/legal/pages/PrivacyPage';
+import TermsPage from '@/features/legal/pages/TermsPage';
 import NotFoundPage from '@/pages/public/NotFoundPage';
-import PlaceholderPage from '@/pages/PlaceholderPage';
 import { OnboardingOnly, PublicOnly, RequireAuth, RequireExam } from './guards';
 import { PATHS, PATTERNS } from './routePaths';
 
-// Every route from plan.md section 4. Pages not ported yet render <PlaceholderPage/>;
-// when a phase lands, swap its `ph(...)` for the real page (use React.lazy for code
-// splitting). Keep this file the only place that knows which layout a page uses.
-const ph = (title, mobile, phase) => (
-  <PlaceholderPage title={title} mobile={mobile} phase={phase} />
-);
+// Every route from plan.md section 4; every mobile screen now has its page (W10–W12 landed
+// the last ones). Use React.lazy for code splitting (W13). Keep this file the only place
+// that knows which layout a page uses.
 
 // Dev-only component gallery. `import.meta.env.DEV` is replaced at build time, so the page
 // and its imports are dropped from production bundles.
@@ -67,14 +78,8 @@ export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
     children: [
-      {
-        path: PATHS.terms,
-        element: ph('Terms of Service', 'TermsScreen', 'W12'),
-      },
-      {
-        path: PATHS.privacy,
-        element: ph('Privacy Policy', 'PrivacyScreen', 'W12'),
-      },
+      { path: PATHS.terms, element: <TermsPage /> },
+      { path: PATHS.privacy, element: <PrivacyPage /> },
     ],
   },
 
@@ -127,56 +132,56 @@ export const router = createBrowserRouter([
               { path: PATHS.pyq, element: <PyqPapersPage /> },
               {
                 path: PATHS.omr,
-                element: ph('OMR scanner', 'OmrScanScreen', 'W11'),
+                element: <OmrScanPage />,
               },
               {
                 path: PATTERNS.omrResult,
-                element: ph('OMR result', 'OmrResultScreen', 'W11'),
+                element: <OmrResultPage />,
               },
               {
                 path: PATHS.omrHistory,
-                element: ph('OMR history', 'OmrHistoryScreen', 'W11'),
+                element: <OmrHistoryPage />,
               },
               {
                 path: PATHS.history,
-                element: ph('History', 'HistoryScreen', 'W10'),
+                element: <HistoryPage />,
               },
               {
                 path: PATHS.plan,
-                element: ph('Study plan', 'StudyPlanScreen', 'W10'),
+                element: <StudyPlanPage />,
               },
               {
                 path: PATHS.performance,
-                element: ph('Performance', 'PerformanceScreen', 'W10'),
+                element: <PerformancePage />,
               },
               {
                 path: PATHS.weakTopics,
-                element: ph('Weak topics', 'WeakTopicsScreen', 'W10'),
+                element: <WeakTopicsPage />,
               },
               { path: PATHS.streak, element: <StreakPage /> },
               {
                 path: PATHS.profile,
-                element: ph('Profile', 'ProfileScreen', 'W12'),
+                element: <ProfilePage />,
               },
               {
                 path: PATHS.profileEdit,
-                element: ph('Edit profile', 'EditProfileScreen', 'W12'),
+                element: <EditProfilePage />,
               },
               {
                 path: PATHS.profileDelete,
-                element: ph('Delete account', 'DeleteAccountScreen', 'W12'),
+                element: <DeleteAccountPage />,
               },
               {
                 path: PATHS.settings,
-                element: ph('Settings', 'SettingsScreen', 'W12'),
+                element: <SettingsPage />,
               },
               {
                 path: PATHS.help,
-                element: ph('Help & support', 'HelpSupportScreen', 'W12'),
+                element: <HelpSupportPage />,
               },
               {
                 path: PATHS.notifications,
-                element: ph('Notifications', 'NotificationsScreen', 'W12'),
+                element: <NotificationsPage />,
               },
               { path: PATHS.membership, element: <MembershipPage /> },
               { path: PATTERNS.checkout, element: <CheckoutPage /> },
