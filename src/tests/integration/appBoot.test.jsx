@@ -29,7 +29,7 @@ describe('app boot', () => {
     expect(
       await screen.findByRole(
         'heading',
-        { name: 'Terms of Service' },
+        { name: 'Terms & Conditions', level: 1 },
         { timeout: 4000 },
       ),
     ).toBeInTheDocument();

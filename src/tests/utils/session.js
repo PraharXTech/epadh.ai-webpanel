@@ -5,7 +5,7 @@ import { store } from '@/store';
 //   setPlan('pro')    setPlan('free')    setPlan('pro', { validTill: '2099-01-01T00:00:00Z' })
 export const setPlan = (
   plan,
-  { features = {}, validTill = null, profile } = {},
+  { features = {}, validTill = null, profile, limits = {} } = {},
 ) =>
   store.dispatch({
     type: fetchMe.fulfilled.type,
@@ -16,7 +16,7 @@ export const setPlan = (
         mobile: '9876543210',
       },
       selectedExamId: 'pet',
-      entitlements: { plan, validTill, features },
+      entitlements: { plan, validTill, features, ...limits },
     },
   });
 

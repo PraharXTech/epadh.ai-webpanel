@@ -116,7 +116,12 @@ beforeEach(() => {
     store.dispatch({
       type: fetchMe.fulfilled.type,
       payload: {
-        profile: { id: 'u1', name: 'Asha', mobile: '9876543210', email: 'a@x.in' },
+        profile: {
+          id: 'u1',
+          name: 'Asha',
+          mobile: '9876543210',
+          email: 'a@x.in',
+        },
         selectedExamId: 'pet',
         entitlements: { plan: 'free', validTill: null, features: {} },
       },
@@ -170,7 +175,10 @@ describe('payment flow with the real API', () => {
         razorpay_signature: 'sig_abc',
       }),
     );
-    await waitFor(() => expect(where(router)).toBe('/membership/success'), SLOW);
+    await waitFor(
+      () => expect(where(router)).toBe('/membership/success'),
+      SLOW,
+    );
 
     expect(verifyCalls()).toEqual([
       [
@@ -202,8 +210,12 @@ describe('payment flow with the real API', () => {
     expect(selectEntitlements(store.getState()).plan).toBe('free');
     expect(store.getState().membership.pendingOrder).toBeNull();
 
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Try again' }));
-    await waitFor(() => expect(where(router)).toBe('/membership/checkout/pro-monthly'));
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Try again' }),
+    );
+    await waitFor(() =>
+      expect(where(router)).toBe('/membership/checkout/pro-monthly'),
+    );
     await waitFor(() => expect(razorpay.instances.length).toBe(2), SLOW); // a fresh window
   });
 
@@ -216,7 +228,9 @@ describe('payment flow with the real API', () => {
         error: { description: 'Your bank declined the payment' },
       }),
     );
-    expect(await screen.findByText('Your bank declined the payment')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Your bank declined the payment'),
+    ).toBeInTheDocument();
     expect(where(router)).toBe('/membership/checkout/pro-monthly');
   });
 
@@ -235,7 +249,11 @@ describe('payment flow with the real API', () => {
         razorpay_signature: 'bad',
       }),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'Payment failed' }, SLOW);
+    const dialog = await screen.findByRole(
+      'dialog',
+      { name: 'Payment failed' },
+      SLOW,
+    );
     expect(dialog).toHaveTextContent(/Request failed|Signature mismatch/);
     expect(selectEntitlements(store.getState()).plan).toBe('free');
   });
@@ -318,7 +336,9 @@ describe('plan refresh when the tab is shown again', () => {
     act(() => showTab('hidden'));
     act(() => showTab('visible'));
     await waitFor(() => expect(meCalls()).toBe(1));
-    await waitFor(() => expect(selectEntitlements(store.getState()).plan).toBe('pro'));
+    await waitFor(() =>
+      expect(selectEntitlements(store.getState()).plan).toBe('pro'),
+    );
   });
 
   it('asks at most once a minute', async () => {
@@ -334,7 +354,10 @@ describe('plan refresh when the tab is shown again', () => {
 
   it('does not ask while a payment is being confirmed', async () => {
     act(() => {
-      store.dispatch({ type: 'membership/startCheckout/pending', meta: { arg: 'pro-monthly', requestId: 'r' } });
+      store.dispatch({
+        type: 'membership/startCheckout/pending',
+        meta: { arg: 'pro-monthly', requestId: 'r' },
+      });
     });
     mountProbe();
     await farFuture();

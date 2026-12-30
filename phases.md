@@ -215,7 +215,7 @@ Ports mobile Phase 1. Mobile status was "done except FCM"; web does the same and
 - [x] Session bootstrap: `bootstrapSession` thunk copied (tested by the ported `session.test.js`). The refresh-once-on-401 logic is the copied API client; no web test exercises it yet
 - [x] Route flow: no token → `/login`; no exam → `/onboarding/exam`; else the app. The page the student wanted is remembered (`location.state.from`) and used after login. Tested: guards, the remembered link, and the whole login → OTP → exam → Home journey
 - [x] Exam selection: searchable list, multi-exam as on mobile, first-run page with a **Log out** link (new, for a wrong account), "change exams" page at `/exams/select`
-- [ ] Change exams **from Profile** (the page exists; the Profile link arrives with W12)
+- [x] Change exams **from Profile** (the "Manage exams" link on the Profile exam card, added in W12)
 - [x] Logout: best-effort `POST /auth/logout` to revoke the session (new on web, mobile never did this), then tokens cleared, every slice reset on `auth/logout`, other tabs follow
 - [x] Google sign-in: three modes (mock button in mock mode; Google's own button when `VITE_GOOGLE_CLIENT_ID` is set; disabled with a note when it is not). **Not tested against real Google**: the real mode is unit-tested with a stubbed `window.google`, and the backend endpoint `POST /auth/google { idToken }` is a new contract to agree with PraharX
 - [x] Port: `session.test.js`, `validation.test.js`, `multiExam.test.js` (all in W1) and `examSelection*.test.jsx` → `tests/integration/examSelection.test.jsx` + `authFlow.test.jsx`
@@ -652,17 +652,17 @@ Mobile files for this phase:
 
 ---
 
-## W10 — Analytics, weak topics, study plan and history (5–6 days)
+## W10 — Analytics, weak topics, study plan and history (5–6 days) — **done**, see notes at the end of this section
 
 Ports mobile Phase 8. Numbers are computed on the device from saved histories (`analytics/utils/performance.js`) until the server provides them.
 
-- [ ] `/performance`: tests taken, answered, accuracy, average score, syllabus %, study time, 7-day bars, 7 / 30 / all filter; Free = summary, Pro = subject accuracy + strong topics (teaser)
-- [ ] `/weak-topics` (Pro): ≥ 5 answered and < 60 % accuracy, lowest first, trend arrow, Revise / Practice / Ask actions, empty state; Home card shows top 3
-- [ ] `/plan`: Free basic rule-based day; Pro planner (weak topics first, two study topics, Today / This week, Regenerate); the plan is kept so it does not reshuffle; tasks tick off from real activity and link to their page
-- [ ] `/history`: MCQ Practice, Mock Tests and OMR tabs, date filter, subject filter on practice, paging 15 at a time, reopen stored results (kept for latest 20 practice / 10 mock)
-- [ ] Charts use `components/charts` (SVG), responsive widths; wider layouts than mobile
-- [ ] Carried-over gaps: real chart library, subject filter on Weak Topics, per-subject drill-down, plan reminder notifications (W12)
-- [ ] Port: `performance`, `studyPlan`, `history` unit tests; `analyticsScreens`, `studyPlanScreen`, `historyScreen` integration tests
+- [x] `/performance`: tests taken, answered, accuracy, average score, syllabus %, study time, 7-day bars, 7 / 30 / all filter; Free = summary, Pro = subject accuracy + strong topics (teaser)
+- [x] `/weak-topics` (Pro): ≥ 5 answered and < 60 % accuracy, lowest first, trend arrow, Revise / Practice / Ask actions, empty state; Home card shows top 3
+- [x] `/plan`: Free basic rule-based day; Pro planner (weak topics first, two study topics, Today / This week, Regenerate); the plan is kept so it does not reshuffle; tasks tick off from real activity and link to their page
+- [x] `/history`: MCQ Practice, Mock Tests and OMR tabs, date filter, subject filter on practice, paging 15 at a time, reopen stored results (kept for latest 20 practice / 10 mock)
+- [x] Charts use `components/charts` (SVG), responsive widths; wider layouts than mobile
+- [ ] Carried-over gaps: real chart library, subject filter on Weak Topics, per-subject drill-down (still open, as on mobile). Plan reminders arrived with W12 (in-tab)
+- [x] Port: `performance`, `studyPlan`, `history` unit tests; `analyticsScreens`, `studyPlanScreen`, `historyScreen` integration tests
 
 Mobile files for this phase:
 
@@ -687,37 +687,44 @@ Mobile files for this phase:
 
 *analytics*
 
-- [ ] `features/analytics/components/AccuracyRow.jsx`
-- [ ] `features/analytics/components/ProTeaser.jsx`
-- [ ] `features/analytics/components/StatTile.jsx`
-- [ ] `features/analytics/screens/PerformanceScreen.jsx` → `features/analytics/pages/PerformancePage.jsx`
-- [ ] `features/analytics/screens/WeakTopicsScreen.jsx` → `features/analytics/pages/WeakTopicsPage.jsx`
+- [x] `features/analytics/components/AccuracyRow.jsx`
+- [x] `features/analytics/components/ProTeaser.jsx`
+- [x] `features/analytics/components/StatTile.jsx`
+- [x] `features/analytics/screens/PerformanceScreen.jsx` → `features/analytics/pages/PerformancePage.jsx`
+- [x] `features/analytics/screens/WeakTopicsScreen.jsx` → `features/analytics/pages/WeakTopicsPage.jsx`
 
 *history*
 
-- [ ] `features/history/screens/HistoryScreen.jsx` → `features/history/pages/HistoryPage.jsx`
+- [x] `features/history/screens/HistoryScreen.jsx` → `features/history/pages/HistoryPage.jsx`
 
 *plan*
 
-- [ ] `features/plan/screens/StudyPlanScreen.jsx` → `features/plan/pages/StudyPlanPage.jsx`
+- [x] `features/plan/screens/StudyPlanScreen.jsx` → `features/plan/pages/StudyPlanPage.jsx`
 
 
-**Done when:** after using practice and mocks, the student sees accurate weak topics, a plan that reacts to them, and complete history.
+**Done when:** after using practice and mocks, the student sees accurate weak topics, a plan that reacts to them, and complete history. (Met in tests and in a real browser at 393 px and 1280 px.)
+
+**W10 notes and deliberate differences**
+
+- **Wider layouts:** stat tiles are 2 columns, 3 from 1024 px; subjects and strong topics sit side by side from 1024 px; the week plan is a 2-column grid from 1024 px.
+- **History paging:** a "Show more (N left)" button replaces mobile's load-on-scroll. A row whose review was not kept shows the toast "Details not kept".
+- **Study plan:** tasks are links to their page; future days are shown but not clickable. `plan/hooks.js` reads the day from `useToday()` instead of `dayKey()`/`Date.now()` during render (React compiler lint), so the plan also rolls over at midnight in an open tab.
+- **Tests:** `analyticsPages.test.jsx` (6), `studyPlanPage.test.jsx` (3), `historyPage.test.jsx` (5).
 
 ---
 
-## W11 — AI OMR scanner (Pro) (5–6 days)
+## W11 — AI OMR scanner (Pro) (5–6 days) — **mobile parity done**, see notes at the end of this section
 
 Ports mobile Phase 9. **Mobile is only partly done** (scan screen with mock upload); the rest is built for both apps together.
 
-- [ ] Pro gate with teaser for Free
+- [x] Pro gate with teaser for Free
 - [ ] Setup: choose test / answer key and marking scheme
-- [ ] Capture: drag-and-drop + file picker + PDF upload (as mobile), **webcam capture** with alignment frame where `getUserMedia` exists, tips, orientation fix and compress client-side
-- [ ] Upload → mock `POST /omr/scan`, processing status with polling, timeout and retry, `ensureOnline`
+- [ ] Capture: drag-and-drop + file picker + PDF upload (as mobile) **done**; still open: **webcam capture** with alignment frame where `getUserMedia` exists, tips, orientation fix and compress client-side
+- [ ] Upload → mock `POST /omr/scan`, processing status with polling, timeout and retry, `ensureOnline` (upload, scanning overlay and `ensureOnline` done as mobile; polling waits for the real server)
 - [ ] Detected-answers review grid with manual correction, flagged rows (blank / multi-mark)
-- [ ] Result page `/omr/result/:scanId`: total, correct, wrong, unattempted, negative marking, accuracy, weak topics, feedback; `OmrHistory` page; entries feed weak topics and analytics
+- [x] Result page `/omr/result/:scanId` (feeding OMR results into weak topics and analytics is still open): total, correct, wrong, unattempted, negative marking, accuracy, weak topics, feedback; `OmrHistory` page; entries feed weak topics and analytics
 - [ ] Field test with real OMR photos (phone camera uploads) in varied light and angles
-- [ ] Port: `omrSheet`, `omrResult`, `omrHistory` unit tests; `omrScan`, `omrResult`, `omrHistory` integration tests
+- [x] Port: `omrSheet`, `omrResult`, `omrHistory` unit tests; `omrScan`, `omrResult`, `omrHistory` integration tests
 
 Mobile files for this phase:
 
@@ -739,36 +746,44 @@ Mobile files for this phase:
 
 **Adapt (native module → web API, same exports)** (1)
 
-- [ ] `services/media/documentPicker.js` — replace `@react-native-documents/picker`
+- [x] `services/media/documentPicker.js` — replace `@react-native-documents/picker`
 
 **Rewrite markup (React Native → DOM + Tailwind, keep the logic)** (9)
 
-- [ ] `features/omr/components/AnswerReview.jsx`
-- [ ] `features/omr/components/LeaderboardList.jsx`
-- [ ] `features/omr/components/ResultStats.jsx`
-- [ ] `features/omr/components/ScanHistoryRow.jsx`
-- [ ] `features/omr/components/ScanOverlay.jsx`
-- [ ] `features/omr/components/ScoreHero.jsx`
-- [ ] `features/omr/screens/OmrHistoryScreen.jsx` → `features/omr/pages/OmrHistoryPage.jsx`
-- [ ] `features/omr/screens/OmrResultScreen.jsx` → `features/omr/pages/OmrResultPage.jsx`
-- [ ] `features/omr/screens/OmrScanScreen.jsx` → `features/omr/pages/OmrScanPage.jsx`
+- [x] `features/omr/components/AnswerReview.jsx`
+- [x] `features/omr/components/LeaderboardList.jsx`
+- [x] `features/omr/components/ResultStats.jsx`
+- [x] `features/omr/components/ScanHistoryRow.jsx`
+- [x] `features/omr/components/ScanOverlay.jsx`
+- [x] `features/omr/components/ScoreHero.jsx`
+- [x] `features/omr/screens/OmrHistoryScreen.jsx` → `features/omr/pages/OmrHistoryPage.jsx`
+- [x] `features/omr/screens/OmrResultScreen.jsx` → `features/omr/pages/OmrResultPage.jsx`
+- [x] `features/omr/screens/OmrScanScreen.jsx` → `features/omr/pages/OmrScanPage.jsx`
 
 
-**Done when:** a Pro student can upload or photograph an OMR sheet and get a correct scored result with weak-topic feedback, with a chance to correct misreads.
+**Done when:** a Pro student can upload or photograph an OMR sheet and get a correct scored result with weak-topic feedback, with a chance to correct misreads. (Partly met: upload and scored result work against the mock service, in tests and in a real browser. Setup, manual correction, webcam, weak-topic feedback and the field test wait for the server, as on mobile.)
+
+**W11 notes and deliberate differences**
+
+- **Adding a sheet:** "Take photo" shows only where the browser can open the camera directly (phones); desktop gets "Upload photo" and "Upload PDF", and the dashed box accepts a dropped image or PDF (`useOmrSheet` gained `dropFile`).
+- **Upload body:** `omrService` sends the PDF `File` or the image `Blob` (mobile sends a file URI).
+- **`useOmrResult`** keys its state by scan, student and attempt, so it shows "loading" without calling `setState` at the start of the effect (React compiler lint). Behaviour matches mobile.
+- **Answer review** is a real `<table>`; filter chips and "Show more answers" as on mobile. History rows are a link plus a separate remove button.
+- **Tests:** `omrPages.test.jsx` (20) covers scan, result and history; the photo and document pickers are replaced by stand-ins.
 
 ---
 
-## W12 — Profile, settings, notifications, legal and support (3–4 days)
+## W12 — Profile, settings, notifications, legal and support (3–4 days) — **done except Web Push**, see notes at the end of this section
 
 Ports mobile Phase 10.
 
-- [ ] `/profile`, `/profile/edit` (name, email, exam date, avatar via file picker + square crop, `POST /me/avatar`), membership card, daily goal, profile completeness, `/profile/delete` (type DELETE to confirm)
-- [ ] `/settings`: daily study reminder (time **input**, replaces the mobile 30-minute stepper), streak reminder, read replies aloud, daily goal, language (English / हिन्दी), version, Terms, Privacy
-- [ ] `/notifications`: list, unread dot and count, mark read, dismiss, filters, local "payment successful" entry, tap opens linked page
-- [ ] **Reminders on web:** `useReminderSync` rebuilt on Notification permission + FCM web push (service worker `firebase-messaging-sw.js`, `POST /devices`) — needs a Firebase project (same blocker as mobile). Until then in-tab only, and Settings says so
-- [ ] `/help` (FAQs, `mailto:` with prefilled body), `/terms`, `/privacy` (also public)
-- [ ] Localization: translate Settings, offline banner, profile menu (as mobile) and **start the full string pass** for every page (mobile left this open)
-- [ ] Port: `profile`, `settings`, `support`, `notifications` unit tests; `profileScreen`, `settingsScreen`, `deleteAccount`, `notificationsScreen`, `helpAndLegalScreens` integration tests
+- [x] `/profile`, `/profile/edit` (name, email, exam date, avatar via file picker + square crop, `POST /me/avatar`), membership card, daily goal, profile completeness, `/profile/delete` (type DELETE to confirm)
+- [x] `/settings`: daily study reminder (time **input**, replaces the mobile 30-minute stepper), streak reminder, read replies aloud, daily goal, language (English / हिन्दी), version, Terms, Privacy
+- [x] `/notifications`: list, unread dot and count, mark read, dismiss, filters, local "payment successful" entry, tap opens linked page
+- [ ] **Reminders on web:** `useReminderSync` rebuilt on Notification permission + FCM web push (service worker `firebase-messaging-sw.js`, `POST /devices`) — needs a Firebase project (same blocker as mobile). Until then in-tab only, and Settings says so (**in-tab part done**; push still open)
+- [x] `/help` (FAQs, `mailto:` with prefilled body), `/terms`, `/privacy` (also public)
+- [ ] Localization: translate Settings, offline banner, profile menu (as mobile) and **start the full string pass** for every page (mobile left this open). Settings and the profile menu are translated; the full pass is still open
+- [x] Port: `profile`, `settings`, `support`, `notifications` unit tests; `profileScreen`, `settingsScreen`, `deleteAccount`, `notificationsScreen`, `helpAndLegalScreens` integration tests
 
 Mobile files for this phase:
 
@@ -811,54 +826,64 @@ Mobile files for this phase:
 
 *services*
 
-- [ ] `services/notifications/localNotifications.js` — replace `@notifee/react-native`
+- [x] `services/notifications/localNotifications.js` — replace `@notifee/react-native`
 
 *settings*
 
-- [ ] `features/settings/hooks/useReminderSync.js` — replace `react-native`
+- [x] `features/settings/hooks/useReminderSync.js` — replace `react-native`
 
 *support*
 
-- [ ] `features/support/services/supportMail.js` — replace `react-native`
+- [x] `features/support/services/supportMail.js` — replace `react-native`
 
 **Rewrite markup (React Native → DOM + Tailwind, keep the logic)** (19)
 
 *legal*
 
-- [ ] `features/legal/components/LegalDocument.jsx`
-- [ ] `features/legal/screens/PrivacyScreen.jsx` → `features/legal/pages/PrivacyPage.jsx`
-- [ ] `features/legal/screens/TermsScreen.jsx` → `features/legal/pages/TermsPage.jsx`
+- [x] `features/legal/components/LegalDocument.jsx`
+- [x] `features/legal/screens/PrivacyScreen.jsx` → `features/legal/pages/PrivacyPage.jsx`
+- [x] `features/legal/screens/TermsScreen.jsx` → `features/legal/pages/TermsPage.jsx`
 
 *notifications*
 
-- [ ] `features/notifications/components/NotificationRow.jsx`
-- [ ] `features/notifications/screens/NotificationsScreen.jsx` → `features/notifications/pages/NotificationsPage.jsx`
+- [x] `features/notifications/components/NotificationRow.jsx`
+- [x] `features/notifications/screens/NotificationsScreen.jsx` → `features/notifications/pages/NotificationsPage.jsx`
 
 *profile*
 
-- [ ] `features/profile/components/CompleteProfileCard.jsx`
-- [ ] `features/profile/components/DailyGoalCard.jsx`
-- [ ] `features/profile/components/ExamCard.jsx`
-- [ ] `features/profile/components/MembershipCard.jsx`
-- [ ] `features/profile/components/MenuGroup.jsx`
-- [ ] `features/profile/components/ProfileHero.jsx`
-- [ ] `features/profile/components/StatsCard.jsx`
-- [ ] `features/profile/screens/DeleteAccountScreen.jsx` → `features/profile/pages/DeleteAccountPage.jsx`
-- [ ] `features/profile/screens/EditProfileScreen.jsx` → `features/profile/pages/EditProfilePage.jsx`
-- [ ] `features/profile/screens/ProfileScreen.jsx` → `features/profile/pages/ProfilePage.jsx`
+- [x] `features/profile/components/CompleteProfileCard.jsx`
+- [x] `features/profile/components/DailyGoalCard.jsx`
+- [x] `features/profile/components/ExamCard.jsx`
+- [x] `features/profile/components/MembershipCard.jsx`
+- [x] `features/profile/components/MenuGroup.jsx`
+- [x] `features/profile/components/ProfileHero.jsx`
+- [x] `features/profile/components/StatsCard.jsx`
+- [x] `features/profile/screens/DeleteAccountScreen.jsx` → `features/profile/pages/DeleteAccountPage.jsx`
+- [x] `features/profile/screens/EditProfileScreen.jsx` → `features/profile/pages/EditProfilePage.jsx`
+- [x] `features/profile/screens/ProfileScreen.jsx` → `features/profile/pages/ProfilePage.jsx`
 
 *settings*
 
-- [ ] `features/settings/components/SettingsCard.jsx`
-- [ ] `features/settings/screens/SettingsScreen.jsx` → `features/settings/pages/SettingsPage.jsx`
+- [x] `features/settings/components/SettingsCard.jsx`
+- [x] `features/settings/screens/SettingsScreen.jsx` → `features/settings/pages/SettingsPage.jsx`
 
 *support*
 
-- [ ] `features/support/components/FaqItem.jsx`
-- [ ] `features/support/screens/HelpSupportScreen.jsx` → `features/support/pages/HelpSupportPage.jsx`
+- [x] `features/support/components/FaqItem.jsx`
+- [x] `features/support/screens/HelpSupportScreen.jsx` → `features/support/pages/HelpSupportPage.jsx`
 
 
-**Done when:** a student can edit profile and settings, get a reminder at the chosen time (with push set up), use cached content offline, and is told clearly what needs internet.
+**Done when:** a student can edit profile and settings, get a reminder at the chosen time (with push set up), use cached content offline, and is told clearly what needs internet. (Met for an open tab, in tests and in a real browser at 393 px and 1280 px; reminders for a closed tab wait for Web Push.)
+
+**W12 notes and deliberate differences**
+
+- **Reminders:** `localNotifications` keeps the notifee exports but uses in-tab timers and the browser Notifications API (re-armed every 24 h; clicking one opens its page). `useReminderSync` listens to page visibility instead of AppState and runs in `AppLayout`. A blocked permission is a toast that explains the lock icon by the address bar, since a page cannot open browser settings. Settings says reminders need the tab open, or that the browser has none.
+- **Reminder time** is an `<input type="time">` (`useReminderSettings` gained `setStudyTime`), replacing the 30-minute stepper. **Exam date** is a date input that cannot go before today.
+- **Avatar:** `useAvatarChange` offers "Take a photo" only where the camera opens directly, and "Choose a photo" on desktop. `userService.saveAvatar` uploads the remembered image blob.
+- **Support e-mail** opens a `mailto:` through `services/links/openUrl.js` (so tests can stub it) and always shows a toast with the address, in case no mail app is set up.
+- **Notification and FAQ links** shared with mobile name mobile screens; `routes/screenPaths.js` maps those names to web paths.
+- **Terms and Privacy** are public routes inside `PublicLayout` (now top-aligned) as well as reachable from Settings and Help.
+- **Tests:** `profilePages` (14), `settingsPage` (8), `notificationsPage` (6), `helpAndLegalPages` (8) integration tests; `screenPaths` and `localNotifications` unit tests.
 
 ---
 
