@@ -69,7 +69,7 @@ export default function SubjectListPage() {
           </p>
         </div>
 
-        <ul className="grid gap-2 md:grid-cols-2">
+        <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {tree.map(subject => (
             <li key={subject.id}>
               <SyllabusRow
@@ -87,7 +87,7 @@ export default function SubjectListPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl pb-6" aria-busy={refreshing}>
+    <div className="app-page pb-6" aria-busy={refreshing}>
       <div className="flex items-center justify-between px-4 pt-2 pb-3">
         <h1 className="text-xl font-extrabold text-slate-900">Syllabus</h1>
         <button

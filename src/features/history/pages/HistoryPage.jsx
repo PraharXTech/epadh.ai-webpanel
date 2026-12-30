@@ -104,7 +104,7 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader title="History" />
       <div className="px-4">
         <Tabs
@@ -114,7 +114,7 @@ export default function HistoryPage() {
           items={TABS}
           value={tab}
           onChange={id => reset(setTab)(id)}
-          className="mb-3"
+          className="mb-3 max-w-lg"
         />
 
         <div className="mb-3">
@@ -162,7 +162,7 @@ export default function HistoryPage() {
           />
         ) : (
           <>
-            <ul className="flex flex-col gap-2">
+            <ul className="grid gap-2 lg:grid-cols-2">
               {rows.slice(0, visible).map(item => (
                 <li key={`${item.kind}-${item.id}`}>
                   <button

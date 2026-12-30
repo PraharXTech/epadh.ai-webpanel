@@ -97,25 +97,30 @@ export default function MaterialPage() {
       </div>
     );
   } else {
-    body = sections.map(({ subject, items }) => (
-      <SubjectSection
-        key={subject.id}
-        subject={subject}
-        items={items}
-        bookmarks={bookmarks}
-        downloads={downloads}
-        onViewAll={
-          filters.subjectId ? null : s => dispatch(setSubjectFilter(s.id))
-        }
-        onItemPress={openItem}
-        onDownload={handleDownload}
-        onMenu={setMenuItem}
-      />
-    ));
+    // Two columns of subject sections from 1024 px (each section keeps its px-4).
+    body = (
+      <div className="lg:grid lg:grid-cols-2 lg:items-start">
+        {sections.map(({ subject, items }) => (
+          <SubjectSection
+            key={subject.id}
+            subject={subject}
+            items={items}
+            bookmarks={bookmarks}
+            downloads={downloads}
+            onViewAll={
+              filters.subjectId ? null : s => dispatch(setSubjectFilter(s.id))
+            }
+            onItemPress={openItem}
+            onDownload={handleDownload}
+            onMenu={setMenuItem}
+          />
+        ))}
+      </div>
+    );
   }
 
   return (
-    <div className="mx-auto max-w-3xl pb-6" aria-busy={refreshing}>
+    <div className="app-page pb-6" aria-busy={refreshing}>
       <div className="flex items-center justify-between px-4 pt-2 pb-3">
         <h1 className="text-xl font-extrabold text-slate-900">
           Study Material
@@ -148,7 +153,7 @@ export default function MaterialPage() {
       </div>
 
       {searching ? (
-        <div className="px-4 pb-3">
+        <div className="px-4 pb-3 lg:max-w-2xl">
           <TextField
             label="Search material"
             hideLabel
@@ -161,7 +166,7 @@ export default function MaterialPage() {
         </div>
       ) : null}
 
-      <div className="flex gap-2 px-4 pb-3">
+      <div className="flex gap-2 px-4 pb-3 lg:max-w-2xl">
         <SelectorPill
           icon="landmark"
           label={examName}

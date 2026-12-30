@@ -29,7 +29,7 @@ export default function PerformancePage() {
   const hours = Math.round((perf.studySeconds / 3600) * 10) / 10;
 
   return (
-    <div className="mx-auto max-w-5xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader title="Performance" />
       <div className="px-4">
         <div
@@ -53,7 +53,7 @@ export default function PerformancePage() {
           </p>
         ) : null}
 
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-3 xl:grid-cols-6">
           <StatTile label="Tests taken" value={perf.tests} />
           <StatTile label="Questions answered" value={perf.attempted} />
           <StatTile

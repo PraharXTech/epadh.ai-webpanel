@@ -62,113 +62,126 @@ export default function HelpSupportPage() {
   }, [query, searching, category]);
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader
         title="Help & support"
         subtitle="Answers and ways to reach us"
       />
-      <div className="px-4">
-        <TextField
-          label="Search for help"
-          hideLabel
-          icon="search"
-          type="search"
-          placeholder="Search for help"
-          value={query}
-          onChange={e => {
-            setQuery(e.target.value);
-            setOpenId(null);
-          }}
-          autoComplete="off"
-        />
+      {/* Phone: one column in the order search, contact, topics + FAQs, legal links (the two
+          column boxes are display: contents there, `order` places their children). From
+          1024 px: FAQs left, contact and legal links in a side column. */}
+      <div className="flex flex-col px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
+        <div className="contents lg:block">
+          <div className="order-1">
+            <TextField
+              label="Search for help"
+              hideLabel
+              icon="search"
+              type="search"
+              placeholder="Search for help"
+              value={query}
+              onChange={e => {
+                setQuery(e.target.value);
+                setOpenId(null);
+              }}
+              autoComplete="off"
+            />
+          </div>
 
-        <div className="mt-3 flex gap-3">
-          <ContactCard
-            icon="mail"
-            color="#2563eb"
-            bg="bg-blue-50"
-            title="Email us"
-            hint={`We reply ${SUPPORT.replyTime}`}
-            onPress={() =>
-              openSupportEmail({ subject: 'epadh.ai support', profile })
-            }
-          />
-          <ContactCard
-            icon="circle-alert"
-            color="#e11d48"
-            bg="bg-rose-50"
-            title="Report a problem"
-            hint="Something not working? Tell us"
-            onPress={() =>
-              openSupportEmail({
-                subject: 'Problem report',
-                lead: 'What went wrong? What were you doing when it happened?',
-                profile,
-              })
-            }
-          />
+          <div className="order-3">
+            {!searching ? (
+              <div
+                role="group"
+                aria-label="Topic"
+                className="mt-4 flex flex-wrap gap-2">
+                <Chip
+                  selected={category === null}
+                  onClick={() => setCategory(null)}>
+                  All
+                </Chip>
+                {CATEGORIES.map(c => (
+                  <Chip
+                    key={c}
+                    selected={category === c}
+                    onClick={() => setCategory(c)}>
+                    {c}
+                  </Chip>
+                ))}
+              </div>
+            ) : null}
+
+            <h2
+              aria-live="polite"
+              className="mt-4 mb-2 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+              {searching ? `Results (${faqs.length})` : 'Frequently asked'}
+            </h2>
+
+            {faqs.length === 0 ? (
+              <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-8 text-center">
+                <AppIcon name="search" size={22} color="#94a3b8" />
+                <p className="mt-2 text-sm text-slate-500">
+                  No answers for &quot;{query.trim()}&quot;. Try other words, or
+                  email us.
+                </p>
+              </div>
+            ) : (
+              <ul className="flex flex-col gap-2">
+                {faqs.map(faq => (
+                  <FaqItem
+                    key={faq.id}
+                    faq={faq}
+                    open={openId === faq.id}
+                    onToggle={() =>
+                      setOpenId(openId === faq.id ? null : faq.id)
+                    }
+                  />
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
 
-        {!searching ? (
-          <div
-            role="group"
-            aria-label="Topic"
-            className="mt-4 flex flex-wrap gap-2">
-            <Chip
-              selected={category === null}
-              onClick={() => setCategory(null)}>
-              All
-            </Chip>
-            {CATEGORIES.map(c => (
-              <Chip
-                key={c}
-                selected={category === c}
-                onClick={() => setCategory(c)}>
-                {c}
-              </Chip>
-            ))}
+        <div className="contents lg:block">
+          <div className="order-2 mt-3 flex gap-3 lg:mt-0 lg:flex-col">
+            <ContactCard
+              icon="mail"
+              color="#2563eb"
+              bg="bg-blue-50"
+              title="Email us"
+              hint={`We reply ${SUPPORT.replyTime}`}
+              onPress={() =>
+                openSupportEmail({ subject: 'epadh.ai support', profile })
+              }
+            />
+            <ContactCard
+              icon="circle-alert"
+              color="#e11d48"
+              bg="bg-rose-50"
+              title="Report a problem"
+              hint="Something not working? Tell us"
+              onPress={() =>
+                openSupportEmail({
+                  subject: 'Problem report',
+                  lead: 'What went wrong? What were you doing when it happened?',
+                  profile,
+                })
+              }
+            />
           </div>
-        ) : null}
 
-        <h2
-          aria-live="polite"
-          className="mt-4 mb-2 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-          {searching ? `Results (${faqs.length})` : 'Frequently asked'}
-        </h2>
-
-        {faqs.length === 0 ? (
-          <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-8 text-center">
-            <AppIcon name="search" size={22} color="#94a3b8" />
-            <p className="mt-2 text-sm text-slate-500">
-              No answers for &quot;{query.trim()}&quot;. Try other words, or
-              email us.
-            </p>
+          <div className="order-4 mt-4 overflow-hidden rounded-2xl bg-white shadow-sm">
+            <LinkRow
+              first
+              icon="file-text"
+              label="Terms & conditions"
+              to={PATHS.terms}
+            />
+            <LinkRow
+              icon="shield-check"
+              label="Privacy policy"
+              to={PATHS.privacy}
+            />
           </div>
-        ) : (
-          <ul className="flex flex-col gap-2">
-            {faqs.map(faq => (
-              <FaqItem
-                key={faq.id}
-                faq={faq}
-                open={openId === faq.id}
-                onToggle={() => setOpenId(openId === faq.id ? null : faq.id)}
-              />
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm">
-          <LinkRow
-            first
-            icon="file-text"
-            label="Terms & conditions"
-            to={PATHS.terms}
-          />
-          <LinkRow
-            icon="shield-check"
-            label="Privacy policy"
-            to={PATHS.privacy}
-          />
         </div>
       </div>
     </div>

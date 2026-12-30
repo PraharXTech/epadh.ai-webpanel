@@ -118,7 +118,7 @@ export default function OmrScanPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl pb-8" {...dropProps}>
+    <div className="app-page pb-8" {...dropProps}>
       <ScreenHeader
         title="OMR Scanner"
         subtitle="Check your answer sheet with AI"
@@ -133,73 +133,78 @@ export default function OmrScanPage() {
         }
       />
 
-      <div className="px-4">
-        {sheet ? (
-          <SheetPreview sheet={sheet} scanning={uploading} onRemove={clear} />
-        ) : (
-          <div
-            data-testid="omr-dropzone"
-            className={`flex flex-col items-center rounded-3xl border-2 border-dashed px-6 py-10 transition-colors ${
-              dragging
-                ? 'border-blue-500 bg-blue-50'
-                : 'border-blue-200 bg-white'
-            }`}>
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
-              <AppIcon name="scan" size={30} color="#2563eb" />
-            </span>
-            <p className="mt-3 text-base font-bold text-slate-900">
-              Add your OMR sheet
-            </p>
-            <p className="mt-1 text-center text-xs text-slate-500">
-              {camera
-                ? 'Take a photo, pick one from your gallery, or upload a PDF.'
-                : 'Upload a photo or a PDF of the sheet, or drop the file here.'}
-            </p>
-          </div>
-        )}
-
-        <h2 className="mt-5 mb-2 text-sm font-bold text-slate-800">
-          {sheet ? 'Use a different sheet' : 'Choose how to add it'}
-        </h2>
-        <div className="flex gap-2">
-          {sources.map((source, index) => (
-            <SourceButton
-              key={source.id}
-              source={source}
-              primary={!sheet && index === 0}
-              disabled={uploading}
-              onPress={choose}
-            />
-          ))}
+      {/* Sheet on the left, ways to add it, Scan and tips on the right from 1024 px. */}
+      <div className="px-4 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-6">
+        <div>
+          {sheet ? (
+            <SheetPreview sheet={sheet} scanning={uploading} onRemove={clear} />
+          ) : (
+            <div
+              data-testid="omr-dropzone"
+              className={`flex flex-col items-center rounded-3xl border-2 border-dashed px-6 py-10 transition-colors lg:py-24 ${
+                dragging
+                  ? 'border-blue-500 bg-blue-50'
+                  : 'border-blue-200 bg-white'
+              }`}>
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
+                <AppIcon name="scan" size={30} color="#2563eb" />
+              </span>
+              <p className="mt-3 text-base font-bold text-slate-900">
+                Add your OMR sheet
+              </p>
+              <p className="mt-1 text-center text-xs text-slate-500">
+                {camera
+                  ? 'Take a photo, pick one from your gallery, or upload a PDF.'
+                  : 'Upload a photo or a PDF of the sheet, or drop the file here.'}
+              </p>
+            </div>
+          )}
         </div>
 
-        {sheet ? (
-          <Button
-            size="lg"
-            fullWidth
-            className="mt-5"
-            icon={uploading ? undefined : 'sparkles'}
-            loading={uploading}
-            aria-label="Scan sheet"
-            onClick={submit}>
-            {uploading ? 'Scanning…' : 'Scan sheet'}
-          </Button>
-        ) : null}
-
-        <div className="mt-6 rounded-2xl bg-white p-4 shadow-sm">
-          <p className="mb-2 flex items-center">
-            <AppIcon name="info" size={16} color="#2563eb" />
-            <span className="ml-2 text-sm font-bold text-slate-800">
-              For the best scan
-            </span>
-          </p>
-          <ul>
-            {OMR_TIPS.map(tip => (
-              <li key={tip} className="mt-1 text-xs leading-5 text-slate-600">
-                • {tip}
-              </li>
+        <div>
+          <h2 className="mt-5 mb-2 text-sm font-bold text-slate-800 lg:mt-0">
+            {sheet ? 'Use a different sheet' : 'Choose how to add it'}
+          </h2>
+          <div className="flex gap-2">
+            {sources.map((source, index) => (
+              <SourceButton
+                key={source.id}
+                source={source}
+                primary={!sheet && index === 0}
+                disabled={uploading}
+                onPress={choose}
+              />
             ))}
-          </ul>
+          </div>
+
+          {sheet ? (
+            <Button
+              size="lg"
+              fullWidth
+              className="mt-5"
+              icon={uploading ? undefined : 'sparkles'}
+              loading={uploading}
+              aria-label="Scan sheet"
+              onClick={submit}>
+              {uploading ? 'Scanning…' : 'Scan sheet'}
+            </Button>
+          ) : null}
+
+          <div className="mt-6 rounded-2xl bg-white p-4 shadow-sm">
+            <p className="mb-2 flex items-center">
+              <AppIcon name="info" size={16} color="#2563eb" />
+              <span className="ml-2 text-sm font-bold text-slate-800">
+                For the best scan
+              </span>
+            </p>
+            <ul>
+              {OMR_TIPS.map(tip => (
+                <li key={tip} className="mt-1 text-xs leading-5 text-slate-600">
+                  • {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </div>

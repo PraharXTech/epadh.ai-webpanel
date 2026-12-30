@@ -70,7 +70,7 @@ export default function NotificationsPage() {
   const loadingFirst = status === 'loading' && items.length === 0;
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader
         title="Notifications"
         subtitle={unread > 0 ? `${unread} unread` : 'You are all caught up'}
@@ -142,7 +142,7 @@ export default function NotificationsPage() {
                 <h2 className="mt-1 mb-1.5 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
                   {section.title}
                 </h2>
-                <ul className="flex flex-col gap-2">
+                <ul className="grid gap-2 lg:grid-cols-2">
                   {section.data.map(item => (
                     <NotificationRow
                       key={item.id}

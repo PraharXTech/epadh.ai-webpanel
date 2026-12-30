@@ -69,7 +69,7 @@ export default function MockResultPage() {
     return submitting ? (
       <ScreenLoader />
     ) : (
-      <div className="mx-auto max-w-3xl">
+      <div className="app-page">
         <ScreenHeader title="Result" />
         <p className="px-8 pt-16 text-center text-sm text-slate-500">
           There is no result to show.
@@ -92,166 +92,181 @@ export default function MockResultPage() {
   });
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader title="Result" subtitle={result.testName} onBack={done} />
 
-      <section
-        aria-label="Score"
-        className="mx-4 flex flex-col items-center rounded-2xl bg-blue-600 px-4 py-6">
-        <AppIcon name="trophy" size={28} color="#fde68a" />
-        <p className="mt-2 text-4xl font-extrabold text-white">
-          {`${result.score}/${result.maxScore}`}
-        </p>
-        <p className="mt-1 text-sm text-blue-100">
-          {`Accuracy ${result.accuracy}% · ${formatDuration(result.timeSpentSec)}`}
-        </p>
-        {result.negativeApplied > 0 ? (
-          <p className="mt-1 text-xs text-blue-100">
-            {`Includes −${result.negativeApplied} for wrong answers`}
-          </p>
-        ) : null}
-      </section>
+      {/* From 1024 px: score, rank and sections left, solutions right (the blocks keep their
+          mx-4, which spaces the columns). */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+        <div>
+          <section
+            aria-label="Score"
+            className="mx-4 flex flex-col items-center rounded-2xl bg-blue-600 px-4 py-6">
+            <AppIcon name="trophy" size={28} color="#fde68a" />
+            <p className="mt-2 text-4xl font-extrabold text-white">
+              {`${result.score}/${result.maxScore}`}
+            </p>
+            <p className="mt-1 text-sm text-blue-100">
+              {`Accuracy ${result.accuracy}% · ${formatDuration(result.timeSpentSec)}`}
+            </p>
+            {result.negativeApplied > 0 ? (
+              <p className="mt-1 text-xs text-blue-100">
+                {`Includes −${result.negativeApplied} for wrong answers`}
+              </p>
+            ) : null}
+          </section>
 
-      <ul className="mx-4 mt-3 flex gap-2">
-        <Stat label="Correct" value={result.correct} tint="text-green-600" />
-        <Stat label="Wrong" value={result.wrong} tint="text-red-600" />
-        <Stat
-          label="Unattempted"
-          value={result.unattempted}
-          tint="text-slate-500"
-        />
-      </ul>
-
-      <section
-        aria-label="Rank"
-        className="mx-4 mt-3 flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100">
-          <AppIcon name="medal" size={18} color="#7c3aed" />
-        </span>
-        <div className="ml-3 flex-1" aria-live="polite">
-          {rankPending ? (
-            <>
-              <p className="text-sm font-bold text-slate-900">
-                Rank on its way
-              </p>
-              <p className="text-xs text-slate-500">
-                Your score is saved. The rank appears once you are back online.
-              </p>
-            </>
-          ) : result.participants < MIN_PARTICIPANTS ? (
-            <>
-              <p className="text-sm font-bold text-slate-900">
-                Not enough participants yet
-              </p>
-              <p className="text-xs text-slate-500">
-                {`Rank is shown once ${MIN_PARTICIPANTS} students have taken this test.`}
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="text-sm font-bold text-slate-900">
-                Rank {result.rank} of {result.participants}
-              </p>
-              <p className="text-xs text-slate-500">
-                {result.percentile}th percentile
-              </p>
-            </>
-          )}
-        </div>
-      </section>
-      <p className="mx-4 mt-2 text-[11px] leading-4 text-slate-400">
-        Ranking is among epadh.ai's own participants, not an official national
-        rank.
-      </p>
-
-      {result.sectionStats.length > 1 ? (
-        <>
-          <h2 className="mx-4 mt-4 mb-2 text-sm font-bold text-slate-700">
-            Section-wise
-          </h2>
-          <ul className="mx-4 rounded-2xl bg-white px-4 shadow-sm">
-            {result.sectionStats.map((s, index) => (
-              <li
-                key={s.subjectId}
-                className={`flex items-center justify-between py-3 ${
-                  index > 0 ? 'border-t border-slate-100' : ''
-                }`}>
-                <span className="text-sm text-slate-700">{s.subjectName}</span>
-                <span className="text-xs text-slate-500">
-                  {s.correct}/{s.total} correct ·{' '}
-                  {Math.round(s.marks * 100) / 100} marks
-                </span>
-              </li>
-            ))}
+          <ul className="mx-4 mt-3 flex gap-2">
+            <Stat
+              label="Correct"
+              value={result.correct}
+              tint="text-green-600"
+            />
+            <Stat label="Wrong" value={result.wrong} tint="text-red-600" />
+            <Stat
+              label="Unattempted"
+              value={result.unattempted}
+              tint="text-slate-500"
+            />
           </ul>
-        </>
-      ) : null}
 
-      <h2 className="mx-4 mt-5 mb-2 text-sm font-bold text-slate-700">
-        Solutions
-      </h2>
-      <div
-        role="group"
-        aria-label="Filter solutions"
-        className="mx-4 mb-3 flex flex-wrap gap-2">
-        {FILTERS.map(f => (
-          <Chip
-            key={f.id}
-            selected={f.id === filter}
-            onClick={() => setFilter(f.id)}>
-            {f.label}
-          </Chip>
-        ))}
-      </div>
-
-      {items.length === 0 ? (
-        <p className="px-8 pt-4 text-center text-sm text-slate-500">
-          Nothing here.
-        </p>
-      ) : (
-        <ul>
-          {items.map(item => {
-            const verdict = verdictOf(item);
-            return (
-              <li
-                key={item.id}
-                className="mx-4 mb-3 rounded-2xl bg-white p-4 shadow-sm">
-                <div className="mb-2 flex items-center justify-between">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${verdict.bg} ${verdict.text}`}>
-                    {verdict.label}
-                  </span>
-                  <span className="text-[11px] text-slate-400">
-                    {item.subjectName}
-                  </span>
-                </div>
-                <p className="text-sm leading-5 font-semibold text-slate-900">
-                  {item.text}
-                </p>
-                {item.chosen !== null && !item.correct ? (
-                  <p className="mt-2 text-xs text-red-600">
-                    Your answer: {LETTERS[item.chosen]}.{' '}
-                    {item.options[item.chosen]}
+          <section
+            aria-label="Rank"
+            className="mx-4 mt-3 flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100">
+              <AppIcon name="medal" size={18} color="#7c3aed" />
+            </span>
+            <div className="ml-3 flex-1" aria-live="polite">
+              {rankPending ? (
+                <>
+                  <p className="text-sm font-bold text-slate-900">
+                    Rank on its way
                   </p>
-                ) : null}
-                <p className="mt-1 text-xs text-green-700">
-                  Correct answer: {LETTERS[item.answer]}.{' '}
-                  {item.options[item.answer]}
-                </p>
-                <p className="mt-2 text-xs leading-5 text-slate-600">
-                  {item.explanation}
-                </p>
-                <AskAiQuestionButton item={item} />
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                  <p className="text-xs text-slate-500">
+                    Your score is saved. The rank appears once you are back
+                    online.
+                  </p>
+                </>
+              ) : result.participants < MIN_PARTICIPANTS ? (
+                <>
+                  <p className="text-sm font-bold text-slate-900">
+                    Not enough participants yet
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {`Rank is shown once ${MIN_PARTICIPANTS} students have taken this test.`}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-sm font-bold text-slate-900">
+                    Rank {result.rank} of {result.participants}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {result.percentile}th percentile
+                  </p>
+                </>
+              )}
+            </div>
+          </section>
+          <p className="mx-4 mt-2 text-[11px] leading-4 text-slate-400">
+            Ranking is among epadh.ai's own participants, not an official
+            national rank.
+          </p>
 
-      <div className="mx-4 mt-4">
-        <Button fullWidth size="lg" onClick={done}>
-          Done
-        </Button>
+          {result.sectionStats.length > 1 ? (
+            <>
+              <h2 className="mx-4 mt-4 mb-2 text-sm font-bold text-slate-700">
+                Section-wise
+              </h2>
+              <ul className="mx-4 rounded-2xl bg-white px-4 shadow-sm">
+                {result.sectionStats.map((s, index) => (
+                  <li
+                    key={s.subjectId}
+                    className={`flex items-center justify-between py-3 ${
+                      index > 0 ? 'border-t border-slate-100' : ''
+                    }`}>
+                    <span className="text-sm text-slate-700">
+                      {s.subjectName}
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      {s.correct}/{s.total} correct ·{' '}
+                      {Math.round(s.marks * 100) / 100} marks
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </div>
+
+        <div>
+          <h2 className="mx-4 mt-5 mb-2 text-sm font-bold text-slate-700 lg:mt-0">
+            Solutions
+          </h2>
+          <div
+            role="group"
+            aria-label="Filter solutions"
+            className="mx-4 mb-3 flex flex-wrap gap-2">
+            {FILTERS.map(f => (
+              <Chip
+                key={f.id}
+                selected={f.id === filter}
+                onClick={() => setFilter(f.id)}>
+                {f.label}
+              </Chip>
+            ))}
+          </div>
+
+          {items.length === 0 ? (
+            <p className="px-8 pt-4 text-center text-sm text-slate-500">
+              Nothing here.
+            </p>
+          ) : (
+            <ul>
+              {items.map(item => {
+                const verdict = verdictOf(item);
+                return (
+                  <li
+                    key={item.id}
+                    className="mx-4 mb-3 rounded-2xl bg-white p-4 shadow-sm">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${verdict.bg} ${verdict.text}`}>
+                        {verdict.label}
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        {item.subjectName}
+                      </span>
+                    </div>
+                    <p className="text-sm leading-5 font-semibold text-slate-900">
+                      {item.text}
+                    </p>
+                    {item.chosen !== null && !item.correct ? (
+                      <p className="mt-2 text-xs text-red-600">
+                        Your answer: {LETTERS[item.chosen]}.{' '}
+                        {item.options[item.chosen]}
+                      </p>
+                    ) : null}
+                    <p className="mt-1 text-xs text-green-700">
+                      Correct answer: {LETTERS[item.answer]}.{' '}
+                      {item.options[item.answer]}
+                    </p>
+                    <p className="mt-2 text-xs leading-5 text-slate-600">
+                      {item.explanation}
+                    </p>
+                    <AskAiQuestionButton item={item} />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          <div className="mx-4 mt-4">
+            <Button fullWidth size="lg" onClick={done}>
+              Done
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );

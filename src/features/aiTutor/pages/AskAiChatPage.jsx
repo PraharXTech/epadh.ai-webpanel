@@ -311,9 +311,7 @@ export default function AskAiChatPage() {
   const lastIsAi = messages[messages.length - 1]?.role === 'ai';
 
   return (
-    <div
-      className="mx-auto flex h-full min-h-0 max-w-3xl flex-col bg-sky-50"
-      {...touchProps}>
+    <div className="flex h-full min-h-0 flex-col bg-sky-50" {...touchProps}>
       <ScreenHeader
         title={
           conversation?.topicName
@@ -382,7 +380,11 @@ export default function AskAiChatPage() {
           />
         ) : (
           <div className="min-h-0 flex-1 overflow-y-auto py-3">
-            <ul role="log" aria-label="Conversation" aria-live="polite">
+            <ul
+              role="log"
+              aria-label="Conversation"
+              aria-live="polite"
+              className="mx-auto max-w-4xl">
               {messages.map(message => (
                 <ChatBubble
                   key={message.id}
@@ -403,7 +405,7 @@ export default function AskAiChatPage() {
         )}
 
         {messages.length > 0 && lastIsAi && !sending ? (
-          <div className="mb-2">
+          <div className="mx-auto mb-2 w-full max-w-4xl">
             <QuickPromptChips
               onPress={prompt => send(prompt.text, prompt.id)}
               disabled={atLimit}

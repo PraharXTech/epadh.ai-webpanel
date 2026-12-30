@@ -6,7 +6,7 @@ export default function TypeFilterBar({ value, onChange }) {
     <div
       role="group"
       aria-label="Filter by type"
-      className="mx-3 mt-3 grid grid-cols-4 gap-2 px-1">
+      className="mx-3 mt-3 grid grid-cols-4 gap-2 px-1 lg:max-w-2xl">
       {TYPE_FILTERS.map(filter => {
         const active = filter.id === value;
         return (

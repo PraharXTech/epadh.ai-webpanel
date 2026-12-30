@@ -71,7 +71,7 @@ export default function MembershipPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader
         title="Membership"
         right={

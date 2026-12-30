@@ -88,7 +88,7 @@ export default function ChatComposer({
 
   return (
     <div className="border-t border-slate-100 bg-white pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto flex max-w-3xl items-end px-3 py-2">
+      <div className="mx-auto flex max-w-4xl items-end px-3 py-2">
         <button
           type="button"
           disabled={disabled}

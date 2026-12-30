@@ -95,7 +95,7 @@ export default function PyqPapersPage() {
     );
   } else {
     body = (
-      <ul className="grid grid-cols-1 gap-2 px-4 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-2 px-4 md:grid-cols-2 2xl:grid-cols-3">
         {visible.map(paper => (
           <li key={paper.id}>
             <PaperRow
@@ -114,7 +114,7 @@ export default function PyqPapersPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl pb-8" aria-busy={refreshing}>
+    <div className="app-page pb-8" aria-busy={refreshing}>
       <ScreenHeader
         title="Previous Year Papers"
         subtitle={

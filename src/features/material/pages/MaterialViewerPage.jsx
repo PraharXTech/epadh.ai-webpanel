@@ -122,7 +122,7 @@ function Viewer({ itemId, item }) {
   } else if (isVideo(item)) {
     body = (
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-5xl">
           <VideoPlayer
             url={item.url}
             savedPercent={savedPercent}

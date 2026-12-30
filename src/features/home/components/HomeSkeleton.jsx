@@ -8,7 +8,7 @@ export default function HomeSkeleton() {
       role="status"
       aria-label="Loading"
       aria-busy="true"
-      className="mx-auto max-w-6xl px-4 pt-6">
+      className="app-page px-4 pt-6 lg:px-8">
       <Skeleton className="mb-2 h-4 w-28" />
       <Skeleton className="mb-4 h-7 w-44" />
       <Skeleton className="h-44 w-full rounded-3xl" />

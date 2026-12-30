@@ -238,7 +238,7 @@ describe('OMR result page', () => {
 
   it('is the same for the same scan id and ranks the student', async () => {
     // the page itself, not toasts left over from earlier tests
-    const pageText = () => document.querySelector('.max-w-3xl').textContent;
+    const pageText = () => document.querySelector('.app-page').textContent;
     const { unmount } = await openResult();
     const first = pageText();
     expect(first).toMatch(/#\d+ \/ 120/);

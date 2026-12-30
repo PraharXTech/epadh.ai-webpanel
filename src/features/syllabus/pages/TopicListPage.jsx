@@ -23,7 +23,7 @@ export default function TopicListPage() {
   let body;
   if (chapter) {
     body = (
-      <ul className="grid gap-2 md:grid-cols-2">
+      <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {chapter.topics.map(topic => (
           <li key={topic.id}>
             <SyllabusRow
@@ -51,7 +51,7 @@ export default function TopicListPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl pb-6">
+    <div className="app-page pb-6">
       <ScreenHeader
         title={chapter?.name ?? 'Topics'}
         subtitle={

@@ -54,7 +54,7 @@ export default function OmrResultPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader
         title="OMR Result"
         subtitle={result?.testName ?? 'Your scanned answer sheet'}
@@ -69,15 +69,23 @@ export default function OmrResultPage() {
             items={TABS}
             value={tab}
             onChange={setTab}
-            className="mb-3"
+            className="mb-3 max-w-md"
           />
-          <TabPanel tabsId="omr-result" id="result" value={tab}>
-            <ScoreHero result={result} />
-            <ResultStats result={result} />
-            <h2 className="mt-5 mb-2 text-sm font-bold text-slate-700">
-              Answer review
-            </h2>
-            <AnswerReview answers={result.answers} />
+          <TabPanel
+            tabsId="omr-result"
+            id="result"
+            value={tab}
+            className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-6">
+            <div>
+              <ScoreHero result={result} />
+              <ResultStats result={result} />
+            </div>
+            <div>
+              <h2 className="mt-5 mb-2 text-sm font-bold text-slate-700 lg:mt-0">
+                Answer review
+              </h2>
+              <AnswerReview answers={result.answers} />
+            </div>
           </TabPanel>
           <TabPanel tabsId="omr-result" id="leaderboard" value={tab}>
             {leaderboard ? (
@@ -97,7 +105,7 @@ export default function OmrResultPage() {
 
           <Link
             to={PATHS.omr}
-            className="mt-6 flex min-h-12 items-center justify-center rounded-xl bg-blue-600 text-base font-bold text-white hover:bg-blue-700">
+            className="mt-6 flex min-h-12 items-center justify-center rounded-xl bg-blue-600 text-base font-bold text-white hover:bg-blue-700 lg:ml-auto lg:w-72">
             Scan another sheet
           </Link>
         </div>

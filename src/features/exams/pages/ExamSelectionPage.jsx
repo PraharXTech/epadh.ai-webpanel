@@ -73,7 +73,7 @@ export default function ExamSelectionPage({ changing = false }) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-sky-50">
-      <div className="mx-auto w-full max-w-3xl flex-1 px-5 pt-4">
+      <div className="mx-auto w-full max-w-6xl flex-1 px-5 pt-4 lg:px-8">
         <div className="mb-3 flex items-center justify-between">
           {changing ? (
             <button
@@ -120,7 +120,7 @@ export default function ExamSelectionPage({ changing = false }) {
             onRetry={() => dispatch(loadExams())}
           />
         ) : (
-          <ul className="mt-4 grid gap-3 pb-6 md:grid-cols-2">
+          <ul className="mt-4 grid gap-3 pb-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map(exam => (
               <li key={exam.id}>
                 <ExamCard
@@ -140,7 +140,7 @@ export default function ExamSelectionPage({ changing = false }) {
       </div>
 
       <div className="sticky bottom-0 border-t border-slate-200 bg-white px-5 pt-3 pb-4">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto flex max-w-6xl flex-col lg:items-end lg:px-3">
           {saveError ? (
             <p role="alert" className="mb-2 text-center text-sm text-red-500">
               {saveError}
@@ -149,6 +149,7 @@ export default function ExamSelectionPage({ changing = false }) {
           <Button
             size="lg"
             fullWidth
+            className="lg:w-96"
             loading={saving}
             disabled={!canContinue}
             onClick={handleContinue}>

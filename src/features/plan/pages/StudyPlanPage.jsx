@@ -72,7 +72,7 @@ export default function StudyPlanPage() {
   const { openPaywall } = usePaywall();
 
   return (
-    <div className="mx-auto max-w-5xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader
         title="Study plan"
         subtitle={pro ? 'Personal planner' : 'Basic daily plan'}
@@ -114,7 +114,7 @@ export default function StudyPlanPage() {
                 : 'Open a topic in the syllabus to get started.'}
             </p>
           </div>
-          <ul>
+          <ul className="lg:grid lg:grid-cols-2 lg:gap-x-4">
             {tasks.map(task => (
               <TaskRow key={task.id} task={task} />
             ))}
@@ -132,7 +132,7 @@ export default function StudyPlanPage() {
 
         <TabPanel tabsId="plan" id="week" value={tab}>
           {pro ? (
-            <div className="grid grid-cols-1 gap-x-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-4 lg:grid-cols-2 2xl:grid-cols-3">
               {week.map((d, i) => (
                 <section key={d.day} className="mb-3">
                   <h2 className="mb-1.5 text-sm font-bold text-slate-700">

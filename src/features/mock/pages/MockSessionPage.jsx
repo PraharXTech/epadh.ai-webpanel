@@ -395,7 +395,7 @@ export default function MockSessionPage() {
 
       <div className="flex min-h-0 flex-1">
         <div className="min-w-0 flex-1 overflow-y-auto pb-4">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-4xl">
             <div className="mx-4 rounded-2xl bg-white p-4 shadow-sm">
               <p
                 id="question-text"

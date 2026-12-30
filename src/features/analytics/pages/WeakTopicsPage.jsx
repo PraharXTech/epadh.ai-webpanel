@@ -33,7 +33,7 @@ export default function WeakTopicsPage() {
   const { openPaywall } = usePaywall();
 
   return (
-    <div className="mx-auto max-w-5xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader title="Weak topics" subtitle="Lowest accuracy first" />
       <div className="px-4">
         <FeatureGate
@@ -50,7 +50,7 @@ export default function WeakTopicsPage() {
               {`Nothing weak so far. Answer at least ${MIN_TOPIC_QUESTIONS} questions in a topic and it is ranked here when your accuracy is under 60%.`}
             </p>
           ) : (
-            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3">
               {weakTopics.map(t => {
                 const trend = TREND[t.trend] ?? TREND.flat;
                 return (

@@ -70,7 +70,7 @@ export default function ProfilePage() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl pb-8 lg:px-4 lg:pt-4">
+    <div className="app-page pb-8 lg:px-8 lg:pt-4">
       <div className="grid grid-cols-1 gap-x-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
         <div>
           <ProfileHero

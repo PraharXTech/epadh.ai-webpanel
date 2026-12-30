@@ -10,6 +10,23 @@
   /* Noto Sans Devanagari is loaded in index.html so Hindi text renders everywhere. */
   --font-sans:
     'Inter', 'Noto Sans Devanagari', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* How wide a page may grow (max-w-page). Wide enough that a laptop screen has no empty
+     bands beside the content; past it (very large monitors) the page centres. */
+  --container-page: 90rem;
+}
+
+/* The outer box of every app page: fills the space beside the sidebar up to max-w-page,
+   centred, with extra side padding from 1024 px (inner blocks keep their own px-4, so the
+   content sits 32 px from the edge on a desktop and 16 px on a phone). Pages then use
+   lg:/xl: grids so the width holds more content instead of stretching one column. */
+@utility app-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-page);
+  @variant lg {
+    padding-inline: --spacing(4);
+  }
 }
 
 @layer base {

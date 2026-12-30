@@ -51,7 +51,7 @@ export default function PaymentHistoryPage() {
   }, [dispatch]);
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader title="Payment history" />
       {history.length === 0 ? (
         status === 'loading' ? (
@@ -67,7 +67,7 @@ export default function PaymentHistoryPage() {
           </div>
         )
       ) : (
-        <ul className="flex flex-col gap-3 px-4">
+        <ul className="grid gap-3 px-4 lg:grid-cols-2">
           {history.map(item => (
             <Row key={item.id} item={item} />
           ))}

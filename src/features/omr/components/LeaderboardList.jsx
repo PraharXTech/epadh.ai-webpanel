@@ -88,52 +88,58 @@ export default function LeaderboardList({ leaderboard }) {
   const rest = entries.slice(3);
   const meListed = entries.some(e => e.isYou);
 
+  // From 1024 px: your place and the podium on the left, the list on the right (the same
+  // split as the Result tab).
   return (
-    <div>
-      {me ? (
-        <div className="mb-3 flex items-center rounded-2xl bg-blue-600 px-4 py-3">
-          <AppIcon name="medal" size={22} color="#fde68a" />
-          <div className="ml-3 flex-1">
-            <p className="text-sm font-bold text-white">
-              {`You are #${me.rank} of ${participants}`}
-            </p>
-            <p className="text-xs text-blue-100">
-              {`${formatMarks(me.score)} marks · ${me.accuracy}% accuracy`}
-            </p>
+    <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start lg:gap-6">
+      <div>
+        {me ? (
+          <div className="mb-3 flex items-center rounded-2xl bg-blue-600 px-4 py-3">
+            <AppIcon name="medal" size={22} color="#fde68a" />
+            <div className="ml-3 flex-1">
+              <p className="text-sm font-bold text-white">
+                {`You are #${me.rank} of ${participants}`}
+              </p>
+              <p className="text-xs text-blue-100">
+                {`${formatMarks(me.score)} marks · ${me.accuracy}% accuracy`}
+              </p>
+            </div>
           </div>
-        </div>
-      ) : null}
-
-      <ol
-        aria-label="Top three"
-        className="mb-3 flex items-end gap-2 rounded-2xl bg-white px-3 pt-4 shadow-sm">
-        {podium.map(entry => (
-          <PodiumSpot key={entry.id} entry={entry} />
-        ))}
-      </ol>
-
-      <ol
-        aria-label="Leaderboard"
-        className="rounded-2xl bg-white p-2 shadow-sm">
-        {rest.map(entry => (
-          <Row key={entry.id} entry={entry} />
-        ))}
-        {me && !meListed ? (
-          <>
-            <li
-              aria-hidden="true"
-              className="py-1 text-center text-xs text-slate-300">
-              • • •
-            </li>
-            <Row entry={me} />
-          </>
         ) : null}
-      </ol>
 
-      <p className="mt-2 text-[11px] leading-4 text-slate-400">
-        Ranking is among epadh.ai&apos;s own participants, not an official
-        national rank. Other students appear by first name and initial only.
-      </p>
+        <ol
+          aria-label="Top three"
+          className="mb-3 flex items-end gap-2 rounded-2xl bg-white px-3 pt-4 shadow-sm">
+          {podium.map(entry => (
+            <PodiumSpot key={entry.id} entry={entry} />
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <ol
+          aria-label="Leaderboard"
+          className="rounded-2xl bg-white p-2 shadow-sm">
+          {rest.map(entry => (
+            <Row key={entry.id} entry={entry} />
+          ))}
+          {me && !meListed ? (
+            <>
+              <li
+                aria-hidden="true"
+                className="py-1 text-center text-xs text-slate-300">
+                • • •
+              </li>
+              <Row entry={me} />
+            </>
+          ) : null}
+        </ol>
+
+        <p className="mt-2 text-[11px] leading-4 text-slate-400">
+          Ranking is among epadh.ai&apos;s own participants, not an official
+          national rank. Other students appear by first name and initial only.
+        </p>
+      </div>
     </div>
   );
 }

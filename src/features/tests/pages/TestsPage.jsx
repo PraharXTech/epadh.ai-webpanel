@@ -277,7 +277,7 @@ export default function TestsPage() {
             No tests match these filters.
           </p>
         ) : (
-          <ul className="grid grid-cols-1 gap-3 px-4 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 px-4 md:grid-cols-2 2xl:grid-cols-3">
             {visible.map(row => (
               <li key={row.id}>
                 <TestRow row={row} onPress={openRow} />
@@ -290,7 +290,7 @@ export default function TestsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl pb-8">
+    <div className="app-page pb-8">
       <div className="flex items-start justify-between px-4 pt-2 pb-1">
         <div className="flex-1 pr-3">
           <h1 className="text-2xl font-extrabold text-slate-900">Tests</h1>

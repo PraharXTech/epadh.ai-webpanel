@@ -58,7 +58,7 @@ export default function PracticeResultPage() {
 
   if (!result) {
     return (
-      <div className="mx-auto max-w-2xl">
+      <div className="app-page">
         <ScreenHeader title="Result" />
         <p className="px-8 pt-16 text-center text-sm text-slate-500">
           There is no test result to show.
@@ -84,113 +84,131 @@ export default function PracticeResultPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl pb-6">
+    <div className="app-page pb-6">
       <ScreenHeader
         title="Result"
         subtitle={`${result.topicName} · ${MODES[result.mode].label}`}
         onBack={done}
       />
 
-      <div className="mx-4 flex flex-col items-center rounded-2xl bg-blue-600 px-4 py-6">
-        <AppIcon name="trophy" size={28} color="#fde68a" />
-        <p className="mt-2 text-4xl font-extrabold text-white">
-          {`${result.score}/${result.total}`}
-        </p>
-        <p className="mt-1 text-sm text-blue-100">
-          {`Accuracy ${result.accuracy}% · ${formatDuration(result.timeSpentSec)}`}
-        </p>
+      {/* From 1024 px: score and next steps left, answer review right (the blocks keep their
+          mx-4, which spaces the columns). */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+        <div>
+          <div className="mx-4 flex flex-col items-center rounded-2xl bg-blue-600 px-4 py-6">
+            <AppIcon name="trophy" size={28} color="#fde68a" />
+            <p className="mt-2 text-4xl font-extrabold text-white">
+              {`${result.score}/${result.total}`}
+            </p>
+            <p className="mt-1 text-sm text-blue-100">
+              {`Accuracy ${result.accuracy}% · ${formatDuration(result.timeSpentSec)}`}
+            </p>
+          </div>
+
+          <div className="mx-4 mt-3 flex gap-2">
+            <Stat
+              label="Correct"
+              value={result.correct}
+              tint="text-green-600"
+            />
+            <Stat label="Wrong" value={result.wrong} tint="text-red-600" />
+            <Stat
+              label="Skipped"
+              value={result.skipped}
+              tint="text-slate-500"
+            />
+          </div>
+
+          <div className="mx-4 mt-4 flex gap-2">
+            {missed > 0 ? (
+              <Button
+                className="flex-1 bg-amber-500 hover:bg-amber-600"
+                onClick={retry}>
+                {`Retry ${missed} missed`}
+              </Button>
+            ) : null}
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={() => {
+                const topicId = result.topicId;
+                dispatch(clearResult());
+                navigate(PATHS.practiceSetup(topicId), { replace: true });
+              }}>
+              New test
+            </Button>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="mx-4 mt-5 mb-2 text-sm font-bold text-slate-700 lg:mt-0">
+            Review answers
+          </h2>
+          <div
+            role="group"
+            aria-label="Filter answers"
+            className="mx-4 mb-3 flex gap-2">
+            {FILTERS.map(f => (
+              <Chip
+                key={f.id}
+                selected={f.id === filter}
+                onClick={() => setFilter(f.id)}>
+                {f.label}
+              </Chip>
+            ))}
+          </div>
+
+          {items.length === 0 ? (
+            <p className="px-8 pt-4 text-center text-sm text-slate-500">
+              Nothing here. Well done!
+            </p>
+          ) : (
+            <ul>
+              {items.map(item => {
+                const verdict = verdictOf(item);
+                return (
+                  <li
+                    key={item.id}
+                    className="mx-4 mb-3 rounded-2xl bg-white p-4 shadow-sm">
+                    {item.ai ? <AiBadge /> : null}
+                    <p
+                      className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${verdict.bg} ${verdict.text}`}>
+                      {verdict.label}
+                    </p>
+                    <p className="text-sm leading-5 font-semibold text-slate-900">
+                      {item.text}
+                    </p>
+                    {item.chosen !== null && !item.correct ? (
+                      <p className="mt-2 text-xs text-red-600">
+                        Your answer: {LETTERS[item.chosen]}.{' '}
+                        {item.options[item.chosen]}
+                      </p>
+                    ) : null}
+                    <p className="mt-1 text-xs text-green-700">
+                      Correct answer: {LETTERS[item.answer]}.{' '}
+                      {item.options[item.answer]}
+                    </p>
+                    <p className="mt-2 text-xs leading-5 text-slate-600">
+                      {item.explanation}
+                    </p>
+                    <AskAiQuestionButton
+                      item={item}
+                      topicId={result.topicId}
+                      topicName={result.topicName}
+                    />
+                    {item.ai ? (
+                      <ReportQuestionButton questionId={item.id} />
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
       </div>
 
-      <div className="mx-4 mt-3 flex gap-2">
-        <Stat label="Correct" value={result.correct} tint="text-green-600" />
-        <Stat label="Wrong" value={result.wrong} tint="text-red-600" />
-        <Stat label="Skipped" value={result.skipped} tint="text-slate-500" />
-      </div>
-
-      <div className="mx-4 mt-4 flex gap-2">
-        {missed > 0 ? (
-          <Button
-            className="flex-1 bg-amber-500 hover:bg-amber-600"
-            onClick={retry}>
-            {`Retry ${missed} missed`}
-          </Button>
-        ) : null}
-        <Button
-          variant="outline"
-          className="flex-1"
-          onClick={() => {
-            const topicId = result.topicId;
-            dispatch(clearResult());
-            navigate(PATHS.practiceSetup(topicId), { replace: true });
-          }}>
-          New test
-        </Button>
-      </div>
-
-      <h2 className="mx-4 mt-5 mb-2 text-sm font-bold text-slate-700">
-        Review answers
-      </h2>
-      <div
-        role="group"
-        aria-label="Filter answers"
-        className="mx-4 mb-3 flex gap-2">
-        {FILTERS.map(f => (
-          <Chip
-            key={f.id}
-            selected={f.id === filter}
-            onClick={() => setFilter(f.id)}>
-            {f.label}
-          </Chip>
-        ))}
-      </div>
-
-      {items.length === 0 ? (
-        <p className="px-8 pt-4 text-center text-sm text-slate-500">
-          Nothing here. Well done!
-        </p>
-      ) : (
-        <ul>
-          {items.map(item => {
-            const verdict = verdictOf(item);
-            return (
-              <li
-                key={item.id}
-                className="mx-4 mb-3 rounded-2xl bg-white p-4 shadow-sm">
-                {item.ai ? <AiBadge /> : null}
-                <p
-                  className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${verdict.bg} ${verdict.text}`}>
-                  {verdict.label}
-                </p>
-                <p className="text-sm leading-5 font-semibold text-slate-900">
-                  {item.text}
-                </p>
-                {item.chosen !== null && !item.correct ? (
-                  <p className="mt-2 text-xs text-red-600">
-                    Your answer: {LETTERS[item.chosen]}.{' '}
-                    {item.options[item.chosen]}
-                  </p>
-                ) : null}
-                <p className="mt-1 text-xs text-green-700">
-                  Correct answer: {LETTERS[item.answer]}.{' '}
-                  {item.options[item.answer]}
-                </p>
-                <p className="mt-2 text-xs leading-5 text-slate-600">
-                  {item.explanation}
-                </p>
-                <AskAiQuestionButton
-                  item={item}
-                  topicId={result.topicId}
-                  topicName={result.topicName}
-                />
-                {item.ai ? <ReportQuestionButton questionId={item.id} /> : null}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mt-4 border-t border-slate-200 bg-white px-4 pt-3 pb-4 lg:bottom-0">
-        <Button size="lg" fullWidth onClick={done}>
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mt-4 border-t border-slate-200 bg-white px-4 pt-3 pb-4 lg:bottom-0 lg:flex lg:justify-end">
+        <Button size="lg" fullWidth className="lg:w-64" onClick={done}>
           Done
         </Button>
       </div>

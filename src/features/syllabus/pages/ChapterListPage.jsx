@@ -22,7 +22,7 @@ export default function ChapterListPage() {
   let body;
   if (subject) {
     body = (
-      <ul className="grid gap-2 md:grid-cols-2">
+      <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {subject.chapters.map((chapter, index) => (
           <li key={chapter.id}>
             <SyllabusRow
@@ -51,7 +51,7 @@ export default function ChapterListPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl pb-6">
+    <div className="app-page pb-6">
       <ScreenHeader
         title={subject?.name ?? 'Chapters'}
         subtitle={subject ? `${subject.percent}% complete` : undefined}

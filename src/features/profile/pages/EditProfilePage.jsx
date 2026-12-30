@@ -64,12 +64,15 @@ export default function EditProfilePage() {
   };
 
   return (
-    <div className="mx-auto max-w-xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader
         title="Edit profile"
         subtitle="Keep your details up to date"
       />
-      <form noValidate onSubmit={save} className="flex flex-col gap-4 px-4">
+      <form
+        noValidate
+        onSubmit={save}
+        className="mx-4 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-x-6 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-sm">
         <TextField
           label="Full name"
           icon="user"
@@ -120,7 +123,12 @@ export default function EditProfilePage() {
           </p>
         </div>
 
-        <Button type="submit" size="lg" fullWidth loading={saving}>
+        <Button
+          type="submit"
+          size="lg"
+          fullWidth
+          loading={saving}
+          className="lg:col-span-2 lg:w-64 lg:justify-self-end">
           {saving ? 'Saving…' : 'Save changes'}
         </Button>
       </form>

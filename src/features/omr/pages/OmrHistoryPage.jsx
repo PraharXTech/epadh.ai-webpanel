@@ -39,7 +39,7 @@ export default function OmrHistoryPage() {
     );
 
   return (
-    <div className="mx-auto max-w-3xl pb-8">
+    <div className="app-page pb-8">
       <ScreenHeader title="OMR History" subtitle="Your scanned answer sheets" />
       <div className="px-4">
         {history.length > 0 ? (
@@ -61,7 +61,7 @@ export default function OmrHistoryPage() {
                 tint="text-violet-600"
               />
             </div>
-            <ul className="flex flex-col gap-2">
+            <ul className="grid gap-2 lg:grid-cols-2">
               {history.map(scan => (
                 <ScanHistoryRow
                   key={scan.scanId}
