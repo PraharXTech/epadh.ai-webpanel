@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import AppIcon from '../common/AppIcon';
-
+ 
 // `icon` shows a leading icon; `prefix` shows any node (e.g. a country code) followed by a
 // divider. Use one or the other. `type="password"` adds the show / hide toggle (mobile:
 // `secureTextEntry`). Always pass `label`: it is read by screen readers, and is drawn above
