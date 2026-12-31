@@ -119,6 +119,10 @@ export default function MembershipPage() {
               alt=""
               className="absolute inset-0 h-full w-full object-cover object-right"
             />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-r from-sky-50/95 via-sky-50/70 via-55% to-transparent to-80%"
+            />
             <div className="relative p-4 sm:p-6">
               <div className="w-3/5">
                 <h2 className="text-lg leading-6 font-extrabold text-slate-900 sm:text-2xl sm:leading-8">

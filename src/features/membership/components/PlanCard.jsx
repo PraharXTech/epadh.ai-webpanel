@@ -45,11 +45,11 @@ export default function PlanCard({ plan, selected, onPress }) {
             {plan.description}
           </span>
         ) : null}
-        <span className="mt-1.5 flex items-baseline">
+        <span className="mt-1.5 flex flex-wrap items-baseline">
           <span className="text-xl font-extrabold text-slate-900">
             {formatPrice(plan.price, plan.currency)}
           </span>
-          <span className="ml-1 text-xs text-slate-500">{`/ ${plan.interval}`}</span>
+          <span className="ml-1 text-xs whitespace-nowrap text-slate-500">{`/ ${plan.interval}`}</span>
           {plan.compareAtPrice ? (
             <span className="ml-2 text-xs text-slate-400 line-through">
               {formatPrice(plan.compareAtPrice, plan.currency)}

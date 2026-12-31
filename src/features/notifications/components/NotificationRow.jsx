@@ -8,7 +8,7 @@ export default function NotificationRow({ item, onPress, onDismiss }) {
   const style = styleOf(item.type);
   return (
     <li
-      className={`relative flex rounded-2xl shadow-sm ${
+      className={`relative flex min-w-0 rounded-2xl shadow-sm ${
         item.read ? 'bg-white' : 'bg-blue-50'
       }`}>
       <button

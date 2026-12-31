@@ -15,6 +15,10 @@ export default function HeroBanner({ hero, onStart }) {
         height="446"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-r from-sky-50/95 via-sky-50/70 via-55% to-transparent to-80%"
+      />
       <div className="relative flex h-full min-h-[inherit] flex-col justify-between gap-3 p-3 sm:p-5">
         <div className="w-3/5 sm:max-w-md">
           <p className="inline-flex items-center rounded-full bg-white/80 px-3 py-1 text-[10px] font-medium text-blue-600 sm:text-xs">

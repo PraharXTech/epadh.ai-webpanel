@@ -9,7 +9,7 @@ export default function ScreenHeader({ title, subtitle, onBack, right }) {
   const goBack = onBack ?? (() => back());
 
   return (
-    <div className="flex items-center px-4 pt-2 pb-3">
+    <div className="flex flex-wrap items-center gap-y-2 px-4 pt-2 pb-3">
       <button
         type="button"
         onClick={goBack}
@@ -17,15 +17,15 @@ export default function ScreenHeader({ title, subtitle, onBack, right }) {
         className="mr-3 rounded-full p-2 hover:bg-slate-100">
         <AppIcon name="arrow-left" color="#0f172a" size={22} />
       </button>
-      <div className="min-w-0 flex-1">
-        <h1 className="truncate text-xl font-extrabold text-slate-900">
+      <div className="min-w-36 flex-1">
+        <h1 className="text-lg font-extrabold break-words text-slate-900 sm:text-xl">
           {title}
         </h1>
         {subtitle ? (
           <p className="truncate text-xs text-slate-500">{subtitle}</p>
         ) : null}
       </div>
-      {right}
+      {right ? <div className="ml-auto">{right}</div> : null}
     </div>
   );
 }

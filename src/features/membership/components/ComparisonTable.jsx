@@ -35,12 +35,12 @@ function Cell({ value, isPro }) {
   if (typeof value === 'boolean') {
     return value ? (
       <>
-        <AppIcon name="check" size={16} color="#16a34a" />
+        <AppIcon name="check" size={16} color="#16a34a" className="mx-auto" />
         <span className="sr-only">Included</span>
       </>
     ) : (
       <>
-        <AppIcon name="close" size={14} color="#cbd5e1" />
+        <AppIcon name="close" size={14} color="#cbd5e1" className="mx-auto" />
         <span className="sr-only">Not included</span>
       </>
     );

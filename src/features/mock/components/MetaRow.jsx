@@ -8,9 +8,10 @@ export default function MetaRow({ test, small = false, className = '' }) {
     { icon: 'trophy', text: `${test.marks} Marks` },
   ];
   return (
-    <ul className={`flex items-center justify-between ${className}`}>
+    <ul
+      className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 ${className}`}>
       {items.map(i => (
-        <li key={i.icon} className="flex items-center">
+        <li key={i.icon} className="flex items-center whitespace-nowrap">
           <AppIcon name={i.icon} size={small ? 11 : 13} color="#64748b" />
           <span
             className={`${

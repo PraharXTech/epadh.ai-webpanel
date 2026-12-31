@@ -311,7 +311,7 @@ export default function MockSessionPage() {
           <AppIcon name="arrow-left" color="#0f172a" size={22} />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-base font-extrabold text-slate-900">
+          <h1 className="line-clamp-2 text-sm leading-5 font-extrabold text-slate-900 sm:text-base">
             {session.testName}
           </h1>
           <p className="truncate text-xs text-slate-500">

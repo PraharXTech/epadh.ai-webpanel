@@ -22,15 +22,15 @@ export default function OmrScannerCard() {
         <AppIcon name="scan" size={24} color="#ffffff" />
       </span>
       <span className="relative ml-3 min-w-0 flex-1">
-        <span className="flex items-center">
+        <span className="flex flex-wrap items-center gap-x-2">
           <span className="text-base font-extrabold text-white">
             AI OMR Scanner
           </span>
-          <span className="ml-2 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
+          <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
             FREE
           </span>
         </span>
-        <span className="block truncate text-xs text-blue-100">
+        <span className="block text-xs text-blue-100">
           Get your score, rank and answer review
         </span>
       </span>
