@@ -30,7 +30,7 @@ function Row({ item }) {
         <p className="mt-0.5 text-xs text-slate-500">
           {formatDateTime(item.paidAt)}
         </p>
-        <p className="mt-0.5 truncate text-[11px] text-slate-400">{item.id}</p>
+        <p className="mt-0.5 text-xs break-words text-slate-400">{item.id}</p>
       </div>
       <p className="ml-3 text-base font-extrabold text-slate-900">
         {formatPrice(item.amount, item.currency)}

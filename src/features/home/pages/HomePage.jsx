@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import AppIcon from '@/components/common/AppIcon';
 import NoticeBanner from '@/components/common/NoticeBanner';
+import SectionHeader from '@/components/common/SectionHeader';
 import ErrorState from '@/components/feedback/ErrorState';
 import useContinueLearning from '@/features/activity/hooks/useContinueLearning';
 import usePerformance from '@/features/analytics/hooks';
@@ -105,7 +106,7 @@ export default function HomePage() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 px-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 px-4 sm:gap-5 lg:grid-cols-2">
         <div className="lg:col-span-2">
           <HeroBanner
             hero={data.hero}
@@ -133,13 +134,16 @@ export default function HomePage() {
           doneCount={plan.doneCount}
           minutes={plan.minutes}
         />
-        <div className="grid grid-cols-2 gap-3">
-          <StudyTimeCard
-            minutes={streak.todayMinutes}
-            targetMinutes={streak.targetMinutes}
-          />
-          <StreakCard streak={streak} />
-        </div>
+        <section aria-label="Your activity" className="flex flex-col">
+          <SectionHeader title="Your Activity" />
+          <div className="grid flex-1 grid-cols-2 gap-3">
+            <StudyTimeCard
+              minutes={streak.todayMinutes}
+              targetMinutes={streak.targetMinutes}
+            />
+            <StreakCard streak={streak} />
+          </div>
+        </section>
         <ContinueLearning
           items={continueItem ? [continueItem] : []}
           onContinue={resume}

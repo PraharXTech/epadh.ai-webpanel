@@ -28,7 +28,7 @@ export default function CompleteProfileCard({ percent, missing, to }) {
             key={step.id}
             className="flex items-center rounded-full bg-blue-50 px-2.5 py-1">
             <AppIcon name="plus" size={11} color="#2563eb" />
-            <span className="ml-1 text-[11px] font-semibold text-blue-700">
+            <span className="ml-1 text-xs font-semibold text-blue-700">
               {step.label}
             </span>
           </span>

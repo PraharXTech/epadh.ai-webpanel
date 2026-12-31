@@ -15,7 +15,7 @@ const WRAPPER = {
 };
 const PANEL = {
   center: 'w-full max-w-sm rounded-3xl',
-  bottom: 'w-full max-h-[90dvh] rounded-t-3xl sm:max-w-md sm:rounded-3xl',
+  bottom: 'w-full max-h-[90dvh] rounded-t-3xl sm:max-w-xs sm:rounded-2xl',
   right: 'h-full w-full max-w-md overflow-y-auto',
 };
 

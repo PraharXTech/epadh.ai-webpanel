@@ -95,7 +95,7 @@ export default function ExamSelectionPage({ changing = false }) {
             </>
           )}
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="text-lg font-extrabold text-slate-900">
           {changing ? 'Your exams' : 'Choose your exams'}
         </h1>
         <p className="mt-1 mb-4 text-sm text-slate-500">

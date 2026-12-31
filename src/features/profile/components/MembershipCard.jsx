@@ -7,8 +7,8 @@ const Usage = ({ label, used, limit }) => {
   return (
     <span className="mt-2 block">
       <span className="flex justify-between">
-        <span className="text-[11px] text-slate-300">{label}</span>
-        <span className="text-[11px] font-semibold text-white">
+        <span className="text-xs text-slate-300">{label}</span>
+        <span className="text-xs font-semibold text-white">
           {used}/{limit} today
         </span>
       </span>
@@ -50,7 +50,7 @@ export default function MembershipCard({
           <AppIcon name="crown" size={16} color="#fbbf24" />
         </span>
         <span className="ml-3 flex-1">
-          <span className="block text-[10px] tracking-wider text-slate-400 uppercase">
+          <span className="block text-xs tracking-wider text-slate-400 uppercase">
             Membership
           </span>
           <span className="block text-base font-extrabold text-white">

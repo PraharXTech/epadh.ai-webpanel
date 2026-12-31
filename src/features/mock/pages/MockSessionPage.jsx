@@ -311,10 +311,10 @@ export default function MockSessionPage() {
           <AppIcon name="arrow-left" color="#0f172a" size={22} />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="line-clamp-2 text-sm leading-5 font-extrabold text-slate-900 sm:text-base">
+          <h1 className="text-base leading-5 font-extrabold break-words text-slate-900">
             {session.testName}
           </h1>
-          <p className="truncate text-xs text-slate-500">
+          <p className="text-xs break-words text-slate-500">
             {`Question ${session.current + 1} of ${total}`}
             {currentSection ? ` · ${currentSection.subjectName}` : ''}
             {sync === 'offline' ? ' · Offline, will sync' : ''}
@@ -323,7 +323,7 @@ export default function MockSessionPage() {
         {tabLeaves > 0 ? (
           <span
             title="Times you left this tab. Only counted, never penalised."
-            className="mr-2 hidden items-center rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800 sm:flex">
+            className="mr-2 hidden items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800 sm:flex">
             {`Left tab ${tabLeaves}×`}
           </span>
         ) : null}
@@ -368,7 +368,7 @@ export default function MockSessionPage() {
         <div
           role="group"
           aria-label="Sections"
-          className="mb-2 flex shrink-0 gap-2 overflow-x-auto px-4 pb-1">
+          className="mb-2 flex shrink-0 flex-wrap gap-2 px-4 pb-1">
           {session.sections.map(s => (
             <Chip
               key={s.subjectId}
@@ -518,8 +518,8 @@ export default function MockSessionPage() {
             <li
               key={label}
               className="flex-1 rounded-xl bg-slate-50 py-3 text-center">
-              <p className={`text-xl font-extrabold ${tint}`}>{value}</p>
-              <p className="mt-0.5 text-[11px] text-slate-500">{label}</p>
+              <p className={`text-base font-extrabold ${tint}`}>{value}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{label}</p>
             </li>
           ))}
         </ul>

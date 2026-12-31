@@ -186,7 +186,7 @@ export default function MockInstructionsPage() {
             ))}
           </ul>
 
-          <p className="mx-4 mt-4 text-[11px] leading-4 text-slate-400">
+          <p className="mx-4 mt-4 text-xs leading-4 text-slate-400">
             Your rank and percentile after this test are among epadh.ai's own
             participants, not an official national rank.
           </p>

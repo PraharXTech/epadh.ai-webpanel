@@ -275,7 +275,7 @@ export default function PracticeSessionPage() {
           <AppIcon name="arrow-left" color="#0f172a" size={22} />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-base font-extrabold text-slate-900">
+          <h1 className="text-base font-extrabold break-words text-slate-900">
             {session.topicName}
           </h1>
           <p className="text-xs text-slate-500">

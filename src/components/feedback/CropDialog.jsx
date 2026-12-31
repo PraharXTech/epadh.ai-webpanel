@@ -45,7 +45,7 @@ export default function CropDialog({
       <div className="p-4">
         <h3
           aria-hidden="true"
-          className="mb-3 text-lg font-bold text-slate-900">
+          className="mb-3 text-base font-bold text-slate-900">
           {title}
         </h3>
         <div className="relative h-72 overflow-hidden rounded-2xl bg-slate-900 sm:h-80">

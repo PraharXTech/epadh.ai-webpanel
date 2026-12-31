@@ -16,7 +16,7 @@ export default function OfflineBanner() {
       <AppIcon name="wifi-off" size={16} color="#fbbf24" />
       <div className="ml-3 flex-1">
         <p className="text-xs font-bold text-white">{t('offline.title')}</p>
-        <p className="text-[11px] text-slate-300">{t('offline.message')}</p>
+        <p className="text-xs text-slate-300">{t('offline.message')}</p>
       </div>
     </div>
   );

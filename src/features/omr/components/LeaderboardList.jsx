@@ -32,7 +32,7 @@ const PodiumSpot = ({ entry }) => {
           {initialsOf(entry.name)}
         </span>
       </span>
-      <span className="mt-1 max-w-full truncate text-xs font-semibold text-slate-900">
+      <span className="mt-1 max-w-full text-xs font-semibold break-words text-slate-900">
         {entry.isYou ? 'You' : entry.name}
       </span>
       <span className="text-xs font-bold text-blue-600">
@@ -55,14 +55,14 @@ const Row = ({ entry }) => (
       entry.isYou ? 'bg-blue-50' : ''
     }`}>
     <span className="w-10 text-sm font-bold text-slate-500">{`#${entry.rank}`}</span>
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-600">
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
       {initialsOf(entry.name)}
     </span>
     <span className="ml-3 min-w-0 flex-1">
-      <span className="block truncate text-sm font-semibold text-slate-900">
+      <span className="block text-sm font-semibold break-words text-slate-900">
         {entry.isYou ? `${entry.name} (You)` : entry.name}
       </span>
-      <span className="block text-[11px] text-slate-400">{`${entry.accuracy}% accuracy`}</span>
+      <span className="block text-xs text-slate-400">{`${entry.accuracy}% accuracy`}</span>
     </span>
     <span className="text-sm font-extrabold text-slate-900">
       {formatMarks(entry.score)}
@@ -135,7 +135,7 @@ export default function LeaderboardList({ leaderboard }) {
           ) : null}
         </ol>
 
-        <p className="mt-2 text-[11px] leading-4 text-slate-400">
+        <p className="mt-2 text-xs leading-4 text-slate-400">
           Ranking is among epadh.ai&apos;s own participants, not an official
           national rank. Other students appear by first name and initial only.
         </p>

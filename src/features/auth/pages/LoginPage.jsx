@@ -62,7 +62,7 @@ export default function LoginPage() {
           <AppIcon name="smartphone" color="#2563eb" size={24} />
         </span>
         <div className="ml-3 flex-1">
-          <h1 className="text-xl font-extrabold text-slate-900">
+          <h1 className="text-base font-extrabold text-slate-900">
             Welcome Back!
           </h1>
           <p className="text-sm text-slate-500">

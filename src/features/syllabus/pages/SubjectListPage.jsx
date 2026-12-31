@@ -55,7 +55,7 @@ export default function SubjectListPage() {
             <p className="text-sm font-semibold text-slate-700">
               Syllabus completed
             </p>
-            <p className="text-lg font-extrabold text-blue-600">
+            <p className="text-base font-extrabold text-blue-600">
               {progress.percent}%
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function SubjectListPage() {
   return (
     <div className="app-page pb-6" aria-busy={refreshing}>
       <div className="flex items-center justify-between px-4 pt-2 pb-3">
-        <h1 className="text-xl font-extrabold text-slate-900">Syllabus</h1>
+        <h1 className="text-base font-extrabold text-slate-900">Syllabus</h1>
         <button
           type="button"
           onClick={refresh}

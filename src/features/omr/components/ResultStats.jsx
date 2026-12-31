@@ -2,7 +2,7 @@ import { formatMarks } from '../utils/omrResult';
 
 const Tile = ({ label, value, tint }) => (
   <div className="rounded-2xl bg-white px-4 py-3 shadow-sm">
-    <p className={`text-2xl font-extrabold ${tint}`}>{value}</p>
+    <p className={`text-lg font-extrabold ${tint}`}>{value}</p>
     <p className="mt-0.5 text-xs text-slate-500">{label}</p>
   </div>
 );

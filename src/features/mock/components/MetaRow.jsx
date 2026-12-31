@@ -15,7 +15,7 @@ export default function MetaRow({ test, small = false, className = '' }) {
           <AppIcon name={i.icon} size={small ? 11 : 13} color="#64748b" />
           <span
             className={`${
-              small ? 'ml-0.5 text-[10px]' : 'ml-1 text-xs'
+              small ? 'ml-0.5 text-xs' : 'ml-1 text-xs'
             } text-slate-600`}>
             {i.text}
           </span>

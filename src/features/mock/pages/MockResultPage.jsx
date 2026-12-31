@@ -35,8 +35,8 @@ const verdictOf = item => {
 
 const Stat = ({ label, value, tint }) => (
   <li className="flex-1 rounded-xl bg-white py-3 text-center">
-    <p className={`text-lg font-extrabold ${tint}`}>{value}</p>
-    <p className="mt-0.5 text-[11px] text-slate-500">{label}</p>
+    <p className={`text-base font-extrabold ${tint}`}>{value}</p>
+    <p className="mt-0.5 text-xs text-slate-500">{label}</p>
   </li>
 );
 
@@ -168,7 +168,7 @@ export default function MockResultPage() {
               )}
             </div>
           </section>
-          <p className="mx-4 mt-2 text-[11px] leading-4 text-slate-400">
+          <p className="mx-4 mt-2 text-xs leading-4 text-slate-400">
             Ranking is among epadh.ai's own participants, not an official
             national rank.
           </p>
@@ -231,10 +231,10 @@ export default function MockResultPage() {
                     className="mx-4 mb-3 rounded-2xl bg-white p-4 shadow-sm">
                     <div className="mb-2 flex items-center justify-between">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${verdict.bg} ${verdict.text}`}>
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${verdict.bg} ${verdict.text}`}>
                         {verdict.label}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         {item.subjectName}
                       </span>
                     </div>

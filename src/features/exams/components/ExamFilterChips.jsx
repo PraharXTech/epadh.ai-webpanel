@@ -12,7 +12,7 @@ export default function ExamFilterChips({ exams, value, onChange }) {
     <div
       role="group"
       aria-label="Filter by exam"
-      className="mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
+      className="mb-3 flex flex-wrap gap-2 px-4 pb-1">
       {chips.map(chip => (
         <Chip
           key={chip.id ?? 'all'}

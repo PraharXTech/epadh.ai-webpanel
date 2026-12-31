@@ -45,8 +45,8 @@ const duration = seconds =>
 
 const Stat = ({ label, value }) => (
   <div className="flex-1 rounded-xl bg-white py-3 text-center">
-    <p className="text-lg font-extrabold text-slate-900">{value}</p>
-    <p className="mt-0.5 text-[11px] text-slate-500">{label}</p>
+    <p className="text-base font-extrabold text-slate-900">{value}</p>
+    <p className="mt-0.5 text-xs text-slate-500">{label}</p>
   </div>
 );
 
@@ -198,10 +198,10 @@ export default function StreakPage() {
                             : ''
                         }`}>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-semibold text-slate-900">
+                          <span className="block text-sm font-semibold break-words text-slate-900">
                             {s.name}
                           </span>
-                          <span className="block text-[11px] text-slate-500">
+                          <span className="block text-xs text-slate-500">
                             {s.typeLabel} · {TIME.format(new Date(s.end))}
                           </span>
                         </span>

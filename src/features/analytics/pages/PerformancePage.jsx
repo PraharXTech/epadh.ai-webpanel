@@ -79,7 +79,7 @@ export default function PerformancePage() {
           className="flex items-end rounded-2xl bg-white px-3 pt-4 pb-3 shadow-sm">
           {perf.activity.map(a => (
             <div key={a.day} className="flex flex-1 flex-col items-center">
-              <span className="mb-1 h-4 text-[10px] text-slate-400">
+              <span className="mb-1 h-4 text-xs text-slate-400">
                 {a.minutes ? `${a.minutes}m` : ''}
               </span>
               <div className="flex h-24 w-4 flex-col justify-end rounded-full bg-slate-100 sm:w-6">
@@ -89,7 +89,7 @@ export default function PerformancePage() {
                   style={{ height: `${(a.minutes / maxMinutes) * 100}%` }}
                 />
               </div>
-              <span className="mt-1 text-[10px] text-slate-500">{a.label}</span>
+              <span className="mt-1 text-xs text-slate-500">{a.label}</span>
             </div>
           ))}
         </div>

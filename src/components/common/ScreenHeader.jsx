@@ -18,11 +18,11 @@ export default function ScreenHeader({ title, subtitle, onBack, right }) {
         <AppIcon name="arrow-left" color="#0f172a" size={22} />
       </button>
       <div className="min-w-36 flex-1">
-        <h1 className="text-lg font-extrabold break-words text-slate-900 sm:text-xl">
+        <h1 className="text-base font-extrabold break-words text-slate-900">
           {title}
         </h1>
         {subtitle ? (
-          <p className="truncate text-xs text-slate-500">{subtitle}</p>
+          <p className="text-xs break-words text-slate-500">{subtitle}</p>
         ) : null}
       </div>
       {right ? <div className="ml-auto">{right}</div> : null}

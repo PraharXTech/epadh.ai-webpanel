@@ -25,7 +25,7 @@ function GoogleG() {
 }
 
 const BUTTON =
-  'flex h-12 w-full items-center justify-center gap-3 rounded-full border border-slate-200 bg-white text-[15px] font-semibold text-slate-900 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60';
+  'flex h-12 w-full items-center justify-center gap-3 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60';
 
 // "Continue with Google". Three modes, chosen by configuration:
 //   mock mode (VITE_USE_MOCK_API on)   our button calls `onPress`, like the mobile mock

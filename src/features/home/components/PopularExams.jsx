@@ -7,25 +7,25 @@ const formatCount = n =>
 
 export default function PopularExams({ exams }) {
   return (
-    <section aria-label="Popular exams">
+    <section aria-label="Popular exams" className="flex flex-col">
       <SectionHeader
         title="Popular Exams"
         actionLabel="View All"
         actionTo={PATHS.examSelect}
       />
-      <ul className="grid grid-cols-5 gap-2">
+      <ul className="grid flex-1 grid-cols-3 gap-2 sm:grid-cols-5">
         {exams.map(e => (
           <li
             key={e.id}
-            className="flex h-[76px] flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-1">
+            className="flex min-h-[76px] flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-1">
             <span className="mb-1">
               <AppIcon name={e.icon} color={e.color} size={24} />
             </span>
-            <span className="w-full truncate text-center text-[10px] font-semibold text-slate-800">
+            <span className="w-full text-center text-xs font-semibold break-words text-slate-800">
               {e.name}
             </span>
             {e.testCount ? (
-              <span className="text-center text-[9px] text-slate-400">
+              <span className="text-center text-xs text-slate-400">
                 {`${formatCount(e.testCount)} tests`}
               </span>
             ) : null}

@@ -101,7 +101,7 @@ export default function PaymentSuccessPage() {
             </span>
           </span>
         </div>
-        <h1 className="mt-2 text-center text-2xl font-extrabold text-slate-900">
+        <h1 className="mt-2 text-center text-lg font-extrabold text-slate-900">
           Payment Successful!
         </h1>
         <p className="mt-2 text-center text-sm leading-5 text-slate-500">
@@ -120,7 +120,7 @@ export default function PaymentSuccessPage() {
             <p className="text-sm font-extrabold text-slate-900">
               {receipt.planName}
             </p>
-            <span className="ml-2 flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+            <span className="ml-2 flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">
               <span
                 aria-hidden="true"
                 className="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-600"
@@ -137,7 +137,7 @@ export default function PaymentSuccessPage() {
             {formatPrice(receipt.amount, receipt.currency)}
           </p>
           {plan ? (
-            <p className="text-[11px] text-slate-500">{`per ${plan.interval}`}</p>
+            <p className="text-xs text-slate-500">{`per ${plan.interval}`}</p>
           ) : null}
         </div>
       </section>
@@ -154,7 +154,7 @@ export default function PaymentSuccessPage() {
               className={`flex h-9 w-9 items-center justify-center rounded-full ${item.bg}`}>
               <AppIcon name={item.icon} size={16} color={item.color} />
             </span>
-            <span className="mt-1.5 text-center text-[10px] leading-3 font-semibold text-slate-700">
+            <span className="mt-1.5 text-center text-xs leading-3 font-semibold text-slate-700">
               {item.label}
             </span>
           </li>

@@ -37,7 +37,7 @@ export default function DailyGoalCard({
         </span>
         <div className="ml-3 min-w-0 flex-1">
           <p className="text-sm font-bold text-slate-900">Daily study goal</p>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             {reached
               ? 'Goal reached — great work today!'
               : `${targetMinutes - minutesToday} min to go`}
@@ -68,7 +68,7 @@ export default function DailyGoalCard({
         label="Daily goal progress"
         className="mt-2"
       />
-      <p className="mt-1 text-[11px] text-slate-500">
+      <p className="mt-1 text-xs text-slate-500">
         {minutesToday} of {targetMinutes} minutes studied today
       </p>
     </div>

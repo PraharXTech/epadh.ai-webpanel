@@ -46,7 +46,7 @@ export default function PlanCard({ plan, selected, onPress }) {
           </span>
         ) : null}
         <span className="mt-1.5 flex flex-wrap items-baseline">
-          <span className="text-xl font-extrabold text-slate-900">
+          <span className="text-base font-extrabold text-slate-900">
             {formatPrice(plan.price, plan.currency)}
           </span>
           <span className="ml-1 text-xs whitespace-nowrap text-slate-500">{`/ ${plan.interval}`}</span>
@@ -61,7 +61,7 @@ export default function PlanCard({ plan, selected, onPress }) {
       <span className="flex shrink-0 flex-col items-end">
         {pillLabel ? (
           <span
-            className={`mb-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+            className={`mb-2 rounded-full px-2 py-0.5 text-xs font-bold ${
               plan.popular
                 ? 'bg-amber-100 text-amber-700'
                 : 'bg-emerald-100 text-emerald-700'

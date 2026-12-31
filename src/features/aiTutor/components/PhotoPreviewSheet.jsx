@@ -16,7 +16,7 @@ export default function PhotoPreviewSheet({ image, onCancel, onSend }) {
       onClose={onCancel}>
       <div className="px-5 pt-4 pb-8">
         <div className="mb-3 flex items-center justify-between">
-          <p aria-hidden="true" className="text-lg font-bold text-slate-900">
+          <p aria-hidden="true" className="text-base font-bold text-slate-900">
             Send this photo?
           </p>
           <button

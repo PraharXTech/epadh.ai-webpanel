@@ -36,7 +36,7 @@ export default function TestsStatsRow({ stats, onRankPress }) {
     },
   ];
   return (
-    <ul className="mx-4 mt-3 flex rounded-2xl bg-white p-3 shadow-sm">
+    <ul className="mx-4 mt-3 flex rounded-2xl bg-white p-2 shadow-sm sm:p-3">
       {tiles.map((tile, i) => {
         const inner = (
           <>
@@ -44,7 +44,7 @@ export default function TestsStatsRow({ stats, onRankPress }) {
             <span className="mt-1 text-base font-extrabold text-slate-900">
               {tile.value}
             </span>
-            <span className="text-center text-[10px] text-slate-500 sm:text-xs">
+            <span className="text-center text-xs leading-3 text-slate-500">
               {tile.label}
             </span>
           </>

@@ -20,43 +20,43 @@ export default function PaperRow({
         type="button"
         onClick={() => onPress(paper)}
         aria-label={`Open ${paper.title}`}
-        className="flex w-full items-center rounded-2xl bg-white py-3 pr-14 pl-3 text-left shadow-sm transition-colors hover:bg-slate-50">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100">
+        className="flex w-full items-center rounded-2xl bg-white py-2.5 pr-12 pl-2.5 text-left shadow-sm transition-colors hover:bg-slate-50 sm:py-3 sm:pr-14 sm:pl-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 sm:h-11 sm:w-11">
           <AppIcon
             name={locked ? 'lock' : 'file-text'}
             size={20}
             color="#7c3aed"
           />
         </span>
-        <span className="ml-3 min-w-0 flex-1">
+        <span className="ml-2.5 min-w-0 flex-1 sm:ml-3">
           {showExam ? (
-            <span className="mb-0.5 block truncate text-[11px] font-bold text-violet-600">
+            <span className="mb-0.5 block text-xs font-bold break-words text-violet-600">
               {paper.examName}
             </span>
           ) : null}
           <span className="flex items-center">
-            <span className="shrink truncate text-sm font-bold text-slate-900">
+            <span className="shrink text-sm font-bold break-words text-slate-900">
               {paperLabel(paper)}
             </span>
             {paper.premium ? (
-              <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-700">
+              <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-700">
                 PRO
               </span>
             ) : null}
             {viewed ? (
               <span className="ml-2 inline-flex items-center">
                 <AppIcon name="circle-check" size={13} color="#16a34a" />
-                <span className="ml-0.5 text-[10px] font-semibold text-green-700">
+                <span className="ml-0.5 text-xs font-semibold text-green-700">
                   Viewed
                 </span>
               </span>
             ) : null}
           </span>
-          <span className="mt-0.5 block truncate text-xs text-slate-500">
+          <span className="mt-0.5 block text-xs leading-4 text-slate-500">
             {describePaper(paper)}
           </span>
           {paper.answerKeyUrl ? (
-            <span className="mt-0.5 block text-[11px] font-semibold text-blue-600">
+            <span className="mt-0.5 block text-xs font-semibold text-blue-600">
               Answer key included
             </span>
           ) : null}

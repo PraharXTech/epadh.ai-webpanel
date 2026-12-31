@@ -170,13 +170,13 @@ export default function HistoryPage() {
                     onClick={() => open(item)}
                     className="flex w-full items-center rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-slate-900">
+                      <span className="block text-sm font-bold break-words text-slate-900">
                         {item.title}
                       </span>
-                      <span className="mt-0.5 block truncate text-xs text-slate-500">
+                      <span className="mt-0.5 block text-xs break-words text-slate-500">
                         {item.subtitle}
                       </span>
-                      <span className="mt-0.5 block text-[11px] text-slate-400">
+                      <span className="mt-0.5 block text-xs text-slate-400">
                         {dateOf(item.finishedAt)}
                       </span>
                     </span>

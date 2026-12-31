@@ -63,7 +63,7 @@ const SheetPreview = ({ sheet, scanning, onRemove }) => (
     </div>
     <div className="flex items-center px-4 py-3">
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-900">
+        <p className="text-sm font-semibold break-words text-slate-900">
           {sheet.kind === 'pdf' ? sheet.name : 'OMR sheet photo'}
         </p>
         <p className="text-xs text-slate-500">
@@ -134,22 +134,26 @@ export default function OmrScanPage() {
       />
 
       {/* Sheet on the left, ways to add it, Scan and tips on the right from 1024 px. */}
-      <div className="px-4 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-6">
-        <div>
+      <div className="px-4 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-6">
+        <div className="flex flex-col">
+          {/* Same heading row as the right column, so the cards start on one line. */}
+          <h2 className="mb-2 hidden text-sm font-bold text-slate-800 lg:block">
+            Your sheet
+          </h2>
           {sheet ? (
             <SheetPreview sheet={sheet} scanning={uploading} onRemove={clear} />
           ) : (
             <div
               data-testid="omr-dropzone"
-              className={`flex flex-col items-center rounded-3xl border-2 border-dashed px-6 py-10 transition-colors lg:py-24 ${
+              className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-6 transition-colors lg:flex-1 ${
                 dragging
                   ? 'border-blue-500 bg-blue-50'
                   : 'border-blue-200 bg-white'
               }`}>
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
-                <AppIcon name="scan" size={30} color="#2563eb" />
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
+                <AppIcon name="scan" size={22} color="#2563eb" />
               </span>
-              <p className="mt-3 text-base font-bold text-slate-900">
+              <p className="mt-2 text-sm font-bold text-slate-900">
                 Add your OMR sheet
               </p>
               <p className="mt-1 text-center text-xs text-slate-500">

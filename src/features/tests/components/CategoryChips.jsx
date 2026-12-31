@@ -12,7 +12,7 @@ export default function CategoryChips({
     <div
       role="group"
       aria-label={label}
-      className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-1">
+      className="flex shrink-0 flex-wrap gap-2 px-4 pb-1">
       {options.map(o => (
         <Chip
           key={o.id}

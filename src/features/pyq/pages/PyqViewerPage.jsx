@@ -91,11 +91,11 @@ export default function PyqViewerPage() {
           <AppIcon name="arrow-left" color="#0f172a" size={22} />
         </button>
         <div className="ml-3 min-w-0 flex-1">
-          <h1 className="truncate text-base font-bold text-slate-900">
+          <h1 className="text-base font-bold break-words text-slate-900">
             {paper ? paperLabel(paper) : 'Previous Year Paper'}
           </h1>
           {paper ? (
-            <p className="truncate text-[11px] text-slate-500">{paper.title}</p>
+            <p className="text-xs break-words text-slate-500">{paper.title}</p>
           ) : null}
         </div>
         {paper ? (

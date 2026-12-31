@@ -34,7 +34,7 @@ export default function TopBar({ onMenu }) {
         {unread > 0 ? (
           <span
             aria-hidden="true"
-            className="absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">
+            className="absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         ) : null}

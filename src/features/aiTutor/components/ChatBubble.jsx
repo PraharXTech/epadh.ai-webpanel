@@ -65,7 +65,7 @@ export default function ChatBubble({ message, onRate }) {
             <img
               src={message.imageUri}
               alt="Photo you sent"
-              className="h-40 w-56 object-cover"
+              className="h-40 w-56 object-contain"
             />
           ) : null}
           {message.text ? (
@@ -88,7 +88,7 @@ export default function ChatBubble({ message, onRate }) {
         </div>
 
         <div className="mt-1 flex items-center px-1">
-          <span className="text-[10px] text-slate-400">
+          <span className="text-xs text-slate-400">
             {timeOf(message.createdAt)}
           </span>
           {isAi ? (

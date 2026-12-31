@@ -6,9 +6,9 @@ function Action({ icon, label, onPress, color = '#0f172a' }) {
     <button
       type="button"
       onClick={onPress}
-      className="flex h-14 w-full items-center border-b border-slate-100 text-left hover:bg-slate-50">
-      <AppIcon name={icon} color={color} size={22} />
-      <span className="ml-4 text-base text-slate-800">{label}</span>
+      className="flex h-11 w-full items-center border-b border-slate-100 text-left last:border-b-0 hover:bg-slate-50">
+      <AppIcon name={icon} color={color} size={18} />
+      <span className="ml-3 text-sm text-slate-800">{label}</span>
     </button>
   );
 }

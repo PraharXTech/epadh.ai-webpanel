@@ -129,7 +129,7 @@ function Viewer({ itemId, item }) {
             onProgress={handleProgress}
           />
           <div className="px-4 pt-4">
-            <h1 className="text-lg font-bold text-slate-900">{item.title}</h1>
+            <h1 className="text-base font-bold text-slate-900">{item.title}</h1>
             <p className="mt-1 text-sm text-slate-500">{describeItem(item)}</p>
             {subject ? (
               <p className="mt-3 text-sm font-semibold text-slate-700">
@@ -171,7 +171,7 @@ function Viewer({ itemId, item }) {
           className="rounded-full p-2 hover:bg-slate-100">
           <AppIcon name="arrow-left" color="#0f172a" size={22} />
         </button>
-        <p className="ml-3 min-w-0 flex-1 truncate text-base font-bold text-slate-900">
+        <p className="ml-3 min-w-0 flex-1 text-base font-bold break-words text-slate-900">
           {item.title}
         </p>
         {html ? (
@@ -184,7 +184,7 @@ function Viewer({ itemId, item }) {
             <HeaderButton
               label="Larger text"
               onClick={() => dispatch(setFontSize(fontSize + FONT_STEP))}>
-              <span className="text-lg font-bold text-slate-700">A+</span>
+              <span className="text-base font-bold text-slate-700">A+</span>
             </HeaderButton>
           </>
         ) : null}

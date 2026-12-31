@@ -41,7 +41,7 @@ export default function LegalDocument({ doc, icon }) {
           </span>
           <div className="ml-3 flex-1">
             <p className="text-sm font-bold text-slate-900">{doc.title}</p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-500">
               Last updated {LEGAL_LAST_UPDATED}
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function LegalDocument({ doc, icon }) {
             <span className="block text-sm font-semibold text-slate-900">
               Questions? Write to us
             </span>
-            <span className="block text-[11px] text-slate-500">
+            <span className="block text-xs text-slate-500">
               {SUPPORT.email}
             </span>
           </span>

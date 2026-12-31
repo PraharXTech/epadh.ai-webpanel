@@ -25,7 +25,7 @@ const ContactCard = ({ icon, color, bg, title, hint, onPress }) => (
       <AppIcon name={icon} size={18} color={color} />
     </span>
     <span className="mt-2 block text-sm font-bold text-slate-900">{title}</span>
-    <span className="mt-0.5 block text-[11px] leading-4 text-slate-500">
+    <span className="mt-0.5 block text-xs leading-4 text-slate-500">
       {hint}
     </span>
   </button>
@@ -67,81 +67,79 @@ export default function HelpSupportPage() {
         title="Help & support"
         subtitle="Answers and ways to reach us"
       />
-      {/* Phone: one column in the order search, contact, topics + FAQs, legal links (the two
-          column boxes are display: contents there, `order` places their children). From
-          1024 px: FAQs left, contact and legal links in a side column. */}
-      <div className="flex flex-col px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-6">
-        <div className="contents lg:block">
-          <div className="order-1">
-            <TextField
-              label="Search for help"
-              hideLabel
-              icon="search"
-              type="search"
-              placeholder="Search for help"
-              value={query}
-              onChange={e => {
-                setQuery(e.target.value);
-                setOpenId(null);
-              }}
-              autoComplete="off"
-            />
-          </div>
-
-          <div className="order-3">
-            {!searching ? (
-              <div
-                role="group"
-                aria-label="Topic"
-                className="mt-4 flex flex-wrap gap-2">
-                <Chip
-                  selected={category === null}
-                  onClick={() => setCategory(null)}>
-                  All
-                </Chip>
-                {CATEGORIES.map(c => (
-                  <Chip
-                    key={c}
-                    selected={category === c}
-                    onClick={() => setCategory(c)}>
-                    {c}
-                  </Chip>
-                ))}
-              </div>
-            ) : null}
-
-            <h2
-              aria-live="polite"
-              className="mt-4 mb-2 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
-              {searching ? `Results (${faqs.length})` : 'Frequently asked'}
-            </h2>
-
-            {faqs.length === 0 ? (
-              <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-8 text-center">
-                <AppIcon name="search" size={22} color="#94a3b8" />
-                <p className="mt-2 text-sm text-slate-500">
-                  No answers for &quot;{query.trim()}&quot;. Try other words, or
-                  email us.
-                </p>
-              </div>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {faqs.map(faq => (
-                  <FaqItem
-                    key={faq.id}
-                    faq={faq}
-                    open={openId === faq.id}
-                    onToggle={() =>
-                      setOpenId(openId === faq.id ? null : faq.id)
-                    }
-                  />
-                ))}
-              </ul>
-            )}
-          </div>
+      {/* Phone: one column in the order search, contact, topics, FAQs, legal links (the side
+          box is display: contents there, `order` places its children). From 1024 px: search
+          and topics across the top, then FAQs left, contact and legal links on the right. */}
+      <div className="flex flex-col px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-x-6">
+        <div className="order-1 lg:col-span-2">
+          <TextField
+            label="Search for help"
+            hideLabel
+            icon="search"
+            type="search"
+            placeholder="Search for help"
+            value={query}
+            onChange={e => {
+              setQuery(e.target.value);
+              setOpenId(null);
+            }}
+            autoComplete="off"
+          />
         </div>
 
-        <div className="contents lg:block">
+        <div className="order-3 min-w-0 lg:col-span-2">
+          {!searching ? (
+            <div
+              role="group"
+              aria-label="Topic"
+              className="mt-4 flex [scrollbar-width:none] gap-1.5 overflow-x-auto pb-1 [&>button]:shrink-0 [&>button]:px-3">
+              <Chip
+                selected={category === null}
+                onClick={() => setCategory(null)}>
+                All
+              </Chip>
+              {CATEGORIES.map(c => (
+                <Chip
+                  key={c}
+                  selected={category === c}
+                  onClick={() => setCategory(c)}>
+                  {c}
+                </Chip>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        <div className="order-4">
+          <h2
+            aria-live="polite"
+            className="mt-4 mb-2 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
+            {searching ? `Results (${faqs.length})` : 'Frequently asked'}
+          </h2>
+
+          {faqs.length === 0 ? (
+            <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-8 text-center">
+              <AppIcon name="search" size={22} color="#94a3b8" />
+              <p className="mt-2 text-sm text-slate-500">
+                No answers for &quot;{query.trim()}&quot;. Try other words, or
+                email us.
+              </p>
+            </div>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {faqs.map(faq => (
+                <FaqItem
+                  key={faq.id}
+                  faq={faq}
+                  open={openId === faq.id}
+                  onToggle={() => setOpenId(openId === faq.id ? null : faq.id)}
+                />
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="contents lg:order-5 lg:mt-4 lg:block">
           <div className="order-2 mt-3 flex gap-3 lg:mt-0 lg:flex-col">
             <ContactCard
               icon="mail"
@@ -169,7 +167,7 @@ export default function HelpSupportPage() {
             />
           </div>
 
-          <div className="order-4 mt-4 overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div className="order-5 mt-4 overflow-hidden rounded-2xl bg-white shadow-sm">
             <LinkRow
               first
               icon="file-text"

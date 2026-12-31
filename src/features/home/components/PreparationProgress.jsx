@@ -46,51 +46,53 @@ export default function PreparationProgress({
   ];
 
   return (
-    <section
-      aria-label="Your preparation progress"
-      className="rounded-3xl bg-white p-4 shadow-sm">
+    <section aria-label="Your preparation progress" className="flex flex-col">
       <SectionHeader
         title="Your Preparation Progress"
         actionLabel="View Details"
         actionTo={detailsTo}
       />
-      <div className="flex items-center">
-        <Ring
-          percent={percent}
-          size={88}
-          stroke={10}
-          label="Syllabus completed">
-          <span className="text-xl font-bold text-slate-900">{percent}%</span>
-        </Ring>
-        <div className="ml-4 flex-1">
-          <p className="text-base font-bold text-slate-900">
-            {headlineFor(percent)}
-          </p>
-          <p className="mt-0.5 text-sm text-slate-500">{message}</p>
+      <div className="flex flex-1 flex-col justify-center rounded-2xl bg-white p-3 shadow-sm sm:p-4">
+        <div className="flex items-center">
+          <Ring
+            percent={percent}
+            size={72}
+            stroke={8}
+            label="Syllabus completed">
+            <span className="text-base font-bold text-slate-900">
+              {percent}%
+            </span>
+          </Ring>
+          <div className="ml-3 min-w-0 flex-1 sm:ml-4">
+            <p className="text-base font-bold text-slate-900">
+              {headlineFor(percent)}
+            </p>
+            <p className="mt-0.5 text-sm text-slate-500">{message}</p>
+          </div>
         </div>
+
+        <div className="mt-4 mb-1 h-px bg-slate-100" />
+
+        <ul className="grid grid-cols-4">
+          {tiles.map(tile => {
+            const meta = STAT_META[tile.id];
+            return (
+              <li key={tile.id} className="flex flex-col items-center pt-3">
+                <span
+                  className={`mb-1.5 flex h-8 w-8 items-center justify-center rounded-full sm:h-9 sm:w-9 ${meta.bg}`}>
+                  <AppIcon name={meta.icon} size={16} color={meta.color} />
+                </span>
+                <span className="text-base font-extrabold text-slate-900">
+                  {tile.value}
+                </span>
+                <span className="text-center text-xs leading-3 text-slate-500">
+                  {tile.label}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-
-      <div className="mt-4 mb-1 h-px bg-slate-100" />
-
-      <ul className="grid grid-cols-4">
-        {tiles.map(tile => {
-          const meta = STAT_META[tile.id];
-          return (
-            <li key={tile.id} className="flex flex-col items-center pt-3">
-              <span
-                className={`mb-1.5 flex h-9 w-9 items-center justify-center rounded-full ${meta.bg}`}>
-                <AppIcon name={meta.icon} size={16} color={meta.color} />
-              </span>
-              <span className="text-base font-extrabold text-slate-900">
-                {tile.value}
-              </span>
-              <span className="text-center text-[10px] leading-3 text-slate-500">
-                {tile.label}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
     </section>
   );
 }

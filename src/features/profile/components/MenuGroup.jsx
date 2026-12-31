@@ -26,7 +26,7 @@ const Body = ({ item }) => (
         {item.label}
       </span>
       {item.hint ? (
-        <span className="block text-[11px] text-slate-500">{item.hint}</span>
+        <span className="block text-xs text-slate-500">{item.hint}</span>
       ) : null}
     </span>
   </>
@@ -38,7 +38,7 @@ const Body = ({ item }) => (
 export default function MenuGroup({ title, items }) {
   return (
     <section>
-      <h2 className="mb-1.5 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+      <h2 className="mb-1.5 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
         {title}
       </h2>
       <ul className="overflow-hidden rounded-2xl bg-white shadow-sm">

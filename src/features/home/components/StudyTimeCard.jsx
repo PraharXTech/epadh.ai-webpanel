@@ -11,14 +11,16 @@ export default function StudyTimeCard({ minutes, targetMinutes }) {
   return (
     <Link
       to={PATHS.streak}
-      className="flex flex-col rounded-2xl bg-white p-4 shadow-sm transition-colors hover:bg-slate-50">
+      className="flex min-w-0 flex-col rounded-2xl bg-white p-3 shadow-sm transition-colors hover:bg-slate-50">
       <span className="flex items-center">
-        <span className="mr-2 flex h-8 w-8 items-center justify-center rounded-full bg-orange-100">
+        <span className="mr-2 flex h-7 w-7 items-center justify-center rounded-full bg-orange-100">
           <AppIcon name="clock" size={16} color="#ea580c" />
         </span>
-        <span className="text-sm font-bold text-slate-900">Study Time</span>
+        <span className="text-sm font-bold whitespace-nowrap text-slate-900">
+          Study Time
+        </span>
       </span>
-      <span className="mt-3 text-2xl font-extrabold text-slate-900">
+      <span className="mt-1.5 text-lg font-extrabold text-slate-900">
         {minutes}
         <span className="text-sm font-semibold text-slate-500">
           {' '}
@@ -28,9 +30,9 @@ export default function StudyTimeCard({ minutes, targetMinutes }) {
       <ProgressBar
         percent={percent}
         label="Study time today"
-        className="mt-2"
+        className="mt-1"
       />
-      <span className="mt-1 text-[11px] text-slate-500">
+      <span className="mt-1 text-xs text-slate-500">
         {minutes >= targetMinutes ? 'Goal reached today!' : "Today's goal"}
       </span>
     </Link>

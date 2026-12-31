@@ -6,11 +6,11 @@ import Modal from '@/components/ui/Modal';
 export default function BottomSheet({ visible, title, onClose, children }) {
   return (
     <Modal open={visible} title={title} placement="bottom" onClose={onClose}>
-      <div className="px-5 pt-4 pb-8">
-        <div className="mb-3 flex items-center justify-between">
+      <div className="px-4 pt-3 pb-5 sm:pb-3">
+        <div className="mb-1 flex items-center justify-between">
           <p
             aria-hidden="true"
-            className="mr-3 flex-1 truncate text-lg font-bold text-slate-900">
+            className="mr-3 flex-1 text-sm font-bold break-words text-slate-900">
             {title}
           </p>
           <button
@@ -18,7 +18,7 @@ export default function BottomSheet({ visible, title, onClose, children }) {
             onClick={onClose}
             aria-label="Close"
             className="rounded-full p-1 hover:bg-slate-100">
-            <AppIcon name="close" color="#475569" size={22} />
+            <AppIcon name="close" color="#475569" size={18} />
           </button>
         </div>
         {children}

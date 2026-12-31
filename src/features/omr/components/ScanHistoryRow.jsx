@@ -28,10 +28,10 @@ export default function ScanHistoryRow({ scan, onRemove }) {
           <AppIcon name="scan" size={22} color="#2563eb" />
         </span>
         <span className="ml-3 min-w-0 flex-1">
-          <span className="block truncate text-sm font-bold text-slate-900">
+          <span className="block text-sm font-bold break-words text-slate-900">
             {scan.testName}
           </span>
-          <span className="mt-0.5 block text-[11px] text-slate-400">
+          <span className="mt-0.5 block text-xs text-slate-400">
             {dateOf(scan.scannedAt)}
           </span>
         </span>
@@ -47,14 +47,14 @@ export default function ScanHistoryRow({ scan, onRemove }) {
       </Link>
 
       <div className="mx-3 flex items-center border-t border-slate-100 py-2.5">
-        <span className="text-[11px] text-green-600">{`${scan.correct} correct`}</span>
-        <span className="ml-3 text-[11px] text-red-600">{`${scan.wrong} wrong`}</span>
-        <span className="ml-3 text-[11px] text-slate-500">
+        <span className="text-xs text-green-600">{`${scan.correct} correct`}</span>
+        <span className="ml-3 text-xs text-red-600">{`${scan.wrong} wrong`}</span>
+        <span className="ml-3 text-xs text-slate-500">
           {`${scan.unattempted} blank`}
         </span>
         <span className="flex-1" />
         {ranked ? (
-          <span className="text-[11px] font-semibold text-violet-600">
+          <span className="text-xs font-semibold text-violet-600">
             {`Rank ${scan.rank} of ${scan.participants}`}
           </span>
         ) : null}

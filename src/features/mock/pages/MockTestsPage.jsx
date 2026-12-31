@@ -47,7 +47,7 @@ const HIGHLIGHTS = [
 
 function SectionTitle({ children }) {
   return (
-    <h2 className="mx-4 mt-5 mb-2 text-lg font-extrabold text-slate-900">
+    <h2 className="mx-4 mt-5 mb-2 text-base font-extrabold text-slate-900">
       {children}
     </h2>
   );
@@ -155,7 +155,7 @@ export default function MockTestsPage() {
           <p className="text-xs font-semibold text-orange-500">
             Test Your Preparation
           </p>
-          <h2 className="text-lg leading-6 font-extrabold text-slate-900">
+          <h2 className="text-base leading-6 font-extrabold text-slate-900">
             Take Mock Tests. Improve Your Score.
           </h2>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
@@ -165,7 +165,7 @@ export default function MockTestsPage() {
                   className={`flex h-8 w-8 items-center justify-center rounded-lg ${h.bg}`}>
                   <AppIcon name={h.icon} size={16} color={h.color} />
                 </span>
-                <span className="ml-1.5 text-[11px] leading-3 text-slate-700">
+                <span className="ml-1.5 text-xs leading-3 text-slate-700">
                   {h.label}
                 </span>
               </li>
@@ -185,7 +185,7 @@ export default function MockTestsPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(c.id)}
-                className={`flex flex-col items-center rounded-xl px-1 py-2 transition-colors ${
+                className={`flex flex-col items-center rounded-xl px-0 py-2 transition-colors ${
                   active ? 'bg-blue-600' : 'bg-white hover:bg-slate-50'
                 }`}>
                 <span
@@ -195,13 +195,13 @@ export default function MockTestsPage() {
                   <AppIcon name={c.icon} size={16} color={c.color} />
                 </span>
                 <span
-                  className={`mt-1 w-full text-center text-[10px] leading-tight font-semibold sm:text-xs ${
+                  className={`mt-1 w-full text-center text-xs leading-tight font-semibold ${
                     active ? 'text-white' : 'text-slate-800'
                   }`}>
                   {c.label}
                 </span>
                 <span
-                  className={`text-[10px] sm:text-xs ${
+                  className={`text-xs ${
                     active ? 'text-blue-100' : 'text-slate-500'
                   }`}>
                   {countByCategory(tests, c.id)}
@@ -214,7 +214,7 @@ export default function MockTestsPage() {
         {popular ? (
           <>
             <SectionTitle>Recommended Mock Tests</SectionTitle>
-            <div className="flex gap-3 overflow-x-auto px-4 pb-1">
+            <div className="grid grid-cols-1 gap-3 px-4 sm:grid-cols-2 [&>article]:w-auto">
               <RecommendedCard
                 kind="popular"
                 examName={soleExamName}
@@ -275,7 +275,7 @@ export default function MockTestsPage() {
             aria-label={`Exam: ${examName}. Change`}
             className="ml-2 flex h-11 max-w-44 items-center rounded-xl bg-white px-3 shadow-sm hover:bg-slate-50">
             <AppIcon name="landmark" color="#1e3a8a" size={18} />
-            <span className="mx-2 min-w-0 truncate text-sm font-semibold text-slate-900">
+            <span className="mx-2 min-w-0 text-sm font-semibold break-words text-slate-900">
               {examName}
             </span>
             <AppIcon name="chevron-down" color="#334155" size={16} />

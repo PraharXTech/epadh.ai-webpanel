@@ -33,8 +33,8 @@ const verdictOf = item => {
 
 const Stat = ({ label, value, tint }) => (
   <div className="flex-1 rounded-xl bg-white py-3 text-center">
-    <p className={`text-xl font-extrabold ${tint}`}>{value}</p>
-    <p className="mt-0.5 text-[11px] text-slate-500">{label}</p>
+    <p className={`text-base font-extrabold ${tint}`}>{value}</p>
+    <p className="mt-0.5 text-xs text-slate-500">{label}</p>
   </div>
 );
 
@@ -172,7 +172,7 @@ export default function PracticeResultPage() {
                     className="mx-4 mb-3 rounded-2xl bg-white p-4 shadow-sm">
                     {item.ai ? <AiBadge /> : null}
                     <p
-                      className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${verdict.bg} ${verdict.text}`}>
+                      className={`mb-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${verdict.bg} ${verdict.text}`}>
                       {verdict.label}
                     </p>
                     <p className="text-sm leading-5 font-semibold text-slate-900">

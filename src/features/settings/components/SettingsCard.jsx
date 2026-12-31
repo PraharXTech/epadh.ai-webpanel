@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
 
 // A titled white card of rows (same look as the Profile menus).
-export function SettingsCard({ title, children }) {
+export function SettingsCard({ title, children, className = '' }) {
   return (
-    <section>
-      <h2 className="mb-1.5 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+    <section className={`flex flex-col ${className}`}>
+      <h2 className="mb-1.5 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
         {title}
       </h2>
-      <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
+      <div className="flex-1 overflow-hidden rounded-2xl bg-white shadow-sm">
         {children}
       </div>
     </section>
@@ -18,15 +18,19 @@ export function SettingsCard({ title, children }) {
 
 const RowBody = ({ icon, label, hint, labelId }) => (
   <>
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50">
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 sm:h-8 sm:w-8">
       <AppIcon name={icon} size={16} color="#2563eb" />
     </span>
     <span className="ml-3 min-w-0 flex-1">
-      <span id={labelId} className="block text-sm font-semibold text-slate-900">
+      <span
+        id={labelId}
+        className="block text-xs font-semibold text-slate-900 sm:text-sm">
         {label}
       </span>
       {hint ? (
-        <span className="block text-[11px] text-slate-500">{hint}</span>
+        <span className="block text-[11px] leading-4 text-slate-500 sm:text-xs">
+          {hint}
+        </span>
       ) : null}
     </span>
   </>
@@ -45,7 +49,7 @@ export function SettingsRow({
   first = false,
   labelId,
 }) {
-  const style = `flex w-full items-center px-3 py-2.5 text-left ${
+  const style = `flex w-full items-center px-3 py-2 sm:py-2.5 text-left ${
     first ? '' : 'border-t border-slate-100'
   }`;
   const body = (
@@ -86,7 +90,7 @@ export function SwitchRow({ value, onValueChange, first = false, ...row }) {
       role="switch"
       aria-checked={Boolean(value)}
       onClick={() => onValueChange(!value)}
-      className={`flex w-full items-center px-3 py-2.5 text-left hover:bg-slate-50 ${
+      className={`flex w-full items-center px-3 py-2 text-left hover:bg-slate-50 sm:py-2.5 ${
         first ? '' : 'border-t border-slate-100'
       }`}>
       <RowBody {...row} />
@@ -136,7 +140,7 @@ export function Stepper({
       />
       <span
         aria-live="polite"
-        className="mx-2 min-w-[56px] text-center text-sm font-extrabold text-slate-900">
+        className="mx-2 min-w-[56px] text-center text-xs font-extrabold text-slate-900 sm:text-sm">
         {value}
       </span>
       <Step
@@ -162,7 +166,7 @@ export function Segmented({ options, value, onChange, label }) {
         return (
           <label
             key={option.id}
-            className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-300 ${
+            className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-300 sm:px-3 sm:py-1.5 sm:text-xs ${
               active ? 'bg-blue-600 text-white' : 'text-slate-600'
             }`}>
             <input

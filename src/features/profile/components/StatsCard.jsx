@@ -7,7 +7,7 @@ const Stat = ({ icon, color, bg, value, label }) => (
       <AppIcon name={icon} size={15} color={color} />
     </span>
     <span className="mt-1 text-sm font-extrabold text-slate-900">{value}</span>
-    <span className="text-[10px] text-slate-500">{label}</span>
+    <span className="text-xs text-slate-500">{label}</span>
   </div>
 );
 

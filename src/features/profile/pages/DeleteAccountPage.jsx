@@ -75,7 +75,7 @@ export default function DeleteAccountPage() {
             </p>
           </div>
 
-          <h2 className="mt-5 mb-2 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+          <h2 className="mt-5 mb-2 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
             What will be deleted
           </h2>
           <div className="rounded-2xl bg-white p-3 shadow-sm">
@@ -83,13 +83,13 @@ export default function DeleteAccountPage() {
               {GONE.map(line => (
                 <li key={line} className="mb-1.5 flex">
                   <AppIcon name="close" size={14} color="#dc2626" />
-                  <span className="ml-2 flex-1 text-[13px] leading-5 text-slate-700">
+                  <span className="ml-2 flex-1 text-sm leading-5 text-slate-700">
                     {line}
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="mt-1 text-[11px] leading-4 text-slate-500">
+            <p className="mt-1 text-xs leading-4 text-slate-500">
               Records we must keep by law, such as payment receipts, are not
               deleted. See the{' '}
               <Link to={PATHS.privacy} className="text-blue-600 underline">
@@ -125,7 +125,7 @@ export default function DeleteAccountPage() {
               <span className="block text-sm font-semibold text-slate-900">
                 Having a problem?
               </span>
-              <span className="block text-[11px] text-slate-500">
+              <span className="block text-xs text-slate-500">
                 Talk to support first, we may be able to fix it
               </span>
             </span>

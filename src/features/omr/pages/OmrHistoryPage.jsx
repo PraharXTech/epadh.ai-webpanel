@@ -11,8 +11,8 @@ import { historyStats } from '../utils/omrResult';
 
 const Stat = ({ label, value, tint }) => (
   <div className="flex flex-1 flex-col items-center rounded-xl bg-white py-3 shadow-sm">
-    <span className={`text-lg font-extrabold ${tint}`}>{value}</span>
-    <span className="mt-0.5 text-[11px] text-slate-500">{label}</span>
+    <span className={`text-base font-extrabold ${tint}`}>{value}</span>
+    <span className="mt-0.5 text-xs text-slate-500">{label}</span>
   </div>
 );
 
@@ -76,7 +76,7 @@ export default function OmrHistoryPage() {
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
               <AppIcon name="scan" size={28} color="#2563eb" />
             </span>
-            <p className="mt-4 text-lg font-bold text-slate-900">
+            <p className="mt-4 text-base font-bold text-slate-900">
               No scans yet
             </p>
             <p className="mt-1 text-sm text-slate-500">

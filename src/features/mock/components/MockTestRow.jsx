@@ -12,7 +12,7 @@ function Status({ progress }) {
           aria-hidden="true"
           className="h-9 w-9 rounded-full border-4 border-slate-200"
         />
-        <span className="mt-1 text-center text-[10px] leading-3 text-slate-500">
+        <span className="mt-1 text-center text-xs leading-3 text-slate-500">
           Not
           <br />
           attempted
@@ -27,7 +27,7 @@ function Status({ progress }) {
       stroke={5}
       color={progress >= 50 ? '#2563eb' : '#f97316'}
       label="Score of the last attempt">
-      <span className="text-[11px] font-bold text-slate-800">{progress}%</span>
+      <span className="text-xs font-bold text-slate-800">{progress}%</span>
     </Ring>
   );
 }
@@ -43,14 +43,14 @@ export default function MockTestRow({ examName, test, locked, onPress }) {
     <button
       type="button"
       onClick={() => onPress(test)}
-      className="flex w-full items-center rounded-2xl bg-white p-3 text-left shadow-sm transition-colors hover:bg-slate-50">
+      className="flex w-full items-center rounded-2xl bg-white p-2.5 text-left shadow-sm transition-colors hover:bg-slate-50 sm:p-3">
       <span
-        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${art.bg}`}>
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${art.bg}`}>
         <AppIcon name={art.icon} size={26} color={art.color} />
       </span>
-      <span className="ml-3 min-w-0 flex-1">
+      <span className="ml-2.5 min-w-0 flex-1 sm:ml-3">
         <span className="flex items-center">
-          <span className="line-clamp-2 flex-1 text-sm font-bold text-slate-900">
+          <span className="flex-1 text-sm font-bold break-words text-slate-900">
             {title}
           </span>
           {test.premium ? (
@@ -64,7 +64,7 @@ export default function MockTestRow({ examName, test, locked, onPress }) {
                 color={locked ? '#b45309' : '#2563eb'}
               />
               <span
-                className={`ml-0.5 text-[9px] font-bold ${
+                className={`ml-0.5 text-xs font-bold ${
                   locked ? 'text-amber-700' : 'text-blue-700'
                 }`}>
                 PRO
@@ -73,15 +73,15 @@ export default function MockTestRow({ examName, test, locked, onPress }) {
           ) : null}
         </span>
         <span
-          className={`mt-1 inline-block rounded-md px-2 py-0.5 text-[10px] font-semibold ${tag.bg} ${tag.text}`}>
+          className={`mt-1 inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tag.bg} ${tag.text}`}>
           {tag.label}
         </span>
-        <span className="mt-1 block truncate text-xs text-slate-500">
+        <span className="mt-1 block text-xs break-words text-slate-500">
           {test.subtitle}
         </span>
         <MetaRow test={test} className="mt-2 pr-2" />
       </span>
-      <span className="ml-2 flex shrink-0 items-center border-l border-slate-100 pl-3">
+      <span className="ml-2 flex shrink-0 items-center sm:border-l sm:border-slate-100 sm:pl-3">
         {locked ? (
           <span className="flex h-12 w-12 items-center justify-center">
             <AppIcon name="lock" size={20} color="#b45309" />
@@ -90,7 +90,12 @@ export default function MockTestRow({ examName, test, locked, onPress }) {
         ) : (
           <Status progress={test.progress} />
         )}
-        <AppIcon name="chevron-right" size={18} color="#94a3b8" />
+        <AppIcon
+          name="chevron-right"
+          size={18}
+          color="#94a3b8"
+          className="hidden sm:block"
+        />
       </span>
     </button>
   );

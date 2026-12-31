@@ -11,7 +11,13 @@ export default function AskAiButton() {
       to={PATHS.ask}
       aria-label="Ask epadh.ai"
       className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 transition-transform hover:scale-105 lg:right-6 lg:bottom-6">
-      <img src={aiIcon} alt="" width="64" height="64" className="h-16 w-16" />
+      <img
+        src={aiIcon}
+        alt=""
+        width="64"
+        height="64"
+        className="h-12 w-12 sm:h-16 sm:w-16"
+      />
     </Link>
   );
 }

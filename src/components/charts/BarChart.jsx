@@ -39,7 +39,7 @@ export default function BarChart({
                 style={{ height: `${percent}%` }}
               />
             </div>
-            <span className="mt-1 h-5 text-[11px] text-slate-500">
+            <span className="mt-1 h-5 text-xs text-slate-500">
               {item.label}
             </span>
           </div>

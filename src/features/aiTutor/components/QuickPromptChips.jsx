@@ -9,7 +9,7 @@ export default function QuickPromptChips({
   return (
     <ul
       aria-label="Quick questions"
-      className={`flex gap-2 overflow-x-auto px-4 pb-1 ${
+      className={`flex flex-wrap gap-2 px-4 pb-1 ${
         center ? 'flex-wrap justify-center' : ''
       }`}>
       {QUICK_PROMPTS.map(prompt => (

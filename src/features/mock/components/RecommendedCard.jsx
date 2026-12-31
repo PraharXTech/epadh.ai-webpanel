@@ -29,15 +29,15 @@ export default function RecommendedCard({ kind, examName, test, onStart }) {
   return (
     <article
       aria-label={`${look.label}: ${title}`}
-      className={`w-[240px] shrink-0 rounded-2xl border p-2.5 ${look.card}`}>
+      className={`w-[220px] shrink-0 rounded-2xl border p-2.5 sm:w-[240px] ${look.card}`}>
       <div className="flex justify-between">
         <div className="min-w-0 flex-1">
           <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${look.badge}`}>
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${look.badge}`}>
             <AppIcon name={look.badgeIcon} size={12} color={look.badgeColor} />
             <span className="ml-1">{look.label}</span>
           </span>
-          <h3 className="mt-1.5 line-clamp-2 text-sm font-extrabold text-slate-900">
+          <h3 className="mt-1.5 text-sm leading-5 font-extrabold break-words text-slate-900">
             {title}
           </h3>
         </div>
@@ -55,7 +55,7 @@ export default function RecommendedCard({ kind, examName, test, onStart }) {
         type="button"
         onClick={() => onStart(test)}
         aria-label={`Start ${title}`}
-        className={`mt-2 flex h-9 w-full items-center justify-center rounded-xl text-sm font-bold text-white ${look.button}`}>
+        className={`mt-2 flex h-8 w-full items-center justify-center rounded-xl text-sm font-bold text-white sm:h-9 ${look.button}`}>
         Start Test
         <AppIcon name="arrow-right" size={16} color="#ffffff" />
       </button>

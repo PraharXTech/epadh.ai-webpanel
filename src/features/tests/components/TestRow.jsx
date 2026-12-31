@@ -3,9 +3,9 @@ import { KIND_META } from '../utils/catalog';
 
 function MetaItem({ icon, text }) {
   return (
-    <span className="mr-3 inline-flex items-center">
+    <span className="mr-2 inline-flex items-center whitespace-nowrap sm:mr-3">
       <AppIcon name={icon} size={12} color="#64748b" />
-      <span className="ml-1 text-[11px] text-slate-500">{text}</span>
+      <span className="ml-1 text-xs text-slate-500">{text}</span>
     </span>
   );
 }
@@ -19,29 +19,29 @@ export default function TestRow({ row, onPress }) {
     <button
       type="button"
       onClick={() => onPress(row)}
-      className="flex w-full items-center rounded-2xl bg-white p-3 text-left shadow-sm transition-colors hover:bg-slate-50">
+      className="flex h-full w-full items-center rounded-2xl bg-white p-2.5 text-left shadow-sm transition-colors hover:bg-slate-50 sm:p-3">
       <span
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${meta.bg}`}>
-        <AppIcon name={meta.icon} size={22} color={meta.color} />
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${meta.bg}`}>
+        <AppIcon name={meta.icon} size={20} color={meta.color} />
       </span>
-      <span className="ml-3 min-w-0 flex-1">
-        <span className="line-clamp-2 block text-sm font-bold text-slate-900">
+      <span className="ml-2.5 min-w-0 flex-1 sm:ml-3">
+        <span className="block text-sm leading-4 font-bold break-words text-slate-900">
           {row.title}
         </span>
-        <span className="mt-0.5 block truncate text-xs text-slate-500">
+        <span className="mt-0.5 block text-xs break-words text-slate-500">
           {row.subtitle}
         </span>
-        <span className="mt-1.5 flex flex-wrap items-center">
+        <span className="mt-1 flex flex-wrap items-center">
           {row.questions ? (
             <MetaItem icon="file-text" text={`${row.questions} Qs`} />
           ) : null}
           {row.minutes ? (
             <MetaItem icon="clock" text={`${row.minutes} Mins`} />
           ) : null}
-          <span className="text-[11px] text-slate-500">{row.tag}</span>
+          <span className="text-xs text-slate-500">{row.tag}</span>
         </span>
         {row.attempted && row.accuracy !== null ? (
-          <span className="mt-1 block text-[11px] font-semibold text-blue-600">
+          <span className="mt-1 block text-xs font-semibold text-blue-600">
             {`Last score: ${row.accuracy}%`}
           </span>
         ) : null}
@@ -53,16 +53,21 @@ export default function TestRow({ row, onPress }) {
             <span className="sr-only">Pro only</span>
           </>
         ) : meta.cta === 'button' ? (
-          <span className="rounded-full bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-white">
+          <span className="rounded-full bg-amber-500 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-white shadow-sm sm:px-3.5">
             Start Test
           </span>
         ) : (
           <span
-            className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${meta.tagBg} ${meta.tagText}`}>
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold ${meta.tagBg} ${meta.tagText}`}>
             Practice
           </span>
         )}
-        <AppIcon name="chevron-right" size={16} color="#94a3b8" />
+        <AppIcon
+          name="chevron-right"
+          size={16}
+          color="#94a3b8"
+          className="hidden sm:block"
+        />
       </span>
     </button>
   );

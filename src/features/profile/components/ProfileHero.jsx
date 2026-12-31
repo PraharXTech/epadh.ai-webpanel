@@ -19,14 +19,14 @@ export default function ProfileHero({
       <div className="absolute top-40 right-10 h-14 w-14 rounded-full bg-amber-100" />
 
       <div className="relative flex items-center justify-between px-4">
-        <h1 className="text-lg font-extrabold text-slate-900">Profile</h1>
+        <h1 className="text-base font-extrabold text-slate-900">Profile</h1>
         <button
           type="button"
           onClick={onEdit}
           aria-label="Edit profile"
           className="flex items-center rounded-full bg-blue-600 px-3 py-1.5 hover:bg-blue-700">
           <AppIcon name="pencil" size={12} color="#ffffff" />
-          <span className="ml-1 text-[11px] font-bold text-white">Edit</span>
+          <span className="ml-1 text-xs font-bold text-white">Edit</span>
         </button>
       </div>
 
@@ -40,7 +40,7 @@ export default function ProfileHero({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <span className="text-2xl font-extrabold text-white">
+              <span className="text-lg font-extrabold text-white">
                 {initialsOf(profile?.name)}
               </span>
             )}
@@ -54,7 +54,7 @@ export default function ProfileHero({
           </button>
         </div>
 
-        <p className="mt-2 max-w-full truncate text-xl font-extrabold text-slate-900">
+        <p className="mt-2 max-w-full text-base font-extrabold break-words text-slate-900">
           {name}
         </p>
 
@@ -85,7 +85,7 @@ export default function ProfileHero({
           }`}>
           {pro ? <AppIcon name="crown" size={11} color="#fbbf24" /> : null}
           <span
-            className={`text-[10px] font-bold uppercase ${
+            className={`text-xs font-bold uppercase ${
               pro ? 'ml-1.5 text-amber-300' : 'text-blue-700'
             }`}>
             {pro ? 'Pro member' : 'Free plan · Upgrade'}

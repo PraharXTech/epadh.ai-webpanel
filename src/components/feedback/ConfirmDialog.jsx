@@ -44,7 +44,7 @@ export default function ConfirmDialog({
         </div>
         <p
           aria-hidden="true"
-          className="mt-4 text-center text-lg font-extrabold text-slate-900">
+          className="mt-4 text-center text-base font-extrabold text-slate-900">
           {title}
         </p>
         {message ? (

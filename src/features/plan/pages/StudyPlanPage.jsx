@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
+import ProgressBar from '@/components/common/ProgressBar';
 import ScreenHeader from '@/components/common/ScreenHeader';
 import Tabs, { TabPanel } from '@/components/ui/Tabs';
 import ProTeaser from '@/features/analytics/components/ProTeaser';
@@ -14,7 +15,7 @@ const TABS = [
   { id: 'week', label: 'This week' },
 ];
 
-function TaskBody({ task }) {
+function TaskBody({ task, disabled }) {
   const kind = TASK_TYPES[task.type];
   return (
     <>
@@ -24,29 +25,32 @@ function TaskBody({ task }) {
       </span>
       <span className="ml-3 min-w-0 flex-1">
         <span
-          className={`block truncate text-sm font-bold ${
+          className={`block text-sm font-bold break-words ${
             task.done ? 'text-slate-400 line-through' : 'text-slate-900'
           }`}>
           {`${kind.label}: ${task.title}`}
         </span>
-        <span className="mt-0.5 block truncate text-xs text-slate-500">
+        <span className="mt-0.5 block text-xs break-words text-slate-500">
           {`${task.minutes} min · ${task.subtitle}`}
         </span>
       </span>
       {task.done ? (
         <AppIcon name="circle-check" size={22} color="#16a34a" />
-      ) : null}
+      ) : disabled ? null : (
+        <AppIcon name="chevron-right" size={18} color="#94a3b8" />
+      )}
     </>
   );
 }
 
 // A task of today links to its page; the days ahead are only a preview (as on mobile).
 function TaskRow({ task, disabled }) {
-  const className = 'mb-2 flex items-center rounded-2xl bg-white p-3 shadow-sm';
+  const className =
+    'flex h-full items-center rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-4';
   if (disabled) {
     return (
       <li className={className}>
-        <TaskBody task={task} />
+        <TaskBody task={task} disabled />
       </li>
     );
   }
@@ -54,7 +58,7 @@ function TaskRow({ task, disabled }) {
     <li>
       <Link
         to={taskPath(task)}
-        className={`${className} hover:bg-slate-50`}
+        className={`${className} transition-shadow hover:shadow-md`}
         aria-label={`${TASK_TYPES[task.type].label}: ${task.title}${
           task.done ? ' (done)' : ''
         }`}>
@@ -98,12 +102,12 @@ export default function StudyPlanPage() {
           items={TABS}
           value={tab}
           onChange={setTab}
-          className="mb-3 max-w-md"
+          className="mb-3"
         />
 
         <TabPanel tabsId="plan" id="today" value={tab}>
-          <div className="mb-3 rounded-2xl bg-blue-600 p-4">
-            <p className="text-lg font-extrabold text-white">
+          <div className="mb-3 rounded-2xl bg-blue-600 p-4 shadow-sm">
+            <p className="text-base font-extrabold text-white">
               {tasks.length
                 ? `${doneCount} of ${tasks.length} done`
                 : 'No plan yet'}
@@ -113,14 +117,21 @@ export default function StudyPlanPage() {
                 ? `About ${minutes} minutes today`
                 : 'Open a topic in the syllabus to get started.'}
             </p>
+            {tasks.length ? (
+              <ProgressBar
+                percent={Math.round((doneCount / tasks.length) * 100)}
+                label="Today's plan progress"
+                className="mt-3 bg-blue-400! [&>div]:bg-white!"
+              />
+            ) : null}
           </div>
-          <ul className="lg:grid lg:grid-cols-2 lg:gap-x-4">
+          <ul className="flex flex-col gap-2">
             {tasks.map(task => (
               <TaskRow key={task.id} task={task} />
             ))}
           </ul>
           {!pro ? (
-            <div className="mt-2">
+            <div className="mt-3">
               <ProTeaser
                 title="Plan built around your weak topics"
                 text="Pro adds a weekly plan that adapts to how you score."
@@ -144,7 +155,7 @@ export default function StudyPlanPage() {
                           month: 'short',
                         })}
                   </h2>
-                  <ul>
+                  <ul className="flex flex-col gap-2">
                     {(i === 0 ? tasks : d.tasks).map(task => (
                       <TaskRow key={task.id} task={task} disabled={i > 0} />
                     ))}

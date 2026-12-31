@@ -22,7 +22,7 @@ export default function TypeFilterBar({ value, onChange }) {
             }`}>
             <AppIcon name={filter.icon} color={filter.color} size={22} />
             <span
-              className={`mt-1.5 truncate text-[11px] ${
+              className={`mt-1.5 text-xs break-words ${
                 active
                   ? 'font-bold text-slate-900'
                   : 'font-medium text-slate-700'

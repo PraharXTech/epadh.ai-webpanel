@@ -36,15 +36,15 @@ export default function ExamCard({
           <AppIcon name="graduation-cap" size={18} color="#2563eb" />
         </span>
         <div className="ml-2.5 min-w-0 flex-1">
-          <p className="text-[11px] text-slate-500">Preparing for</p>
-          <p className="line-clamp-2 text-sm font-bold text-slate-900">
+          <p className="text-xs text-slate-500">Preparing for</p>
+          <p className="text-sm font-bold break-words text-slate-900">
             {examName}
           </p>
         </div>
         <Link
           to={changeExamTo}
           aria-label="Manage exams"
-          className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700 hover:bg-blue-100">
+          className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100">
           Manage
         </Link>
       </div>
@@ -56,9 +56,7 @@ export default function ExamCard({
         {count ? (
           <>
             <span className="ml-2.5 flex-1">
-              <span className="block text-[11px] text-slate-500">
-                Exam date
-              </span>
+              <span className="block text-xs text-slate-500">Exam date</span>
               <span className="block text-sm font-semibold text-slate-900">
                 {formatTargetDate(targetDate)}
               </span>
@@ -67,7 +65,7 @@ export default function ExamCard({
               <span className={`text-base font-extrabold ${count.tone}`}>
                 {count.big}
               </span>
-              <span className="text-[10px] text-slate-500">{count.small}</span>
+              <span className="text-xs text-slate-500">{count.small}</span>
             </span>
           </>
         ) : (

@@ -138,11 +138,11 @@ export default function NotificationsPage() {
         ) : (
           <>
             {sections.map(section => (
-              <section key={section.title} className="mb-2">
-                <h2 className="mt-1 mb-1.5 ml-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+              <section key={section.title} className="mb-4">
+                <h2 className="mb-2 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
                   {section.title}
                 </h2>
-                <ul className="grid gap-2 lg:grid-cols-2">
+                <ul className="flex flex-col gap-2">
                   {section.data.map(item => (
                     <NotificationRow
                       key={item.id}

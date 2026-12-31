@@ -167,7 +167,7 @@ export default function CheckoutPage() {
               <p className="mt-2 text-base font-bold text-slate-900">
                 {plan.name}
               </p>
-              <p className="mt-1 text-3xl font-extrabold text-slate-900">
+              <p className="mt-1 text-lg font-extrabold text-slate-900">
                 {formatPrice(plan.price, plan.currency)}
               </p>
               <p className="text-xs text-slate-500">{`billed / ${plan.interval}`}</p>
@@ -196,7 +196,7 @@ export default function CheckoutPage() {
             ) : null}
           </section>
 
-          <p className="mt-4 flex items-center rounded-xl bg-green-50 px-3 py-2 text-[11px] text-green-700">
+          <p className="mt-4 flex items-center rounded-xl bg-green-50 px-3 py-2 text-xs text-green-700">
             <AppIcon name="shield-check" size={16} color="#16a34a" />
             <span className="ml-2 flex-1">
               Payments are processed securely by Razorpay. epadh.ai never sees

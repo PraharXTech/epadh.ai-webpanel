@@ -55,10 +55,10 @@ export default function MaterialRow({
         className="flex min-w-0 flex-1 items-center rounded-lg text-left hover:bg-slate-50">
         <MaterialTypeIcon type={item.type} format={item.format} />
         <span className="ml-2.5 min-w-0 flex-1 pr-2">
-          <span className="line-clamp-2 block text-sm font-semibold text-slate-900">
+          <span className="block text-sm leading-5 font-semibold break-words text-slate-900">
             {item.title}
           </span>
-          <span className="mt-0.5 block text-[11px] text-slate-500">
+          <span className="mt-0.5 block text-xs text-slate-500">
             {describeItem(item)}
           </span>
         </span>

@@ -30,7 +30,7 @@ export default function VoiceOverlay({
       onClose={onCancel}>
       <div className="px-5 pt-5 pb-8">
         <div className="mb-4 flex items-center justify-between">
-          <p role="status" className="text-lg font-bold text-slate-900">
+          <p role="status" className="text-base font-bold text-slate-900">
             {listening ? 'Sun raha hoon…' : 'Apna sawal check karo'}
           </p>
           <button

@@ -113,19 +113,11 @@ export default function MembershipPage() {
         <div>
           <section
             aria-label={pro ? 'Your plan' : 'Go Pro'}
-            className="relative mx-4 mb-4 min-h-44 overflow-hidden rounded-3xl bg-sky-100 lg:mx-0">
-            <img
-              src={herobanner}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover object-right"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-r from-sky-50/95 via-sky-50/70 via-55% to-transparent to-80%"
-            />
-            <div className="relative p-4 sm:p-6">
-              <div className="w-3/5">
-                <h2 className="text-lg leading-6 font-extrabold text-slate-900 sm:text-2xl sm:leading-8">
+            className="relative mx-4 mb-4 overflow-hidden rounded-3xl bg-sky-100 lg:mx-0">
+            <img src={herobanner} alt="" className="block h-auto w-full" />
+            <div className="p-4 sm:p-6">
+              <div>
+                <h2 className="text-lg leading-8 font-extrabold text-slate-900">
                   {pro ? (
                     <>
                       You&apos;re on <span className="text-blue-600">Pro</span>
@@ -137,7 +129,7 @@ export default function MembershipPage() {
                     </>
                   )}
                 </h2>
-                <p className="mt-1 text-xs leading-4 text-slate-600 sm:text-sm sm:leading-5">
+                <p className="mt-1 text-sm leading-5 text-slate-600">
                   {pro
                     ? expiryDays !== null
                       ? `Renews or expires on ${formatDate(
@@ -155,7 +147,7 @@ export default function MembershipPage() {
                           className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-600">
                           <AppIcon name="check" size={10} color="#ffffff" />
                         </span>
-                        <span className="ml-1.5 text-[11px] font-semibold text-slate-700 sm:text-xs">
+                        <span className="ml-1.5 text-xs font-semibold text-slate-700">
                           {item}
                         </span>
                       </li>

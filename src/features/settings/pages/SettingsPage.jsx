@@ -44,57 +44,60 @@ export default function SettingsPage() {
         title={t('settings.title')}
         subtitle={t('settings.subtitle')}
       />
-      {/* Two columns of cards from 1024 px; one column (this order) on a phone. */}
-      <div className="grid gap-4 px-4 lg:grid-cols-2 lg:items-start">
-        <div className="flex flex-col gap-4">
-          <SettingsCard title={t('settings.notifications')}>
-            <SwitchRow
-              first
-              icon="bell"
-              label={t('settings.studyReminder')}
-              hint={t('settings.studyReminderHint', {
-                time: formatTime(reminders.study),
-              })}
-              value={reminders.study.enabled}
-              onValueChange={reminders.toggleStudy}
+      {/* From 1024 px: Notifications and About share a row at equal height, the three small
+          cards sit below them. On a phone the order is the one written here. */}
+      <div className="grid gap-4 px-4 lg:grid-cols-2">
+        <SettingsCard
+          title={t('settings.notifications')}
+          className="lg:order-1">
+          <SwitchRow
+            first
+            icon="bell"
+            label={t('settings.studyReminder')}
+            hint={t('settings.studyReminderHint', {
+              time: formatTime(reminders.study),
+            })}
+            value={reminders.study.enabled}
+            onValueChange={reminders.toggleStudy}
+          />
+          {reminders.study.enabled ? (
+            <SettingsRow
+              icon="clock"
+              label={t('settings.reminderTime')}
+              labelId="reminder-time-label"
+              right={
+                <input
+                  type="time"
+                  aria-labelledby="reminder-time-label"
+                  value={`${pad(reminders.study.hour)}:${pad(
+                    reminders.study.minute,
+                  )}`}
+                  onChange={event => {
+                    const [hour, minute] = event.target.value
+                      .split(':')
+                      .map(Number);
+                    if (!Number.isNaN(hour) && !Number.isNaN(minute)) {
+                      reminders.setStudyTime({ hour, minute });
+                    }
+                  }}
+                  className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm font-semibold text-slate-900"
+                />
+              }
             />
-            {reminders.study.enabled ? (
-              <SettingsRow
-                icon="clock"
-                label={t('settings.reminderTime')}
-                labelId="reminder-time-label"
-                right={
-                  <input
-                    type="time"
-                    aria-labelledby="reminder-time-label"
-                    value={`${pad(reminders.study.hour)}:${pad(
-                      reminders.study.minute,
-                    )}`}
-                    onChange={event => {
-                      const [hour, minute] = event.target.value
-                        .split(':')
-                        .map(Number);
-                      if (!Number.isNaN(hour) && !Number.isNaN(minute)) {
-                        reminders.setStudyTime({ hour, minute });
-                      }
-                    }}
-                    className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm font-semibold text-slate-900"
-                  />
-                }
-              />
-            ) : null}
-            <SwitchRow
-              icon="flame"
-              label={t('settings.streakReminder')}
-              hint={t('settings.streakReminderHint')}
-              value={reminders.streak.enabled}
-              onValueChange={reminders.toggleStreak}
-            />
-            <p className="border-t border-slate-100 px-3 py-2.5 text-[11px] text-slate-500">
-              {supported ? t('settings.inTabNote') : t('settings.notSupported')}
-            </p>
-          </SettingsCard>
+          ) : null}
+          <SwitchRow
+            icon="flame"
+            label={t('settings.streakReminder')}
+            hint={t('settings.streakReminderHint')}
+            value={reminders.streak.enabled}
+            onValueChange={reminders.toggleStreak}
+          />
+          <p className="border-t border-slate-100 px-3 py-2 text-[11px] leading-4 text-slate-500 sm:text-xs">
+            {supported ? t('settings.inTabNote') : t('settings.notSupported')}
+          </p>
+        </SettingsCard>
 
+        <div className="grid gap-4 lg:order-3 lg:col-span-2 xl:grid-cols-3">
           <SettingsCard title={t('settings.voice')}>
             <SwitchRow
               first
@@ -105,9 +108,7 @@ export default function SettingsPage() {
               onValueChange={() => dispatch(toggleTts())}
             />
           </SettingsCard>
-        </div>
 
-        <div className="flex flex-col gap-4">
           <SettingsCard title={t('settings.study')}>
             <SettingsRow
               first
@@ -150,27 +151,27 @@ export default function SettingsPage() {
               }
             />
           </SettingsCard>
-
-          <SettingsCard title={t('settings.about')}>
-            <SettingsRow
-              first
-              icon="info"
-              label="epadh.ai"
-              hint={t('settings.version', { version: APP_VERSION })}
-            />
-            <SettingsRow
-              icon="file-text"
-              label={t('settings.terms')}
-              to={PATHS.terms}
-            />
-            <SettingsRow
-              icon="shield-check"
-              label={t('settings.privacy')}
-              to={PATHS.privacy}
-            />
-          </SettingsCard>
         </div>
-        <p className="text-center text-[11px] text-slate-400 lg:col-span-2">
+
+        <SettingsCard title={t('settings.about')} className="lg:order-2">
+          <SettingsRow
+            first
+            icon="info"
+            label="epadh.ai"
+            hint={t('settings.version', { version: APP_VERSION })}
+          />
+          <SettingsRow
+            icon="file-text"
+            label={t('settings.terms')}
+            to={PATHS.terms}
+          />
+          <SettingsRow
+            icon="shield-check"
+            label={t('settings.privacy')}
+            to={PATHS.privacy}
+          />
+        </SettingsCard>
+        <p className="text-center text-xs text-slate-400 lg:order-4 lg:col-span-2">
           Padho Smarter, Jeeto Bada
         </p>
       </div>

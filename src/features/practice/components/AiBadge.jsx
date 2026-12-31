@@ -5,7 +5,7 @@ export default function AiBadge() {
   return (
     <span className="mb-2 inline-flex items-center rounded-full bg-violet-100 px-2 py-0.5">
       <AppIcon name="bot" size={12} color="#7c3aed" />
-      <span className="ml-1 text-[10px] font-bold text-violet-700">
+      <span className="ml-1 text-xs font-bold text-violet-700">
         <span className="sr-only">Question written by the </span>AI
       </span>
     </span>

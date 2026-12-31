@@ -14,7 +14,7 @@ export default function BottomBar() {
           to={tab.path}
           end={tab.end}
           className={({ isActive }) =>
-            `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+            `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium ${
               isActive ? 'text-blue-600' : 'text-slate-500'
             }`
           }>

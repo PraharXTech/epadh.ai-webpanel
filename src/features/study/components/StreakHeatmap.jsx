@@ -79,7 +79,7 @@ export default function StreakHeatmap({ days, today }) {
               <th
                 key={i}
                 scope="col"
-                className="pb-1 text-[11px] font-semibold text-slate-400">
+                className="pb-1 text-xs font-semibold text-slate-400">
                 {h}
               </th>
             ))}
@@ -108,7 +108,7 @@ export default function StreakHeatmap({ days, today }) {
         </tbody>
       </table>
 
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
         <li className="flex items-center">
           <span className="mr-1.5 h-3 w-3 rounded bg-green-500" /> Counted
         </li>

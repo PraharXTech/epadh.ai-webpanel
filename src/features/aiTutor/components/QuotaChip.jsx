@@ -23,7 +23,7 @@ export default function QuotaChip({ limit, remaining, onPress }) {
         color={atLimit ? '#dc2626' : '#2563eb'}
       />
       <span
-        className={`ml-1 text-[11px] font-semibold whitespace-nowrap ${
+        className={`ml-1 text-xs font-semibold whitespace-nowrap ${
           atLimit ? 'text-red-600' : 'text-blue-600'
         }`}>
         {remaining}/{limit} left today

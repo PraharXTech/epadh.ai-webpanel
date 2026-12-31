@@ -6,8 +6,8 @@ const Chip = ({ icon, label, value }) => (
   <div className="flex min-w-0 flex-1 items-center rounded-xl bg-white/15 px-3 py-2">
     <AppIcon name={icon} size={16} color="#fde68a" />
     <div className="ml-2 min-w-0 flex-1">
-      <p className="truncate text-sm font-bold text-white">{value}</p>
-      <p className="text-[10px] text-blue-100">{label}</p>
+      <p className="text-sm font-bold break-words text-white">{value}</p>
+      <p className="text-xs text-blue-100">{label}</p>
     </div>
   </div>
 );
@@ -29,7 +29,7 @@ export default function ScoreHero({ result }) {
           track="rgba(255,255,255,0.22)"
           label="Score">
           <div className="flex flex-col items-center">
-            <span className="text-3xl font-extrabold text-white">
+            <span className="text-lg font-extrabold text-white">
               {formatMarks(result.score)}
             </span>
             <span className="text-xs text-blue-100">

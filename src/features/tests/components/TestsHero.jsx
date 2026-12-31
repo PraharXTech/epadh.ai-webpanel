@@ -7,7 +7,7 @@ export default function TestsHero({ onStart }) {
     <section className="mx-4 mt-2 overflow-hidden rounded-3xl bg-amber-50 p-4">
       <div className="flex items-center">
         <div className="flex-1 pr-3">
-          <h2 className="text-xl leading-7 font-extrabold text-slate-900">
+          <h2 className="text-lg leading-7 font-extrabold text-slate-900">
             Boost Your Preparation
             <br />
             with Test Practice

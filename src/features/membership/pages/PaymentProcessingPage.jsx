@@ -156,7 +156,7 @@ export default function PaymentProcessingPage() {
           className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"
         />
       </span>
-      <h1 className="mt-6 text-center text-xl font-extrabold text-slate-900">
+      <h1 className="mt-6 text-center text-base font-extrabold text-slate-900">
         Processing Payment
       </h1>
       <p aria-live="polite" className="mt-2 text-center text-sm text-slate-500">
@@ -178,7 +178,7 @@ export default function PaymentProcessingPage() {
         </div>
       ) : null}
 
-      <p className="mt-6 flex items-center rounded-xl bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
+      <p className="mt-6 flex items-center rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
         <AppIcon name="info" size={14} color="#b45309" />
         <span className="ml-2 flex-1">
           Please don&apos;t go back or close this tab while we confirm this.

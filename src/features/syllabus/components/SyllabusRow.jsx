@@ -26,13 +26,13 @@ export default function SyllabusRow({
       {leading}
       <span className="ml-3 min-w-0 flex-1">
         <span
-          className={`line-clamp-2 block text-sm font-semibold ${
+          className={`block text-sm font-semibold break-words ${
             locked ? 'text-slate-500' : 'text-slate-900'
           }`}>
           {title}
         </span>
         {subtitle ? (
-          <span className="mt-0.5 block text-[11px] text-slate-500">
+          <span className="mt-0.5 block text-xs text-slate-500">
             {subtitle}
           </span>
         ) : null}
@@ -43,7 +43,7 @@ export default function SyllabusRow({
               label={`${title} progress`}
               className="flex-1"
             />
-            <span className="ml-2 text-[11px] font-semibold text-slate-600">
+            <span className="ml-2 text-xs font-semibold text-slate-600">
               {percent}%
             </span>
           </span>

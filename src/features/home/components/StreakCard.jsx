@@ -18,10 +18,10 @@ export default function StreakCard({ streak }) {
   return (
     <Link
       to={PATHS.streak}
-      className="flex flex-col rounded-2xl bg-white p-4 shadow-sm transition-colors hover:bg-slate-50">
+      className="flex min-w-0 flex-col rounded-2xl bg-white p-3 shadow-sm transition-colors hover:bg-slate-50">
       <span className="flex items-center">
         <span
-          className={`mr-2 flex h-8 w-8 items-center justify-center rounded-full ${
+          className={`mr-2 flex h-7 w-7 items-center justify-center rounded-full ${
             active ? 'bg-orange-100' : 'bg-slate-100'
           }`}>
           <AppIcon
@@ -30,9 +30,11 @@ export default function StreakCard({ streak }) {
             color={active ? '#ea580c' : '#94a3b8'}
           />
         </span>
-        <span className="text-sm font-bold text-slate-900">Streak</span>
+        <span className="text-sm font-bold whitespace-nowrap text-slate-900">
+          Streak
+        </span>
       </span>
-      <span className="mt-3 text-2xl font-extrabold text-slate-900">
+      <span className="mt-1.5 text-lg font-extrabold text-slate-900">
         {streak.current}
         <span className="text-sm font-semibold text-slate-500">
           {' '}
@@ -40,7 +42,7 @@ export default function StreakCard({ streak }) {
         </span>
       </span>
       <span
-        className={`mt-2 text-[11px] ${
+        className={`mt-1 text-xs ${
           streak.atRisk ? 'font-semibold text-amber-700' : 'text-slate-500'
         }`}>
         {hint(streak)}

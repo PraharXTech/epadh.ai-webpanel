@@ -72,7 +72,7 @@ function OtpForm({ mobile }) {
 
   return (
     <AuthLayout showBack>
-      <h1 className="text-xl font-extrabold text-slate-900">Verify OTP</h1>
+      <h1 className="text-base font-extrabold text-slate-900">Verify OTP</h1>
       <p className="mt-1 text-sm text-slate-600">
         Enter the {OTP_LENGTH}-digit code sent to
       </p>

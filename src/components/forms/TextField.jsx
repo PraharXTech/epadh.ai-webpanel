@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import AppIcon from '../common/AppIcon';
- 
+
 // `icon` shows a leading icon; `prefix` shows any node (e.g. a country code) followed by a
 // divider. Use one or the other. `type="password"` adds the show / hide toggle (mobile:
 // `secureTextEntry`). Always pass `label`: it is read by screen readers, and is drawn above
@@ -19,7 +19,7 @@ export default function TextField({
   const errorId = `${id}-error`;
   const isPassword = type === 'password';
   const [shown, setShown] = useState(false);
- 
+
   return (
     <div className={className}>
       {label ? (
@@ -50,7 +50,7 @@ export default function TextField({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           autoCapitalize="none"
-          className={`min-w-0 flex-1 bg-transparent py-0 text-[15px] text-slate-900 outline-none placeholder:text-slate-400 ${
+          className={`min-w-0 flex-1 bg-transparent py-0 text-base text-slate-900 outline-none placeholder:text-sm placeholder:text-slate-400 ${
             icon ? 'ml-3' : ''
           }`}
           {...inputProps}

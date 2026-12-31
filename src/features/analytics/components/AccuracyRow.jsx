@@ -11,7 +11,7 @@ export default function AccuracyRow({ name, detail, accuracy }) {
   return (
     <div className="py-2">
       <div className="flex items-center justify-between">
-        <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">
+        <p className="min-w-0 flex-1 text-sm font-semibold break-words text-slate-900">
           {name}
         </p>
         <p className={`ml-2 text-sm font-bold ${tint}`}>{`${accuracy}%`}</p>
@@ -21,9 +21,7 @@ export default function AccuracyRow({ name, detail, accuracy }) {
         label={`${name} accuracy`}
         className="mt-1.5"
       />
-      {detail ? (
-        <p className="mt-1 text-[11px] text-slate-400">{detail}</p>
-      ) : null}
+      {detail ? <p className="mt-1 text-xs text-slate-400">{detail}</p> : null}
     </div>
   );
 }

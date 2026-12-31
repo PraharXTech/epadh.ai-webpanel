@@ -10,11 +10,11 @@ export default function QuickActions({ actions, toFor }) {
           <li key={a.id}>
             <Link
               to={toFor(a)}
-              className={`flex h-24 flex-col items-center justify-center rounded-2xl px-1 transition-opacity hover:opacity-80 ${a.bg}`}>
-              <span className="mb-2">
-                <AppIcon name={a.icon} color={a.color} size={26} />
+              className={`flex min-h-20 flex-col items-center justify-center rounded-2xl px-1 py-2 transition-opacity hover:opacity-80 sm:min-h-24 ${a.bg}`}>
+              <span className="mb-1.5 sm:mb-2">
+                <AppIcon name={a.icon} color={a.color} size={22} />
               </span>
-              <span className="text-center text-[11px] font-semibold text-slate-800">
+              <span className="flex min-h-6 items-center text-center text-xs leading-4 font-semibold text-slate-800 sm:min-h-0">
                 {a.label}
               </span>
             </Link>

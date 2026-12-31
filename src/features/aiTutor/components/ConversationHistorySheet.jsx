@@ -47,10 +47,10 @@ export default function ConversationHistorySheet({
                 onClick={() => onOpen(c.id)}
                 aria-current={c.id === activeId ? 'true' : undefined}
                 className="min-w-0 flex-1 rounded-xl px-3 py-3 text-left hover:bg-slate-50">
-                <span className="block truncate text-sm font-semibold text-slate-800">
+                <span className="block text-sm font-semibold break-words text-slate-800">
                   {c.title}
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-slate-500">
+                <span className="mt-0.5 block text-xs break-words text-slate-500">
                   {lastLine(c)}
                 </span>
               </button>

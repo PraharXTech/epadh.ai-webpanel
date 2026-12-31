@@ -10,14 +10,14 @@ import { PATHS } from '@/routes/routePaths';
 // planner) is the Plan page.
 export default function StudyPlanCard({ tasks, doneCount, minutes }) {
   return (
-    <section aria-label="Today's study plan">
+    <section aria-label="Today's study plan" className="flex flex-col">
       <SectionHeader
         title="Today's Study Plan"
         actionLabel="View plan"
         actionTo={PATHS.plan}
       />
       {tasks.length === 0 ? (
-        <div className="rounded-2xl bg-white p-4 shadow-sm">
+        <div className="flex-1 rounded-2xl bg-white p-3 shadow-sm sm:p-4">
           <p className="text-sm text-slate-600">
             Pick a topic in the syllabus and your plan for today will appear
             here.
@@ -29,7 +29,7 @@ export default function StudyPlanCard({ tasks, doneCount, minutes }) {
           </Link>
         </div>
       ) : (
-        <div className="rounded-2xl bg-white p-4 shadow-sm">
+        <div className="flex-1 rounded-2xl bg-white p-3 shadow-sm sm:p-4">
           <p className="mb-2 text-xs text-slate-500">
             {`${doneCount} of ${tasks.length} done · ${minutes} min planned`}
           </p>
@@ -47,14 +47,14 @@ export default function StudyPlanCard({ tasks, doneCount, minutes }) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`block truncate text-sm font-semibold ${
+                        className={`block text-sm font-semibold break-words ${
                           task.done
                             ? 'text-slate-400 line-through'
                             : 'text-slate-900'
                         }`}>
                         {task.title}
                       </span>
-                      <span className="block text-[11px] text-slate-500">
+                      <span className="block text-xs text-slate-500">
                         {meta.label} · {task.minutes} min
                       </span>
                     </span>

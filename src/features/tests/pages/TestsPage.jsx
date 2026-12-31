@@ -166,7 +166,7 @@ export default function TestsPage() {
         </div>
 
         <div className="mx-4 mt-3 flex gap-2">
-          <div className="flex h-12 min-w-0 flex-1 items-center rounded-2xl bg-white px-4 shadow-sm">
+          <div className="flex h-10 min-w-0 flex-1 items-center rounded-xl bg-white px-3 shadow-sm sm:h-12 sm:rounded-2xl sm:px-4">
             <AppIcon name="search" size={18} color="#94a3b8" />
             <input
               type="search"
@@ -181,7 +181,7 @@ export default function TestsPage() {
             type="button"
             onClick={() => setSortOpen(true)}
             aria-label="Sort tests"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm hover:bg-slate-50">
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm hover:bg-slate-50 sm:h-12 sm:w-12 sm:rounded-2xl">
             <AppIcon name="sliders-horizontal" size={18} color="#334155" />
           </button>
         </div>
@@ -197,8 +197,8 @@ export default function TestsPage() {
         <Link
           to={PATHS.pyq}
           aria-label="Previous year papers"
-          className="mx-4 mt-3 flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm hover:bg-slate-50">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100">
+          className="mx-4 mt-3 flex items-center rounded-2xl bg-white px-3 py-2.5 shadow-sm hover:bg-slate-50 sm:px-4 sm:py-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 sm:h-10 sm:w-10">
             <AppIcon name="file-text" size={20} color="#7c3aed" />
           </span>
           <span className="ml-3 flex-1">
@@ -238,10 +238,10 @@ export default function TestsPage() {
 
         {popular ? (
           <>
-            <h2 className="mx-4 mt-5 mb-2 text-lg font-extrabold text-slate-900">
+            <h2 className="mx-4 mt-5 mb-2 text-base font-extrabold text-slate-900">
               Recommended for You
             </h2>
-            <div className="flex gap-3 overflow-x-auto px-4 pb-1">
+            <div className="grid grid-cols-1 gap-3 px-4 sm:grid-cols-2 [&>article]:w-auto">
               <RecommendedCard
                 kind="popular"
                 examName={soleExamName}
@@ -261,7 +261,7 @@ export default function TestsPage() {
         ) : null}
 
         <div className="mx-4 mt-5 mb-2 flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-slate-900">All Tests</h2>
+          <h2 className="text-base font-extrabold text-slate-900">All Tests</h2>
           <button
             type="button"
             onClick={() => setSortOpen(true)}
@@ -293,7 +293,7 @@ export default function TestsPage() {
     <div className="app-page pb-8">
       <div className="flex items-start justify-between px-4 pt-2 pb-1">
         <div className="flex-1 pr-3">
-          <h1 className="text-2xl font-extrabold text-slate-900">Tests</h1>
+          <h1 className="text-xl font-extrabold text-slate-900">Tests</h1>
           <p className="mt-0.5 text-xs text-slate-500">
             Practice with mock tests, topic tests and previous year questions.
           </p>

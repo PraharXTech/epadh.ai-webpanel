@@ -90,7 +90,7 @@ export default function EditProfilePage() {
             Mobile number
           </p>
           <div className="flex h-14 items-center rounded-2xl border border-slate-200 bg-slate-100 px-5">
-            <span className="flex-1 text-[15px] text-slate-500">
+            <span className="flex-1 text-sm text-slate-500">
               {profile?.mobile ? `+91 ${profile.mobile}` : 'Not added'}
             </span>
             <span className="text-xs text-slate-400">Verified at login</span>

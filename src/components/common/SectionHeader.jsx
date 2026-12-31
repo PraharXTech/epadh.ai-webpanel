@@ -20,7 +20,7 @@ export default function SectionHeader({
 
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+      <h2 className="text-base font-bold text-slate-900">{title}</h2>
       {actionTo && action ? (
         <Link to={actionTo} className="ml-3 flex shrink-0 items-center">
           {action}

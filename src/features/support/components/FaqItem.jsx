@@ -29,7 +29,7 @@ export default function FaqItem({ faq, open, onToggle }) {
       </h3>
       {open ? (
         <div id={answerId} className="px-3 pb-3">
-          <p className="text-[13px] leading-5 text-slate-600">{faq.answer}</p>
+          <p className="text-sm leading-5 text-slate-600">{faq.answer}</p>
           {actionPath ? (
             <Link
               to={actionPath}

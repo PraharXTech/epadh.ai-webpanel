@@ -23,7 +23,7 @@ export default function OtpInput({
           return (
             <div
               key={i}
-              className={`flex h-14 w-12 items-center justify-center rounded-2xl border bg-white text-xl font-bold text-slate-900 ${
+              className={`flex h-14 w-12 items-center justify-center rounded-2xl border bg-white text-base font-bold text-slate-900 ${
                 hasError
                   ? 'border-red-400'
                   : focused
