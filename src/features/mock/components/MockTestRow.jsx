@@ -43,10 +43,10 @@ export default function MockTestRow({ examName, test, locked, onPress }) {
     <button
       type="button"
       onClick={() => onPress(test)}
-      className="flex w-full items-center rounded-2xl bg-white p-2.5 text-left shadow-sm transition-colors hover:bg-slate-50 sm:p-3">
+      className="flex h-full w-full items-center rounded-2xl border border-slate-100 bg-white p-2.5 text-left shadow-sm transition-colors hover:border-blue-200 hover:bg-slate-50 sm:p-3">
       <span
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${art.bg}`}>
-        <AppIcon name={art.icon} size={26} color={art.color} />
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${art.bg}`}>
+        <AppIcon name={art.icon} size={22} color={art.color} />
       </span>
       <span className="ml-2.5 min-w-0 flex-1 sm:ml-3">
         <span className="flex items-center">
@@ -79,7 +79,7 @@ export default function MockTestRow({ examName, test, locked, onPress }) {
         <span className="mt-1 block text-xs break-words text-slate-500">
           {test.subtitle}
         </span>
-        <MetaRow test={test} className="mt-2 pr-2" />
+        <MetaRow test={test} className="mt-2 justify-start! gap-x-3! pr-2" />
       </span>
       <span className="ml-2 flex shrink-0 items-center sm:border-l sm:border-slate-100 sm:pl-3">
         {locked ? (

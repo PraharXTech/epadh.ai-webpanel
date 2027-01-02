@@ -7,7 +7,7 @@ export default function MaterialBanner() {
       <img
         src={banner}
         alt=""
-        className="mx-auto h-auto max-h-56 w-full object-contain"
+        className="block h-auto max-h-48 w-full object-cover object-top"
         width="1200"
         height="446"
       />

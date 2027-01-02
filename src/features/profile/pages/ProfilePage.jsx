@@ -72,7 +72,7 @@ export default function ProfilePage() {
   return (
     <div className="app-page pb-8 lg:px-8 lg:pt-4">
       <div className="grid grid-cols-1 gap-x-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
-        <div>
+        <div className="flex flex-col">
           <ProfileHero
             profile={profile}
             pro={pro}
@@ -87,7 +87,7 @@ export default function ProfilePage() {
             studyTime={formatStudyTime(performance.studySeconds)}
           />
 
-          <div className="mt-3 flex flex-col gap-3 px-4 lg:px-0">
+          <div className="mt-3 flex flex-1 flex-col gap-3 px-4 lg:px-0 lg:[&>*:last-child]:flex-1">
             <CompleteProfileCard
               percent={completeness.percent}
               missing={completeness.missing}
@@ -116,7 +116,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-4 px-4 lg:mt-0 lg:px-0">
+        <div className="mt-4 flex flex-col gap-4 px-4 lg:mt-0 lg:px-0 lg:[&>*:last-child]:flex-1">
           <MenuGroup
             title={t('profile.myLearning')}
             items={[

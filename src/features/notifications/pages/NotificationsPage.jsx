@@ -80,8 +80,15 @@ export default function NotificationsPage() {
               <button
                 type="button"
                 onClick={() => dispatch(markAllRead())}
-                className="rounded-full px-2 py-1 text-xs font-bold text-blue-600 hover:bg-blue-50">
-                Mark all read
+                title="Mark all read"
+                className="rounded-full p-2 text-xs font-bold whitespace-nowrap text-blue-600 hover:bg-blue-50 sm:px-3">
+                <AppIcon
+                  name="check"
+                  size={18}
+                  color="#2563eb"
+                  className="sm:hidden"
+                />
+                <span className="sr-only sm:not-sr-only">Mark all read</span>
               </button>
             ) : null}
             <button
@@ -111,7 +118,10 @@ export default function NotificationsPage() {
       ) : null}
 
       <div className="px-4">
-        <div role="group" aria-label="Show" className="mb-3 flex gap-2">
+        <div
+          role="group"
+          aria-label="Show"
+          className="mb-3 flex flex-wrap gap-2">
           {FILTERS.map(f => (
             <Chip
               key={f.id}
@@ -125,11 +135,11 @@ export default function NotificationsPage() {
         {loadingFirst ? (
           <ScreenLoader />
         ) : sections.length === 0 ? (
-          <div className="flex flex-col items-center px-8 pt-16 text-center">
+          <div className="flex flex-col items-center px-4 pt-12 text-center sm:px-8 sm:pt-16">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
               <AppIcon name="bell" size={24} color="#94a3b8" />
             </span>
-            <p className="mt-3 text-sm text-slate-500">
+            <p className="mt-3 max-w-sm text-sm text-slate-500">
               {filter === 'unread'
                 ? 'No unread notifications.'
                 : 'No notifications yet. Reminders, new tests and payment updates show up here.'}
@@ -142,7 +152,7 @@ export default function NotificationsPage() {
                 <h2 className="mb-2 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
                   {section.title}
                 </h2>
-                <ul className="flex flex-col gap-2">
+                <ul className="grid grid-cols-1 gap-2 xl:grid-cols-2">
                   {section.data.map(item => (
                     <NotificationRow
                       key={item.id}

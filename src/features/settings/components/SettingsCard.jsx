@@ -6,7 +6,7 @@ import AppIcon from '@/components/common/AppIcon';
 export function SettingsCard({ title, children, className = '' }) {
   return (
     <section className={`flex flex-col ${className}`}>
-      <h2 className="mb-1.5 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
+      <h2 className="mb-1.5 ml-[50px] text-[11px] font-bold tracking-wider text-slate-500 uppercase sm:text-xs">
         {title}
       </h2>
       <div className="flex-1 overflow-hidden rounded-2xl bg-white shadow-sm">
@@ -21,14 +21,14 @@ const RowBody = ({ icon, label, hint, labelId }) => (
     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 sm:h-8 sm:w-8">
       <AppIcon name={icon} size={16} color="#2563eb" />
     </span>
-    <span className="ml-3 min-w-0 flex-1">
+    <span className="ml-2.5 min-w-0 flex-1 sm:ml-1.5">
       <span
         id={labelId}
         className="block text-xs font-semibold text-slate-900 sm:text-sm">
         {label}
       </span>
       {hint ? (
-        <span className="block text-[11px] leading-4 text-slate-500 sm:text-xs">
+        <span className="block text-[11px] leading-[14px] text-slate-500 sm:text-xs sm:leading-4">
           {hint}
         </span>
       ) : null}
@@ -77,7 +77,7 @@ export function SettingsRow({
   return (
     <div className={style}>
       {body}
-      {right}
+      {right ? <div className="ml-2 shrink-0">{right}</div> : null}
     </div>
   );
 }
@@ -96,7 +96,7 @@ export function SwitchRow({ value, onValueChange, first = false, ...row }) {
       <RowBody {...row} />
       <span
         aria-hidden="true"
-        className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${
+        className={`relative ml-2 h-6 w-10 shrink-0 rounded-full transition-colors ${
           value ? 'bg-blue-600' : 'bg-slate-300'
         }`}>
         <span
@@ -115,7 +115,7 @@ const Step = ({ icon, label, onPress, disabled }) => (
     onClick={onPress}
     disabled={disabled}
     aria-label={label}
-    className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40">
+    className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8">
     <AppIcon name={icon} size={16} color="#2563eb" />
   </button>
 );
@@ -140,7 +140,7 @@ export function Stepper({
       />
       <span
         aria-live="polite"
-        className="mx-2 min-w-[56px] text-center text-xs font-extrabold text-slate-900 sm:text-sm">
+        className="mx-1 min-w-12 text-center text-[11px] font-extrabold whitespace-nowrap text-slate-900 sm:mx-2 sm:min-w-14 sm:text-sm">
         {value}
       </span>
       <Step

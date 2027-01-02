@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ScreenHeader from '@/components/common/ScreenHeader';
+import DateField from '@/components/forms/DateField';
 import TextField from '@/components/forms/TextField';
 import Button from '@/components/ui/Button';
 import { saveProfile } from '@/features/user/store/userSlice';
@@ -19,9 +20,9 @@ import {
   validateTargetDate,
 } from '../utils/profile';
 
-// Edit name, email and exam date. Web change from mobile: the exam date is the browser's
-// date picker (it gives "YYYY-MM-DD", the same ISO date the profile stores), so there is no
-// DD/MM/YYYY typing; the shared validator still checks it is a real, future day.
+// Edit name, email and exam date. Web change from mobile: the exam date is picked from a
+// calendar (forms/DateField; it gives "YYYY-MM-DD", the same ISO date the profile stores), so
+// there is no DD/MM/YYYY typing; the shared validator still checks it is a real, future day.
 export default function EditProfilePage() {
   const dispatch = useDispatch();
   const goBack = useGoBack(PATHS.profile);
@@ -72,7 +73,7 @@ export default function EditProfilePage() {
       <form
         noValidate
         onSubmit={save}
-        className="mx-4 flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-x-6 lg:rounded-2xl lg:bg-white lg:p-6 lg:shadow-sm">
+        className="mx-4 grid grid-cols-1 content-start items-start gap-4 md:mx-auto md:w-[calc(100%-2rem)] md:max-w-3xl md:grid-cols-2 md:gap-x-6 md:rounded-2xl md:bg-white md:p-6 md:shadow-sm lg:mx-4 lg:w-auto lg:max-w-none max-sm:[&_label+div]:h-12 max-sm:[&_label+div]:px-4 [&>*]:min-w-0">
         <TextField
           label="Full name"
           icon="user"
@@ -89,7 +90,7 @@ export default function EditProfilePage() {
           <p className="mb-1 ml-1 text-sm font-medium text-slate-700">
             Mobile number
           </p>
-          <div className="flex h-14 items-center rounded-2xl border border-slate-200 bg-slate-100 px-5">
+          <div className="flex min-h-12 flex-wrap items-center gap-x-2 rounded-2xl border border-slate-200 bg-slate-100 px-4 sm:min-h-14 sm:px-5">
             <span className="flex-1 text-sm text-slate-500">
               {profile?.mobile ? `+91 ${profile.mobile}` : 'Not added'}
             </span>
@@ -109,13 +110,11 @@ export default function EditProfilePage() {
         />
 
         <div>
-          <TextField
+          <DateField
             label="Exam date (optional)"
-            icon="calendar"
-            type="date"
             value={date}
             min={dayKey()}
-            onChange={e => setDate(e.target.value)}
+            onChange={setDate}
             error={errors.date}
           />
           <p className="mt-1 ml-1 text-xs text-slate-500">
@@ -125,10 +124,8 @@ export default function EditProfilePage() {
 
         <Button
           type="submit"
-          size="lg"
-          fullWidth
           loading={saving}
-          className="lg:col-span-2 lg:w-64 lg:justify-self-end">
+          className="justify-self-end md:col-span-2">
           {saving ? 'Saving…' : 'Save changes'}
         </Button>
       </form>

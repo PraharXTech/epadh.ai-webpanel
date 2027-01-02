@@ -7,6 +7,7 @@ import ScreenLoader from '@/components/common/ScreenLoader';
 import ErrorState from '@/components/feedback/ErrorState';
 import usePaywall from '@/hooks/usePaywall';
 import CategoryChips from '@/features/tests/components/CategoryChips';
+import FeaturedTestCard from '@/features/tests/components/FeaturedTestCard';
 import { PATHS } from '@/routes/routePaths';
 import {
   selectSelectedExamLabel,
@@ -14,7 +15,6 @@ import {
 } from '@/store/selectors/examSelectors';
 import { selectLastMockAttemptByTest } from '@/store/selectors/mockSelectors';
 import MockTestRow from '../components/MockTestRow';
-import RecommendedCard from '../components/RecommendedCard';
 import { fetchMockTests } from '../services/mockService';
 import { syncPendingRank } from '../store/mockSlice';
 import {
@@ -47,7 +47,7 @@ const HIGHLIGHTS = [
 
 function SectionTitle({ children }) {
   return (
-    <h2 className="mx-4 mt-5 mb-2 text-base font-extrabold text-slate-900">
+    <h2 className="mx-4 mt-5 mb-2 text-sm font-bold text-slate-900">
       {children}
     </h2>
   );
@@ -151,21 +151,28 @@ export default function MockTestsPage() {
   } else {
     body = (
       <>
-        <section className="mx-4 rounded-2xl bg-orange-50 p-3 sm:p-4">
-          <p className="text-xs font-semibold text-orange-500">
+        <section className="relative mx-4 overflow-hidden rounded-2xl bg-[#2563eb] p-4 sm:p-5">
+          <span
+            aria-hidden="true"
+            className="absolute -top-10 -right-8 h-36 w-36 rounded-full bg-white/10"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute right-24 -bottom-14 h-28 w-28 rounded-full bg-white/10"
+          />
+          <p className="relative text-xs font-semibold text-blue-100">
             Test Your Preparation
           </p>
-          <h2 className="text-base leading-6 font-extrabold text-slate-900">
+          <h2 className="relative text-base font-extrabold text-white sm:text-lg">
             Take Mock Tests. Improve Your Score.
           </h2>
-          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+          <ul className="relative mt-3 flex flex-wrap gap-2">
             {HIGHLIGHTS.map(h => (
-              <li key={h.icon} className="flex items-center">
-                <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg ${h.bg}`}>
-                  <AppIcon name={h.icon} size={16} color={h.color} />
-                </span>
-                <span className="ml-1.5 text-xs leading-3 text-slate-700">
+              <li
+                key={h.icon}
+                className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5">
+                <AppIcon name={h.icon} size={14} color="#ffffff" />
+                <span className="text-xs font-semibold text-white">
                   {h.label}
                 </span>
               </li>
@@ -176,7 +183,7 @@ export default function MockTestsPage() {
         <div
           role="group"
           aria-label="Test type"
-          className="mx-4 mt-3 grid grid-cols-5 gap-2">
+          className="mx-4 mt-3 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible">
           {CATEGORIES.map(c => {
             const active = c.id === category;
             return (
@@ -185,26 +192,25 @@ export default function MockTestsPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(c.id)}
-                className={`flex flex-col items-center rounded-xl px-0 py-2 transition-colors ${
-                  active ? 'bg-blue-600' : 'bg-white hover:bg-slate-50'
+                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-left transition-colors sm:min-w-0 ${
+                  active
+                    ? 'border-blue-600 bg-blue-50'
+                    : 'border-slate-200 bg-white hover:border-blue-200'
                 }`}>
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg ${
-                    active ? 'bg-white' : c.bg
-                  }`}>
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${c.bg}`}>
                   <AppIcon name={c.icon} size={16} color={c.color} />
                 </span>
-                <span
-                  className={`mt-1 w-full text-center text-xs leading-tight font-semibold ${
-                    active ? 'text-white' : 'text-slate-800'
-                  }`}>
-                  {c.label}
-                </span>
-                <span
-                  className={`text-xs ${
-                    active ? 'text-blue-100' : 'text-slate-500'
-                  }`}>
-                  {countByCategory(tests, c.id)}
+                <span className="min-w-0">
+                  <span
+                    className={`block text-xs leading-4 font-bold ${
+                      active ? 'text-blue-700' : 'text-slate-800'
+                    }`}>
+                    {c.label}
+                  </span>
+                  <span className="block text-xs text-slate-500">
+                    {countByCategory(tests, c.id)}
+                  </span>
                 </span>
               </button>
             );
@@ -214,16 +220,17 @@ export default function MockTestsPage() {
         {popular ? (
           <>
             <SectionTitle>Recommended Mock Tests</SectionTitle>
-            <div className="grid grid-cols-1 gap-3 px-4 sm:grid-cols-2 [&>article]:w-auto">
-              <RecommendedCard
+            <div className="grid grid-cols-1 gap-3 px-4 md:grid-cols-2">
+              <FeaturedTestCard
                 kind="popular"
                 examName={soleExamName}
                 test={popular}
                 onStart={openTest}
               />
               {latest ? (
-                <RecommendedCard
+                <FeaturedTestCard
                   kind="latest"
+                  label="Latest"
                   examName={soleExamName}
                   test={latest}
                   onStart={openTest}
@@ -233,23 +240,25 @@ export default function MockTestsPage() {
           </>
         ) : null}
 
-        <SectionTitle>All Mock Tests</SectionTitle>
-        <div className="mb-3">
-          <CategoryChips
-            label="Sort"
-            options={SORTS}
-            value={sort}
-            onChange={setSort}
-          />
+        <div className="mx-4 mt-5 mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-slate-900">All Mock Tests</h2>
+          <div className="-mx-4">
+            <CategoryChips
+              label="Sort"
+              options={SORTS}
+              value={sort}
+              onChange={setSort}
+            />
+          </div>
         </div>
         {list.length === 0 ? (
           <p className="px-8 pt-4 text-center text-sm text-slate-500">
             No tests in this category yet.
           </p>
         ) : (
-          <ul className="grid grid-cols-1 gap-3 px-4 md:grid-cols-2 2xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 px-4 xl:grid-cols-2">
             {list.map(t => (
-              <li key={t.id}>
+              <li key={t.id} className="min-w-0">
                 <MockTestRow
                   examName={soleExamName}
                   test={t}

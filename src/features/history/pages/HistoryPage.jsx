@@ -114,7 +114,7 @@ export default function HistoryPage() {
           items={TABS}
           value={tab}
           onChange={id => reset(setTab)(id)}
-          className="mb-3 max-w-lg"
+          className="mb-3 max-w-lg [&>button]:min-w-0 [&>button]:px-1 [&>button]:text-center [&>button]:text-xs [&>button]:leading-4 sm:[&>button]:px-3 sm:[&>button]:text-sm"
         />
 
         <div className="mb-3">
@@ -132,7 +132,7 @@ export default function HistoryPage() {
             <div
               role="group"
               aria-label="Subject"
-              className="mt-2 flex flex-wrap gap-2">
+              className="mt-2 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible [&>button]:shrink-0">
               <Chip
                 selected={subject === null}
                 onClick={() => reset(setSubject)(null)}>
@@ -162,13 +162,13 @@ export default function HistoryPage() {
           />
         ) : (
           <>
-            <ul className="grid gap-2 lg:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
               {rows.slice(0, visible).map(item => (
-                <li key={`${item.kind}-${item.id}`}>
+                <li key={`${item.kind}-${item.id}`} className="min-w-0">
                   <button
                     type="button"
                     onClick={() => open(item)}
-                    className="flex w-full items-center rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50">
+                    className="flex h-full w-full items-center rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50">
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-bold break-words text-slate-900">
                         {item.title}
@@ -180,16 +180,21 @@ export default function HistoryPage() {
                         {dateOf(item.finishedAt)}
                       </span>
                     </span>
-                    <span className="ml-2 flex flex-col items-end">
-                      <span className="text-base font-extrabold text-slate-900">
+                    <span className="ml-2 flex shrink-0 flex-col items-end">
+                      <span className="text-sm font-extrabold whitespace-nowrap text-slate-900 sm:text-base">
                         {item.scoreText}
                       </span>
                       <span className="text-xs text-slate-500">{`${item.accuracy}%`}</span>
                     </span>
                     {isSaved(item) ? (
-                      <AppIcon name="chevron-right" size={18} color="#94a3b8" />
+                      <AppIcon
+                        name="chevron-right"
+                        size={18}
+                        color="#94a3b8"
+                        className="shrink-0"
+                      />
                     ) : (
-                      <span className="w-[18px]" />
+                      <span className="w-[18px] shrink-0" />
                     )}
                   </button>
                 </li>

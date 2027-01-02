@@ -57,7 +57,7 @@ export default function LegalDocument({ doc, icon }) {
               key={section.heading}
               id={sectionId(index)}
               className="mt-5 scroll-mt-20">
-              <h2 className="text-base font-extrabold text-slate-900">
+              <h2 className="text-sm font-bold text-slate-900">
                 {index + 1}. {section.heading}
               </h2>
               {section.paragraphs?.map(p => (

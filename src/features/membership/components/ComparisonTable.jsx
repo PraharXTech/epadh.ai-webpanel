@@ -66,17 +66,17 @@ export default function ComparisonTable() {
           <tr className="border-b border-slate-100 bg-slate-50">
             <th
               scope="col"
-              className="px-4 py-2.5 text-xs font-bold text-slate-500 uppercase">
+              className="px-2 py-2.5 text-xs font-bold text-slate-500 uppercase sm:px-4">
               Features
             </th>
             <th
               scope="col"
-              className="w-20 text-center text-xs font-bold text-slate-500 uppercase sm:w-28">
+              className="w-16 text-center text-xs font-bold text-slate-500 uppercase sm:w-28 lg:w-20 xl:w-28">
               Free
             </th>
             <th
               scope="col"
-              className="w-20 bg-blue-50 text-center text-xs font-semibold text-blue-600 uppercase sm:w-28">
+              className="w-20 bg-blue-50 text-center text-xs font-semibold text-blue-600 uppercase sm:w-28 lg:w-24 xl:w-28">
               Pro
             </th>
           </tr>
@@ -86,9 +86,16 @@ export default function ComparisonTable() {
             <tr
               key={row.label}
               className={i < ROWS.length - 1 ? 'border-b border-slate-50' : ''}>
-              <th scope="row" className="px-4 py-3 text-left font-normal">
+              <th
+                scope="row"
+                className="px-2 py-3 text-left font-normal sm:px-4">
                 <span className="flex items-center">
-                  <AppIcon name={row.icon} size={16} color="#64748b" />
+                  <AppIcon
+                    name={row.icon}
+                    size={16}
+                    color="#64748b"
+                    className="shrink-0"
+                  />
                   <span className="ml-2 text-xs text-slate-700">
                     {row.label}
                   </span>

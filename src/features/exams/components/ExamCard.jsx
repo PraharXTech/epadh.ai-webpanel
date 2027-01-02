@@ -9,15 +9,17 @@ export default function ExamCard({ exam, selected, onPress }) {
       role="checkbox"
       aria-checked={Boolean(selected)}
       onClick={() => onPress(exam)}
-      className={`flex w-full items-center rounded-2xl border bg-white p-4 text-left transition-colors hover:bg-slate-50 ${
-        selected ? 'border-blue-600 ring-1 ring-blue-600' : 'border-slate-200'
+      className={`flex w-full items-center rounded-xl border p-3 text-left transition-colors ${
+        selected
+          ? 'border-blue-600 bg-blue-50'
+          : 'border-slate-200 bg-white hover:bg-slate-50'
       }`}>
       <span
-        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${exam.bg}`}>
-        <AppIcon name={exam.icon} color={exam.color} size={28} />
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg sm:h-14 sm:w-14 ${exam.bg}`}>
+        <AppIcon name={exam.icon} color={exam.color} size={26} />
       </span>
-      <span className="ml-4 min-w-0 flex-1">
-        <span className="block text-base font-bold text-slate-900">
+      <span className="mr-2 ml-3 min-w-0 flex-1 sm:ml-4">
+        <span className="block text-sm font-extrabold text-slate-900">
           {exam.name}
         </span>
         <span className="block text-xs text-slate-500">{exam.description}</span>

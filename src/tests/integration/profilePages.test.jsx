@@ -10,6 +10,7 @@ import { PATHS } from '@/routes/routePaths';
 import { clearTokens } from '@/services/storage/secureStorage';
 import { store } from '@/store';
 import { loadExamData } from '../utils/examData';
+import { dayKey } from '@/utils/date';
 import { renderWithRealStore } from '../utils/renderWithRealStore';
 import { setPlan, where } from '../utils/session';
 
@@ -204,16 +205,26 @@ describe('Edit profile page', () => {
       screen.getByLabelText('Email (optional)'),
       'asha@example.com',
     );
-    await userEvent.type(
-      screen.getByLabelText('Exam date (optional)'),
-      '2099-03-15',
+    // the 15th of the same month next year, picked in the app's calendar
+    const examDay = new Date();
+    examDay.setFullYear(examDay.getFullYear() + 1, examDay.getMonth(), 15);
+    await userEvent.click(screen.getByLabelText('Exam date (optional)'));
+    await userEvent.click(screen.getByRole('button', { name: 'Next year' }));
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: examDay.toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        }),
+      }),
     );
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(where(router)).toBe('/profile'), SLOW);
     expect(store.getState().user.profile).toMatchObject({
       name: 'Asha Kumari',
       email: 'asha@example.com',
-      targetDate: '2099-03-15',
+      targetDate: dayKey(examDay),
       mobile: '9876543210',
     });
   });
