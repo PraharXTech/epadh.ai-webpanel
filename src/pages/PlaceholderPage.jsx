@@ -7,7 +7,7 @@ export default function PlaceholderPage({ title, mobile, phase }) {
   const { pathname } = useLocation();
   return (
     <section className="mx-auto max-w-2xl p-6">
-      <h1 className="text-lg font-bold text-slate-900">{title}</h1>
+      <h1 className="text-base font-bold text-slate-900">{title}</h1>
       <p className="mt-2 text-sm text-slate-600">
         Not ported yet{phase ? ` (phase ${phase})` : ''}.
         {mobile ? ` Mobile screen: ${mobile}.` : ''}

@@ -311,65 +311,59 @@ export default function AskAiChatPage() {
   const lastIsAi = messages[messages.length - 1]?.role === 'ai';
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-sky-50" {...touchProps}>
-      <ScreenHeader
-        title={
-          conversation?.topicName
-            ? `Ask about ${conversation.topicName}`
-            : 'Ask epadh.ai'
-        }
-        subtitle="AI tutor · Hindi/Hinglish"
-        right={
-          <div className="flex items-center gap-1">
-            {isTtsSupported() ? (
+    <div
+      className="flex h-full min-h-0 flex-col bg-linear-to-b from-sky-50 to-slate-50"
+      {...touchProps}>
+      <div className="border-b border-slate-200/70 bg-white">
+        <ScreenHeader
+          title={
+            conversation?.topicName
+              ? `Ask about ${conversation.topicName}`
+              : 'Ask epadh.ai'
+          }
+          subtitle="AI tutor · Hindi/Hinglish"
+          right={
+            <div className="flex items-center gap-1">
+              {isTtsSupported() ? (
+                <button
+                  type="button"
+                  onClick={toggleSpeaker}
+                  aria-label={
+                    speaking
+                      ? 'Stop speaking'
+                      : ttsEnabled
+                        ? 'Turn voice replies off'
+                        : 'Turn voice replies on'
+                  }
+                  aria-pressed={ttsEnabled}
+                  className="rounded-full p-2 hover:bg-slate-100">
+                  <AppIcon
+                    name={ttsEnabled ? 'volume-2' : 'volume-x'}
+                    size={19}
+                    color={speaking ? '#2563eb' : '#334155'}
+                  />
+                </button>
+              ) : null}
+              {messages.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => confirmDelete(conversation)}
+                  aria-label="Delete chat"
+                  className="rounded-full p-2 hover:bg-red-50">
+                  <AppIcon name="trash" size={19} color="#dc2626" />
+                </button>
+              ) : null}
               <button
                 type="button"
-                onClick={toggleSpeaker}
-                aria-label={
-                  speaking
-                    ? 'Stop speaking'
-                    : ttsEnabled
-                      ? 'Turn voice replies off'
-                      : 'Turn voice replies on'
-                }
-                aria-pressed={ttsEnabled}
+                onClick={() => setHistoryOpen(true)}
+                aria-label="Conversation history"
                 className="rounded-full p-2 hover:bg-slate-100">
-                <AppIcon
-                  name={ttsEnabled ? 'volume-2' : 'volume-x'}
-                  size={19}
-                  color={speaking ? '#2563eb' : '#334155'}
-                />
+                <AppIcon name="message-square" size={20} color="#334155" />
               </button>
-            ) : null}
-            {messages.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => confirmDelete(conversation)}
-                aria-label="Delete chat"
-                className="rounded-full p-2 hover:bg-red-50">
-                <AppIcon name="trash" size={19} color="#dc2626" />
-              </button>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => setHistoryOpen(true)}
-              aria-label="Conversation history"
-              className="rounded-full p-2 hover:bg-slate-100">
-              <AppIcon name="message-square" size={20} color="#334155" />
-            </button>
-          </div>
-        }
-      />
-
-      {limit != null ? (
-        <div className="flex justify-end px-4 pb-2">
-          <QuotaChip
-            limit={limit}
-            remaining={remaining}
-            onPress={askToUpgrade}
-          />
-        </div>
-      ) : null}
+            </div>
+          }
+        />
+      </div>
 
       <div className="flex min-h-0 flex-1 flex-col">
         {messages.length === 0 ? (
@@ -384,7 +378,7 @@ export default function AskAiChatPage() {
               role="log"
               aria-label="Conversation"
               aria-live="polite"
-              className="mx-auto max-w-4xl">
+              className="mx-auto max-w-3xl">
               {messages.map(message => (
                 <ChatBubble
                   key={message.id}
@@ -405,7 +399,7 @@ export default function AskAiChatPage() {
         )}
 
         {messages.length > 0 && lastIsAi && !sending ? (
-          <div className="mx-auto mb-2 w-full max-w-4xl">
+          <div className="mx-auto mb-2 w-full max-w-3xl">
             <QuickPromptChips
               onPress={prompt => send(prompt.text, prompt.id)}
               disabled={atLimit}
@@ -420,6 +414,15 @@ export default function AskAiChatPage() {
           onMic={openMic}
           voiceSupported={voice.supported}
           disabled={sending || atLimit}
+          footer={
+            limit != null ? (
+              <QuotaChip
+                limit={limit}
+                remaining={remaining}
+                onPress={askToUpgrade}
+              />
+            ) : null
+          }
         />
       </div>
 

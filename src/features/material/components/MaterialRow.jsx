@@ -17,9 +17,15 @@ function TrailingStatus({ item, bookmarked, downloaded, onDownload }) {
   }
   if (downloaded) {
     return (
-      <span role="img" aria-label="Saved for offline">
-        <AppIcon name="circle-check" color="#16a34a" size={20} />
-      </span>
+      <button
+        type="button"
+        onClick={() => onDownload(item)}
+        aria-label={`Download ${item.title} again`}
+        className="rounded-full p-1 hover:bg-slate-100">
+        <span role="img" aria-label="Saved for offline">
+          <AppIcon name="circle-check" color="#16a34a" size={20} />
+        </span>
+      </button>
     );
   }
   return (

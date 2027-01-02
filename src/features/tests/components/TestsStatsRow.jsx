@@ -1,72 +1,59 @@
+import { Link } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
+import { PATHS } from '@/routes/routePaths';
 
-// Available / Attempted / Average Score / Rank, worked out from the student's own data (no
-// invented numbers). Rank has no per-exam source yet, so it stays "—" and explains itself
-// when pressed.
-export default function TestsStatsRow({ stats, onRankPress }) {
+// Available / Attempted / insights strip, worked out from the student's own data (no
+// invented numbers). On phones the insights block drops to its own line.
+export default function TestsStatsRow({ stats }) {
   const tiles = [
     {
       id: 'available',
       icon: 'file-text',
       color: '#2563eb',
       value: stats.available,
-      label: 'Available Tests',
+      label: 'Available tests',
     },
     {
       id: 'attempted',
       icon: 'circle-check',
       color: '#16a34a',
       value: stats.attempted,
-      label: 'Tests Attempted',
-    },
-    {
-      id: 'score',
-      icon: 'chart-column',
-      color: '#ea580c',
-      value: stats.averageScore === null ? '—' : `${stats.averageScore}%`,
-      label: 'Average Score',
-    },
-    {
-      id: 'rank',
-      icon: 'trophy',
-      color: '#7c3aed',
-      value: '—',
-      label: 'Rank in Batch',
-      onPress: onRankPress,
+      label: 'Tests attempted',
     },
   ];
   return (
-    <ul className="mx-4 mt-3 flex rounded-2xl bg-white p-2 shadow-sm sm:p-3">
-      {tiles.map((tile, i) => {
-        const inner = (
-          <>
-            <AppIcon name={tile.icon} size={18} color={tile.color} />
-            <span className="mt-1 text-base font-extrabold text-slate-900">
+    <section
+      aria-label="Your test stats"
+      className="mx-4 mt-3 flex flex-wrap items-center rounded-2xl border border-slate-100 bg-white py-2 shadow-sm">
+      {tiles.map((tile, i) => (
+        <div
+          key={tile.id}
+          className={`flex flex-1 items-center justify-center gap-3 px-3 lg:flex-none lg:basis-1/4 ${
+            i > 0 ? 'border-l border-slate-200' : ''
+          }`}>
+          <AppIcon name={tile.icon} size={22} color={tile.color} />
+          <p className="flex flex-col">
+            <span className="text-base leading-5 font-extrabold text-slate-900">
               {tile.value}
             </span>
-            <span className="text-center text-xs leading-3 text-slate-500">
-              {tile.label}
-            </span>
-          </>
-        );
-        const cls = `flex w-full flex-col items-center px-1 ${
-          i > 0 ? 'border-l border-slate-200' : ''
-        }`;
-        return (
-          <li key={tile.id} className="flex flex-1">
-            {tile.onPress ? (
-              <button
-                type="button"
-                onClick={tile.onPress}
-                className={`${cls} rounded-lg hover:bg-slate-50`}>
-                {inner}
-              </button>
-            ) : (
-              <div className={cls}>{inner}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+            <span className="text-xs text-slate-500">{tile.label}</span>
+          </p>
+        </div>
+      ))}
+      <div className="mt-3 flex basis-full flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-100 px-4 pt-3 lg:mt-0 lg:flex-1 lg:basis-0 lg:border-t-0 lg:border-l lg:border-slate-200 lg:px-6 lg:pt-0">
+        <AppIcon name="chart-column" size={20} color="#2563eb" />
+        <p className="min-w-0 flex-1 text-sm font-bold text-slate-900">
+          {stats.averageScore === null
+            ? 'Take your first test to unlock insights'
+            : `Your average score is ${stats.averageScore}%`}
+        </p>
+        <Link
+          to={PATHS.performance}
+          className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700">
+          View progress
+          <AppIcon name="arrow-right" size={16} color="#2563eb" />
+        </Link>
+      </div>
+    </section>
   );
 }

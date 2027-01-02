@@ -167,7 +167,7 @@ export default function CheckoutPage() {
               <p className="mt-2 text-base font-bold text-slate-900">
                 {plan.name}
               </p>
-              <p className="mt-1 text-lg font-extrabold text-slate-900">
+              <p className="mt-1 text-base font-extrabold text-slate-900">
                 {formatPrice(plan.price, plan.currency)}
               </p>
               <p className="text-xs text-slate-500">{`billed / ${plan.interval}`}</p>

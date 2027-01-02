@@ -20,7 +20,7 @@ export default function StudyTimeCard({ minutes, targetMinutes }) {
           Study Time
         </span>
       </span>
-      <span className="mt-1.5 text-lg font-extrabold text-slate-900">
+      <span className="mt-1.5 text-base font-extrabold text-slate-900">
         {minutes}
         <span className="text-sm font-semibold text-slate-500">
           {' '}

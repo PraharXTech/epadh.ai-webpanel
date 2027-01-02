@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import MaterialPage from '@/features/material/pages/MaterialPage';
 import {
@@ -10,6 +10,12 @@ import {
 import { chooseExam } from '@/features/user/store/userSlice';
 import { store } from '@/store';
 import { renderWithRealStore } from '../utils/renderWithRealStore';
+
+// jsdom has no canvas or real PDF: the stamping has its own test (unit/brandPdf.test.js)
+vi.mock('@/features/material/services/brandPdf', () => ({
+  drawLogo: async () => new Uint8Array(),
+  stampPdf: async bytes => bytes,
+}));
 
 // Web port of mobile materialScreen.test.jsx plus the filters, the sheets and the keyboard.
 const SLOW = { timeout: 4000 };
@@ -154,7 +160,17 @@ describe('Study Material page', () => {
     expect(screen.getByRole('img', { name: 'Bookmarked' })).toBeInTheDocument();
   });
 
-  it('downloading from the row marks it as saved offline', async () => {
+  it('downloading from the row saves the file and marks it saved offline', async () => {
+    const fetchFile = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response('%PDF-1.4'));
+    URL.createObjectURL = vi.fn(() => 'blob:file');
+    URL.revokeObjectURL = vi.fn();
+    const saved = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(function click() {
+        expect(this.download).toBe('Current Affairs (Monthly PDFs).pdf');
+      });
     open();
     await userEvent.click(
       await screen.findByRole(
@@ -163,7 +179,12 @@ describe('Study Material page', () => {
         SLOW,
       ),
     );
-    expect(Object.keys(store.getState().material.downloads)).toContain('m7');
+    await waitFor(() =>
+      expect(Object.keys(store.getState().material.downloads)).toContain('m7'),
+    );
+    expect(saved).toHaveBeenCalledTimes(1);
+    fetchFile.mockRestore();
+    saved.mockRestore();
     expect(
       screen.getAllByRole('img', { name: 'Saved for offline' }).length,
     ).toBeGreaterThan(0);

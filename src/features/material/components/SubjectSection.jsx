@@ -20,7 +20,7 @@ export default function SubjectSection({
             className={`flex h-8 w-8 items-center justify-center rounded-full ${subject.bg}`}>
             <AppIcon name={subject.icon} color={subject.color} size={18} />
           </span>
-          <h2 className="ml-2.5 text-base font-bold text-slate-900">
+          <h2 className="ml-2.5 text-sm font-bold text-slate-900">
             {subject.name}
           </h2>
         </div>

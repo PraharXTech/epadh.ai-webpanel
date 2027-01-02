@@ -67,9 +67,7 @@ describe('login, OTP and exam selection', () => {
     await userEvent.click(
       await screen.findByRole('checkbox', { name: /UPSSSC PET/ }, SLOW),
     );
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Continue (1 selected)' }),
-    );
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/'), SLOW);
     expect(selectSelectedExamIds(store.getState())).toEqual(['pet']);
@@ -94,9 +92,7 @@ describe('login, OTP and exam selection', () => {
     await userEvent.click(
       await screen.findByRole('checkbox', { name: /SSC GD/ }, SLOW),
     );
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Continue (1 selected)' }),
-    );
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/'), SLOW);
 
     // the session expires: the guard sends the student to login...

@@ -200,8 +200,9 @@ describe('membership and payments', () => {
         planId: 'pro-monthly',
         outcome: 'success',
       });
+      // the URL changes a moment before the new page is on screen
       expect(
-        screen.getByRole('heading', { name: 'Processing Payment' }),
+        await screen.findByRole('heading', { name: 'Processing Payment' }),
       ).toBeInTheDocument();
 
       await waitFor(
@@ -212,7 +213,9 @@ describe('membership and payments', () => {
       expect(store.getState().membership.pendingOrder).toBeNull();
 
       expect(
-        await screen.findByRole('heading', { name: 'Payment Successful!' }),
+        await screen.findByRole('heading', {
+          name: 'Thank you for going Pro!',
+        }),
       ).toBeInTheDocument();
       const details = screen.getByRole('region', {
         name: 'Transaction details',

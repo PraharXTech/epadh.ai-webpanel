@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ExamSelectionPage from '@/features/exams/pages/ExamSelectionPage';
 import { logout } from '@/features/auth/store/authSlice';
@@ -12,6 +12,12 @@ const SLOW = { timeout: 4000 };
 
 const renderPage = (props, options) =>
   renderWithRealStore(<ExamSelectionPage {...props} />, options);
+
+// the exams listed in the "Your selection" panel
+const picked = () =>
+  within(screen.getByRole('complementary', { name: 'Your selection' }))
+    .queryAllByRole('listitem')
+    .map(li => li.textContent);
 
 const exam = name =>
   screen.findByRole('checkbox', { name: new RegExp(name) }, SLOW);
@@ -31,17 +37,17 @@ describe('exam selection: several exams', () => {
     ).toBeDisabled();
 
     await userEvent.click(await exam('UPSSSC PET'));
-    expect(
-      screen.getByRole('button', { name: 'Continue (1 selected)' }),
-    ).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
     await userEvent.click(await exam('SSC GD'));
+    expect(picked()).toEqual(['UPSSSC PET', 'SSC GD']);
     expect(
-      screen.getByRole('button', { name: 'Continue (2 selected)' }),
+      screen.getByRole('button', { name: 'Continue' }),
     ).toBeInTheDocument();
 
     await userEvent.click(await exam('UPSSSC PET')); // tap again to drop it
+    expect(picked()).toEqual(['SSC GD']);
     expect(
-      screen.getByRole('button', { name: 'Continue (1 selected)' }),
+      screen.getByRole('button', { name: 'Continue' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('checkbox', { name: /UPSSSC PET/ }),
@@ -78,9 +84,7 @@ describe('exam selection: several exams', () => {
     renderPage();
     await userEvent.click(await exam('SSC GD'));
     await userEvent.click(await exam('UPSSSC PET'));
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Continue (2 selected)' }),
-    );
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await waitFor(
       () =>
         expect(selectSelectedExamIds(store.getState())).toEqual(['gd', 'pet']),
@@ -99,15 +103,13 @@ describe('exam selection: several exams', () => {
       await screen.findByRole('heading', { name: 'Your exams' }, SLOW),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'Save (1 selected)' }),
+      screen.getByRole('button', { name: 'Save changes' }),
     ).toBeInTheDocument();
 
     await userEvent.click(
       await screen.findByRole('checkbox', { name: /SSC CHSL/ }, SLOW),
     );
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Save (2 selected)' }),
-    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(
       () =>
         expect(selectSelectedExamIds(store.getState())).toEqual([

@@ -124,7 +124,7 @@ describe('buildCatalog', () => {
       kind: 'mock',
       questions: 100,
       minutes: 60,
-      tag: 'Latest Pattern',
+      tag: null,
       attempted: false,
       accuracy: null,
     });

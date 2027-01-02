@@ -17,19 +17,22 @@ export default function FaqItem({ faq, open, onToggle }) {
           aria-expanded={open}
           aria-controls={answerId}
           className="flex w-full items-center px-3 py-3 text-left hover:bg-slate-50">
-          <span className="flex-1 pr-2 text-sm font-semibold text-slate-900">
+          <span className="min-w-0 flex-1 pr-2 text-xs font-semibold text-slate-900 sm:text-sm">
             {faq.question}
           </span>
           <AppIcon
             name={open ? 'chevron-down' : 'chevron-right'}
             size={16}
             color={open ? '#2563eb' : '#94a3b8'}
+            className="shrink-0"
           />
         </button>
       </h3>
       {open ? (
         <div id={answerId} className="px-3 pb-3">
-          <p className="text-sm leading-5 text-slate-600">{faq.answer}</p>
+          <p className="text-xs leading-[18px] text-slate-600 sm:text-sm sm:leading-5">
+            {faq.answer}
+          </p>
           {actionPath ? (
             <Link
               to={actionPath}

@@ -149,7 +149,7 @@ export default function DeleteAccountPage() {
           <Button
             type="submit"
             variant="danger"
-            size="lg"
+            size="md"
             fullWidth
             className="mt-4"
             disabled={!confirmed}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import useDownloadMaterial from '@/features/material/hooks/useDownloadMaterial';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import AppIcon from '@/components/common/AppIcon';
@@ -11,10 +12,7 @@ import { recordActivity } from '@/features/activity/store/activitySlice';
 import ItemActionSheet from '@/features/material/components/ItemActionSheet';
 import MaterialRow from '@/features/material/components/MaterialRow';
 import useMaterial from '@/features/material/hooks/useMaterial';
-import {
-  markDownloaded,
-  toggleBookmark,
-} from '@/features/material/store/materialSlice';
+import { toggleBookmark } from '@/features/material/store/materialSlice';
 import PracticeCard from '@/features/practice/components/PracticeCard';
 import useStudySession from '@/features/study/hooks/useStudySession';
 import usePaywall from '@/hooks/usePaywall';
@@ -54,6 +52,7 @@ export default function TopicDetailPage() {
   const allItems = useSelector(selectMaterialItems);
   const bookmarks = useSelector(selectBookmarks);
   const downloads = useSelector(selectDownloads);
+  const handleDownload = useDownloadMaterial();
   const items = useMemo(
     () => allItems.filter(item => item.topicId === topicId),
     [allItems, topicId],
@@ -167,7 +166,7 @@ export default function TopicDetailPage() {
                   downloaded={Boolean(downloads[item.id])}
                   showDivider={index < items.length - 1}
                   onPress={() => navigate(PATHS.material(item.id))}
-                  onDownload={i => dispatch(markDownloaded(i.id))}
+                  onDownload={handleDownload}
                   onMenu={setMenuItem}
                 />
               ))}
@@ -225,7 +224,7 @@ export default function TopicDetailPage() {
         bookmarked={menuItem ? Boolean(bookmarks[menuItem.id]) : false}
         downloaded={menuItem ? Boolean(downloads[menuItem.id]) : false}
         onToggleBookmark={item => dispatch(toggleBookmark(item.id))}
-        onDownload={item => dispatch(markDownloaded(item.id))}
+        onDownload={item => handleDownload(item)}
         onClose={() => setMenuItem(null)}
       />
     </div>

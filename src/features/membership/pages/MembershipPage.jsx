@@ -109,15 +109,15 @@ export default function MembershipPage() {
         </div>
       ) : null}
 
-      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:px-4">
+      <div className="mx-auto max-w-2xl lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-6 lg:px-4">
         <div>
           <section
             aria-label={pro ? 'Your plan' : 'Go Pro'}
             className="relative mx-4 mb-4 overflow-hidden rounded-3xl bg-sky-100 lg:mx-0">
             <img src={herobanner} alt="" className="block h-auto w-full" />
-            <div className="p-4 sm:p-6">
+            <div className="p-3 sm:p-6">
               <div>
-                <h2 className="text-lg leading-8 font-extrabold text-slate-900">
+                <h2 className="text-base leading-6 font-extrabold text-slate-900">
                   {pro ? (
                     <>
                       You&apos;re on <span className="text-blue-600">Pro</span>
@@ -160,7 +160,7 @@ export default function MembershipPage() {
 
           {!pro ? (
             <section aria-label="Plans" className="mx-4 mb-4 lg:mx-0">
-              <div className="mb-2 flex items-center justify-between">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-700">
                   Choose a Plan
                 </h2>

@@ -52,7 +52,7 @@ const journey = async (label, width, height) => {
   await page.getByLabel('6-digit verification code').fill('123456');
   await page.getByRole('button', { name: /Verify & Login/ }).click();
   await page.getByRole('checkbox', { name: /UPSSSC PET/ }).click();
-  await page.getByRole('button', { name: /Continue \(1 selected\)/ }).click();
+  await page.getByRole('button', { name: /^Continue$/ }).click();
   await page.waitForURL(`${BASE}/`, { timeout: 8000 });
   check(`${label}: login, OTP and exam choice reach Home`, true);
 
@@ -369,7 +369,7 @@ const journey = async (label, width, height) => {
   page.on('dialog', acceptDialog);
 
   await page.goto(BASE + '/tests', { waitUntil: 'networkidle' });
-  await page.getByText('Recommended for You').waitFor({ timeout: 8000 });
+  await page.getByText('Start with these tests').waitFor({ timeout: 8000 });
   check(
     `${label}: the Tests hub lists tests of every kind`,
     (await page

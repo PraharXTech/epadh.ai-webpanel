@@ -46,7 +46,7 @@ export default function SettingsPage() {
       />
       {/* From 1024 px: Notifications and About share a row at equal height, the three small
           cards sit below them. On a phone the order is the one written here. */}
-      <div className="grid gap-4 px-4 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-4 px-4 lg:max-w-none lg:grid-cols-2">
         <SettingsCard
           title={t('settings.notifications')}
           className="lg:order-1">
@@ -92,7 +92,7 @@ export default function SettingsPage() {
             value={reminders.streak.enabled}
             onValueChange={reminders.toggleStreak}
           />
-          <p className="border-t border-slate-100 px-3 py-2 text-[11px] leading-4 text-slate-500 sm:text-xs">
+          <p className="border-t border-slate-100 py-2 pr-3 pl-[50px] text-[11px] leading-[14px] text-slate-500 sm:text-xs sm:leading-4">
             {supported ? t('settings.inTabNote') : t('settings.notSupported')}
           </p>
         </SettingsCard>

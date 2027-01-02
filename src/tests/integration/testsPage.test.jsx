@@ -35,7 +35,7 @@ const routes = [
 ];
 const open = async () => {
   const view = renderWithRealStore(null, { routes, entries: ['/tests'] });
-  await screen.findByText('Recommended for You', {}, SLOW);
+  await screen.findByText('Start with these tests', {}, SLOW);
   return view;
 };
 const where = router =>
@@ -60,41 +60,39 @@ describe('Tests hub page', () => {
     expect(
       screen.getByRole('heading', { name: 'Tests', level: 1 }),
     ).toBeInTheDocument();
-    [
-      'Available Tests',
-      'Tests Attempted',
-      'Average Score',
-      'Rank in Batch',
-    ].forEach(label => expect(screen.getByText(label)).toBeInTheDocument());
-    expect(screen.getAllByText('—')).toHaveLength(2); // no score yet, and rank has no source
+    ['Available tests', 'Tests attempted'].forEach(label =>
+      expect(screen.getByText(label)).toBeInTheDocument(),
+    );
     expect(
-      screen.getByRole('button', { name: 'UPSSSC PET' }),
+      screen.getByText('Take your first test to unlock insights'),
     ).toBeInTheDocument();
-    expect(screen.getByText('Recommended for You')).toBeInTheDocument();
+    // one pill in the header, one beside the search box (wide screens)
+    expect(screen.getAllByRole('button', { name: 'UPSSSC PET' })).toHaveLength(
+      2,
+    );
     expect(screen.getAllByText(/Full Mock Test 01/).length).toBeGreaterThan(0);
     expect(rowButton('Types of Numbers')).toBeInTheDocument(); // a practice (topic) row
     expect(rowButton('Number System – Mix Questions')).toBeInTheDocument(); // chapter
     expect(rowButton('Quantitative Aptitude Mock Test')).toBeInTheDocument(); // subject
   });
 
-  it('the about button explains the test types without navigating', async () => {
+  it('opens performance from the "View progress" link', async () => {
     const { router } = await open();
-    await userEvent.click(screen.getByRole('button', { name: 'About tests' }));
-    expect(
-      await screen.findByText(/Mock Tests are full, timed papers/),
-    ).toBeInTheDocument();
-    expect(where(router)).toBe('/tests');
+    await userEvent.click(screen.getByRole('link', { name: 'View progress' }));
+    expect(where(router)).toBe('/performance');
   });
 
-  it('explains the rank tile when pressed', async () => {
-    const { router } = await open();
+  it('narrows the list from the Filters sheet', async () => {
+    await open();
+    await userEvent.click(screen.getByRole('button', { name: 'Filter tests' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Filter tests' });
     await userEvent.click(
-      screen.getByRole('button', { name: /Rank in Batch/ }),
+      within(sheet).getByRole('button', { name: 'Unlocked only' }),
     );
     expect(
-      await screen.findByText(/Ranking arrives once timed mock tests/),
-    ).toBeInTheDocument();
-    expect(where(router)).toBe('/tests');
+      screen.queryByRole('button', { name: /Awards & Honours/ }),
+    ).not.toBeInTheDocument();
+    expect(rowButton('Types of Numbers')).toBeInTheDocument();
   });
 
   it('opens the previous year papers from its card', async () => {
@@ -123,7 +121,7 @@ describe('Tests hub page', () => {
     await userEvent.click(rowButton('Advanced Maths – Mix Questions'));
     expect(where(router)).toBe('/membership?feature=fullSyllabus');
     await act(async () => router.navigate('/tests'));
-    await screen.findByText('Recommended for You', {}, SLOW);
+    await screen.findByText('Start with these tests', {}, SLOW);
     await userEvent.click(rowButton('Awards & Honours'));
     expect(where(router)).toBe('/membership?feature=fullSyllabus');
   });
@@ -133,7 +131,7 @@ describe('Tests hub page', () => {
     await userEvent.click(rowButton('Quantitative Aptitude Mock Test'));
     expect(where(router)).toBe('/mocks/subject-quant');
     await act(async () => router.navigate('/tests'));
-    await screen.findByText('Recommended for You', {}, SLOW);
+    await screen.findByText('Start with these tests', {}, SLOW);
     const mockRow = screen
       .getAllByRole('button', { name: /Full Mock Test 01/ })
       .find(button => button.closest('li'));
@@ -206,7 +204,9 @@ describe('Tests hub page', () => {
 
   it('the exam pill opens exam selection', async () => {
     const { router } = await open();
-    await userEvent.click(screen.getByRole('button', { name: 'UPSSSC PET' }));
+    await userEvent.click(
+      screen.getAllByRole('button', { name: 'UPSSSC PET' })[0],
+    );
     expect(where(router)).toBe('/exams/select');
   });
 
@@ -242,7 +242,7 @@ describe('Tests hub page', () => {
   it('counts a finished practice test toward the stats', async () => {
     const first = await open();
     expect(
-      screen.getByText('Tests Attempted').previousSibling,
+      screen.getByText('Tests attempted').previousSibling,
     ).toHaveTextContent('0');
     first.unmount();
 
@@ -250,7 +250,7 @@ describe('Tests hub page', () => {
     await open();
     await waitFor(() =>
       expect(
-        screen.getByText('Tests Attempted').previousSibling,
+        screen.getByText('Tests attempted').previousSibling,
       ).toHaveTextContent('1'),
     );
     expect(screen.getByText(/Last score:/)).toBeInTheDocument();

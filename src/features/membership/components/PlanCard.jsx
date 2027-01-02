@@ -20,13 +20,13 @@ export default function PlanCard({ plan, selected, onPress }) {
       role="radio"
       aria-checked={selected}
       onClick={onPress}
-      className={`flex w-full items-start rounded-2xl border-2 p-4 text-left transition-colors ${
+      className={`flex w-full items-start rounded-2xl border-2 p-3 text-left transition-colors sm:p-4 ${
         selected
           ? 'border-blue-600 bg-blue-50'
           : 'border-slate-200 bg-white hover:bg-slate-50'
       }`}>
       <span
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${
           selected ? 'bg-blue-600' : 'bg-slate-100'
         }`}>
         <AppIcon
@@ -36,7 +36,7 @@ export default function PlanCard({ plan, selected, onPress }) {
         />
       </span>
 
-      <span className="ml-3 min-w-0 flex-1">
+      <span className="ml-2 min-w-0 flex-1 sm:ml-3">
         <span className="block text-base font-extrabold text-slate-900">
           {plan.name}
         </span>
@@ -58,10 +58,10 @@ export default function PlanCard({ plan, selected, onPress }) {
         </span>
       </span>
 
-      <span className="flex shrink-0 flex-col items-end">
+      <span className="ml-2 flex shrink-0 flex-col items-end">
         {pillLabel ? (
           <span
-            className={`mb-2 rounded-full px-2 py-0.5 text-xs font-bold ${
+            className={`mb-2 rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap ${
               plan.popular
                 ? 'bg-amber-100 text-amber-700'
                 : 'bg-emerald-100 text-emerald-700'

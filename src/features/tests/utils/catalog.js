@@ -15,36 +15,24 @@ export const KIND_META = {
     icon: 'file-text',
     color: '#2563eb',
     bg: 'bg-blue-50',
-    tagBg: 'bg-blue-100',
-    tagText: 'text-blue-700',
-    cta: 'button',
   },
   subject: {
     label: 'Subject Test',
     icon: 'book-open',
     color: '#16a34a',
     bg: 'bg-green-50',
-    tagBg: 'bg-green-100',
-    tagText: 'text-green-700',
-    cta: 'button',
   },
   practice: {
     label: 'Practice Test',
     icon: 'target',
     color: '#7c3aed',
     bg: 'bg-violet-50',
-    tagBg: 'bg-violet-100',
-    tagText: 'text-violet-700',
-    cta: 'button',
   },
   chapter: {
     label: 'Chapter Test',
     icon: 'clipboard-list',
     color: '#ea580c',
     bg: 'bg-orange-50',
-    tagBg: 'bg-emerald-100',
-    tagText: 'text-emerald-700',
-    cta: 'badge',
   },
 };
 
@@ -61,6 +49,21 @@ export const SORTS = [
   { id: 'az', label: 'A–Z' },
   { id: 'questions', label: 'Most Questions' },
 ];
+
+// What the "Filters" sheet narrows the list down to.
+export const STATUS_FILTERS = [
+  { id: 'all', label: 'All tests' },
+  { id: 'unattempted', label: 'Not attempted' },
+  { id: 'attempted', label: 'Attempted' },
+  { id: 'unlocked', label: 'Unlocked only' },
+];
+
+const STATUS_TEST = {
+  all: () => true,
+  unattempted: row => !row.attempted,
+  attempted: row => row.attempted,
+  unlocked: row => !row.locked,
+};
 
 // Default question count offered when a practice/chapter row is opened (the student
 // still picks the exact count and mode on the setup screen).
@@ -159,8 +162,8 @@ export const buildCatalog = ({
       subtitle: subtitle(kind),
       questions: test.questions,
       minutes: test.minutes,
-      tag:
-        kind === 'mock' ? 'Latest Pattern' : DIFFICULTY_LABEL[test.difficulty],
+      marks: kind === 'mock' ? test.marks : null,
+      tag: kind === 'mock' ? null : DIFFICULTY_LABEL[test.difficulty],
       mockId: test.id,
       locked: false,
       attempted: Boolean(last),
@@ -171,11 +174,15 @@ export const buildCatalog = ({
   return rows;
 };
 
-export const filterCatalog = (rows, { category = 'all', query = '' } = {}) => {
+export const filterCatalog = (
+  rows,
+  { category = 'all', query = '', status = 'all' } = {},
+) => {
   const q = query.trim().toLowerCase();
   return rows.filter(
     row =>
       (category === 'all' || row.kind === category) &&
+      STATUS_TEST[status](row) &&
       (!q ||
         row.title.toLowerCase().includes(q) ||
         row.subtitle.toLowerCase().includes(q)),

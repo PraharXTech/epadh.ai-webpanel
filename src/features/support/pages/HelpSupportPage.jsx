@@ -19,13 +19,15 @@ const ContactCard = ({ icon, color, bg, title, hint, onPress }) => (
   <button
     type="button"
     onClick={onPress}
-    className="flex-1 rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50">
+    className="min-w-0 flex-1 rounded-2xl bg-white p-3 text-left shadow-sm hover:bg-slate-50">
     <span
       className={`flex h-9 w-9 items-center justify-center rounded-xl ${bg}`}>
       <AppIcon name={icon} size={18} color={color} />
     </span>
-    <span className="mt-2 block text-sm font-bold text-slate-900">{title}</span>
-    <span className="mt-0.5 block text-xs leading-4 text-slate-500">
+    <span className="mt-2 block text-xs font-bold text-slate-900 sm:text-sm">
+      {title}
+    </span>
+    <span className="mt-0.5 block text-[11px] leading-[14px] text-slate-500 sm:text-xs sm:leading-4">
       {hint}
     </span>
   </button>
@@ -38,7 +40,7 @@ const LinkRow = ({ icon, label, to, first }) => (
       first ? '' : 'border-t border-slate-100'
     }`}>
     <AppIcon name={icon} size={16} color="#2563eb" />
-    <span className="ml-3 flex-1 text-sm font-semibold text-slate-900">
+    <span className="ml-3 flex-1 text-xs font-semibold text-slate-900 sm:text-sm">
       {label}
     </span>
     <AppIcon name="chevron-right" size={16} color="#94a3b8" />
@@ -70,7 +72,7 @@ export default function HelpSupportPage() {
       {/* Phone: one column in the order search, contact, topics, FAQs, legal links (the side
           box is display: contents there, `order` places its children). From 1024 px: search
           and topics across the top, then FAQs left, contact and legal links on the right. */}
-      <div className="flex flex-col px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-x-6">
+      <div className="mx-auto flex max-w-2xl flex-col px-4 lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-x-6">
         <div className="order-1 lg:col-span-2">
           <TextField
             label="Search for help"
@@ -113,14 +115,14 @@ export default function HelpSupportPage() {
         <div className="order-4">
           <h2
             aria-live="polite"
-            className="mt-4 mb-2 ml-1 text-xs font-bold tracking-wider text-slate-500 uppercase">
+            className="mt-4 mb-2 ml-3 text-[11px] font-bold tracking-wider text-slate-500 uppercase sm:text-xs">
             {searching ? `Results (${faqs.length})` : 'Frequently asked'}
           </h2>
 
           {faqs.length === 0 ? (
             <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-8 text-center">
               <AppIcon name="search" size={22} color="#94a3b8" />
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-xs text-slate-500 sm:text-sm">
                 No answers for &quot;{query.trim()}&quot;. Try other words, or
                 email us.
               </p>
