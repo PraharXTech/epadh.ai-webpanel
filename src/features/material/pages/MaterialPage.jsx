@@ -22,13 +22,13 @@ import {
 } from '@/store/selectors/materialSelectors';
 import ItemActionSheet from '../components/ItemActionSheet';
 import MaterialBanner from '../components/MaterialBanner';
+import useDownloadMaterial from '../hooks/useDownloadMaterial';
 import SelectorPill from '../components/SelectorPill';
 import SubjectPickerSheet from '../components/SubjectPickerSheet';
 import SubjectSection from '../components/SubjectSection';
 import TypeFilterBar from '../components/TypeFilterBar';
 import useMaterial from '../hooks/useMaterial';
 import {
-  markDownloaded,
   setExamFilter,
   setQuery,
   setSubjectFilter,
@@ -53,6 +53,7 @@ export default function MaterialPage() {
   const filters = useSelector(selectMaterialFilters);
   const bookmarks = useSelector(selectBookmarks);
   const downloads = useSelector(selectDownloads);
+  const handleDownload = useDownloadMaterial();
 
   const [searching, setSearching] = useState(false);
   const [subjectSheetOpen, setSubjectSheetOpen] = useState(false);
@@ -75,7 +76,6 @@ export default function MaterialPage() {
   };
 
   const openItem = item => navigate(PATHS.material(item.id));
-  const handleDownload = item => dispatch(markDownloaded(item.id));
 
   let body;
   if (!hasData && status === 'failed') {

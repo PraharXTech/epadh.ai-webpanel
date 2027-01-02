@@ -20,6 +20,7 @@
     "axios": "^1.21.1",
     "dompurify": "^3.4.17",
     "lucide-react": "^1.70.0",
+    "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-easy-crop": "^6.2.5",

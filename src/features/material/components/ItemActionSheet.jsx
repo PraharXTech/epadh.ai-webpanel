@@ -37,11 +37,9 @@ export default function ItemActionSheet({
         <Action
           icon={downloaded ? 'circle-check' : 'download'}
           color={downloaded ? '#16a34a' : '#475569'}
-          label={downloaded ? 'Downloaded' : 'Download for offline'}
+          label={downloaded ? 'Download again' : 'Download for offline'}
           onPress={() => {
-            if (!downloaded) {
-              onDownload(item);
-            }
+            onDownload(item);
             onClose();
           }}
         />

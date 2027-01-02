@@ -36,6 +36,7 @@ export default function ChatComposer({
   onMic,
   voiceSupported = true,
   disabled,
+  footer,
 }) {
   const [text, setText] = useState('');
   const area = useRef(null);
@@ -87,14 +88,14 @@ export default function ChatComposer({
   const canSend = !disabled && text.trim();
 
   return (
-    <div className="border-t border-slate-100 bg-white pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto flex max-w-4xl items-end px-3 py-2">
+    <div className="px-3 pt-1 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+      <div className="mx-auto flex max-w-3xl items-end gap-0.5 rounded-3xl border border-slate-200 bg-white p-1.5 shadow-md shadow-slate-900/5 focus-within:border-blue-400">
         <button
           type="button"
           disabled={disabled}
           onClick={() => choosePhotoSource(onPickPhoto)}
           aria-label="Ask with a photo"
-          className="mr-1 mb-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-50">
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-50">
           <AppIcon
             name="camera"
             size={20}
@@ -111,7 +112,7 @@ export default function ChatComposer({
               ? undefined
               : 'Voice input is not supported in this browser (try Chrome, Edge or Safari)'
           }
-          className="mr-2 mb-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-50">
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-50">
           <AppIcon
             name="mic"
             size={20}
@@ -119,7 +120,7 @@ export default function ChatComposer({
           />
         </button>
 
-        <label className="flex-1 rounded-2xl bg-slate-100 px-4 py-2">
+        <label className="min-w-0 flex-1 px-1.5 py-2">
           <span className="sr-only">Your question</span>
           <textarea
             ref={area}
@@ -141,7 +142,7 @@ export default function ChatComposer({
           onClick={submit}
           disabled={!canSend}
           aria-label="Send"
-          className={`mb-0.5 ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
             canSend ? 'bg-blue-600 hover:bg-blue-700' : 'bg-slate-200'
           }`}>
           <AppIcon
@@ -151,6 +152,9 @@ export default function ChatComposer({
           />
         </button>
       </div>
+      {footer ? (
+        <div className="mt-1.5 flex justify-center">{footer}</div>
+      ) : null}
     </div>
   );
 }

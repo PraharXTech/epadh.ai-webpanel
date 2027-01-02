@@ -68,7 +68,7 @@ const materialSlice = createSlice({
     setFontSize: (state, action) => {
       state.fontSize = Math.max(12, Math.min(28, action.payload));
     },
-    // Marks it saved offline. The real file download comes with the viewer.
+    // Marks it saved offline, after services/downloadMaterial has saved the file.
     markDownloaded: (state, action) => {
       state.downloads[action.payload] = true;
     },
