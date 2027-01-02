@@ -139,7 +139,7 @@ export default function PracticeSetupPage() {
       <ScreenHeader title="Practice test" subtitle={topic?.name} />
       {/* From 1024 px: mode and source left; count, today's limit and recent attempts right
           (the blocks keep their mx-4, which spaces the columns). */}
-      <div className="flex-1 pb-6 lg:grid lg:grid-cols-2 lg:items-start">
+      <div className="flex-1 pb-3 sm:pb-6 lg:grid lg:grid-cols-2 lg:items-start">
         <div>
           {session ? (
             <Link
@@ -173,26 +173,26 @@ export default function PracticeSetupPage() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => setMode(m.id)}
-                  className={`flex items-center rounded-2xl border-2 bg-white p-4 text-left transition-colors ${
+                  className={`flex items-center rounded-2xl border-2 bg-white p-3 text-left transition-colors sm:p-4 ${
                     active
                       ? 'border-blue-600'
-                      : 'border-transparent hover:bg-slate-50'
+                      : 'border-slate-200 hover:bg-slate-50'
                   }`}>
                   <span
-                    className={`mr-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                    className={`mr-2.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:mr-3 sm:h-10 sm:w-10 ${
                       active ? 'bg-blue-100' : 'bg-slate-100'
                     }`}>
                     <AppIcon
                       name={m.icon}
-                      size={20}
+                      size={18}
                       color={active ? '#2563eb' : '#475569'}
                     />
                   </span>
                   <span className="flex-1">
-                    <span className="block text-base font-bold text-slate-900">
+                    <span className="block text-sm font-bold text-slate-900 sm:text-base">
                       {m.label}
                     </span>
-                    <span className="mt-0.5 block text-xs text-slate-500">
+                    <span className="mt-0.5 block text-[11px] leading-4 text-slate-500 sm:text-xs">
                       {m.detail}
                     </span>
                   </span>
@@ -201,7 +201,7 @@ export default function PracticeSetupPage() {
             })}
           </div>
 
-          <h2 className="mx-4 mt-4 mb-2 text-sm font-bold text-slate-700">
+          <h2 className="mx-4 mt-3 mb-2 text-sm font-bold text-slate-700 sm:mt-4">
             Questions from
           </h2>
           <Choices
@@ -229,7 +229,7 @@ export default function PracticeSetupPage() {
         </div>
 
         <div>
-          <h2 className="mx-4 mt-4 mb-2 text-sm font-bold text-slate-700 lg:mt-0">
+          <h2 className="mx-4 mt-3 mb-2 text-sm font-bold text-slate-700 sm:mt-4 lg:mt-0">
             Number of questions
           </h2>
           <Choices
@@ -282,10 +282,10 @@ export default function PracticeSetupPage() {
         </div>
       </div>
 
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] border-t border-slate-200 bg-white px-4 pt-3 pb-4 lg:bottom-0 lg:flex lg:justify-end">
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] border-t border-slate-200 bg-white px-4 py-2 sm:pt-3 sm:pb-4 lg:bottom-0 lg:flex lg:justify-end">
         {limitReached ? (
           <Button
-            size="lg"
+            size="md"
             fullWidth
             className="bg-amber-500 hover:bg-amber-600 lg:w-80"
             onClick={() => openPaywall('extendedPractice')}>
@@ -293,7 +293,7 @@ export default function PracticeSetupPage() {
           </Button>
         ) : (
           <Button
-            size="lg"
+            size="md"
             fullWidth
             className="lg:w-80"
             loading={loading}
