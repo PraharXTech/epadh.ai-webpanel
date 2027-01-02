@@ -3,7 +3,7 @@ import AppIcon from '@/components/common/AppIcon';
 import { PATHS } from '@/routes/routePaths';
 
 // Available / Attempted / insights strip, worked out from the student's own data (no
-// invented numbers). On phones the insights block drops to its own line.
+// invented numbers). On phones the insights block drops to its own line, button full width.
 export default function TestsStatsRow({ stats }) {
   const tiles = [
     {
@@ -40,18 +40,18 @@ export default function TestsStatsRow({ stats }) {
           </p>
         </div>
       ))}
-      <div className="mt-3 flex basis-full flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-100 px-4 pt-3 lg:mt-0 lg:flex-1 lg:basis-0 lg:border-t-0 lg:border-l lg:border-slate-200 lg:px-6 lg:pt-0">
+      <div className="mt-3 flex basis-full flex-wrap items-center gap-x-3 gap-y-3 border-t border-slate-100 px-4 pt-3 lg:mt-0 lg:flex-1 lg:basis-0 lg:border-t-0 lg:border-l lg:border-slate-200 lg:px-6 lg:pt-0">
         <AppIcon name="chart-column" size={20} color="#2563eb" />
-        <p className="min-w-0 flex-1 text-sm font-bold text-slate-900">
+        <p className="min-w-0 flex-1 text-xs font-bold text-slate-900">
           {stats.averageScore === null
             ? 'Take your first test to unlock insights'
             : `Your average score is ${stats.averageScore}%`}
         </p>
         <Link
           to={PATHS.performance}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700">
+          className="inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700 sm:w-auto">
           View progress
-          <AppIcon name="arrow-right" size={16} color="#2563eb" />
+          <AppIcon name="arrow-right" size={14} color="#ffffff" />
         </Link>
       </div>
     </section>

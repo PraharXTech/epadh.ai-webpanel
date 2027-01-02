@@ -86,6 +86,7 @@ export default function HelpSupportPage() {
               setOpenId(null);
             }}
             autoComplete="off"
+            className="[&_label+div]:h-11 [&_label+div]:rounded-xl [&_label+div]:px-4"
           />
         </div>
 

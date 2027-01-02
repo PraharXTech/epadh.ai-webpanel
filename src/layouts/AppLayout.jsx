@@ -30,6 +30,21 @@ export default function AppLayout() {
     dispatch(fetchNotifications());
   }, [dispatch]);
 
+  // While the drawer is open only the drawer scrolls; the page behind it stays put.
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    // Rotating to a wide screen hides the drawer, so close it and release the page.
+    const wide = window.matchMedia?.('(min-width: 1024px)');
+    const close = e => e.matches && setDrawerOpen(false);
+    wide?.addEventListener?.('change', close);
+    return () => {
+      wide?.removeEventListener?.('change', close);
+      document.body.style.overflow = previous;
+    };
+  }, [drawerOpen]);
+
   return (
     <div className="flex min-h-dvh bg-slate-50">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-slate-200 lg:block">
@@ -38,17 +53,17 @@ export default function AppLayout() {
 
       {drawerOpen ? (
         <div
-          className="fixed inset-0 z-40 lg:hidden"
+          className="fixed inset-0 z-40 touch-none lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Menu">
           <button
             type="button"
             aria-label="Close menu"
-            className="absolute inset-0 bg-slate-900/40"
+            className="animate-drawer-fade absolute inset-0 bg-slate-900/40 motion-reduce:animate-none"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] shadow-xl">
+          <aside className="animate-drawer-in absolute inset-y-0 left-0 w-72 max-w-[85vw] touch-pan-y shadow-xl motion-reduce:animate-none [&>nav]:overscroll-contain">
             <Sidebar onNavigate={() => setDrawerOpen(false)} />
           </aside>
         </div>

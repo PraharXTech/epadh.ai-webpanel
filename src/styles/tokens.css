@@ -224,3 +224,21 @@
 .bg-white.border.border-slate-100 {
   border-color: #e2e8f0;
 }
+
+/* The small-screen menu slides in while the page behind it dims. */
+@theme {
+  --animate-drawer-in: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-drawer-fade: drawer-fade 0.28s ease-out;
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes drawer-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
