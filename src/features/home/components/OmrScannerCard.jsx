@@ -23,7 +23,7 @@ export default function OmrScannerCard() {
       </span>
       <span className="relative ml-3 min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2">
-          <span className="text-base font-extrabold text-white">
+          <span className="text-sm sm:text-base font-extrabold text-white">
             AI OMR Scanner
           </span>
           <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-xs font-extrabold text-amber-950">

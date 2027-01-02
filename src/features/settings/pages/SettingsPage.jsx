@@ -39,7 +39,7 @@ export default function SettingsPage() {
   const supported = notificationsSupported();
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title={t('settings.title')}
         subtitle={t('settings.subtitle')}

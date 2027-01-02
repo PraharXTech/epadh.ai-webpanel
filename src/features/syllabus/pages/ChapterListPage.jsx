@@ -51,7 +51,7 @@ export default function ChapterListPage() {
   }
 
   return (
-    <div className="app-page pb-6">
+    <div className="app-page pb-3 lg:pb-6">
       <ScreenHeader
         title={subject?.name ?? 'Chapters'}
         subtitle={subject ? `${subject.percent}% complete` : undefined}

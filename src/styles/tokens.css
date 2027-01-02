@@ -212,3 +212,15 @@
     top: calc(50% - 28px);
   }
 }
+
+/* White cards sit on a near-white page and look flat without an edge. The edge is drawn as a
+   ring in the shadow, so no card changes size. Cards with their own `border` keep it. */
+.bg-white.shadow-sm:not(.border),
+.bg-white.rounded-2xl:not(.border) {
+  box-shadow:
+    0 0 0 1px #e2e8f0,
+    0 1px 3px 0 rgb(15 23 42 / 0.06);
+}
+.bg-white.border.border-slate-100 {
+  border-color: #e2e8f0;
+}

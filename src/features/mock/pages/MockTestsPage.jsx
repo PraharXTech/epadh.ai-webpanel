@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
+import FilterBar from '@/components/common/FilterBar';
 import ScreenHeader from '@/components/common/ScreenHeader';
 import ScreenLoader from '@/components/common/ScreenLoader';
 import ErrorState from '@/components/feedback/ErrorState';
@@ -64,6 +65,9 @@ export default function MockTestsPage() {
   const [round, setRound] = useState(0); // bumped by Retry to load again
   const [category, setCategory] = useState('all');
   const [sort, setSort] = useState('latest');
+  const [query, setQuery] = useState('');
+  const [attempted, setAttempted] = useState('');
+  const [access, setAccess] = useState('');
 
   const examName = useSelector(selectSelectedExamLabel);
   const soleExamName = useSelector(selectSoleExamName); // for titles; null with several exams
@@ -132,6 +136,13 @@ export default function MockTestsPage() {
   );
 
   const isLocked = test => Boolean(test.premium) && !canUse('advancedMocks');
+  const needle = query.trim().toLowerCase();
+  const matches = list.filter(
+    t =>
+      (!needle || `${t.name} ${t.subtitle}`.toLowerCase().includes(needle)) &&
+      (!attempted || (attempted === 'yes') === (t.progress != null)) &&
+      (!access || (access === 'pro') === Boolean(t.premium)),
+  );
   const openTest = test =>
     isLocked(test)
       ? openPaywall('advancedMocks')
@@ -251,13 +262,45 @@ export default function MockTestsPage() {
             />
           </div>
         </div>
-        {list.length === 0 ? (
+        <FilterBar
+          className="mx-4 mb-3"
+          query={query}
+          onQuery={setQuery}
+          placeholder="Search mock tests"
+          selects={[
+            {
+              label: 'Status',
+              value: attempted,
+              onChange: setAttempted,
+              options: [
+                { id: '', label: 'Any status' },
+                { id: 'yes', label: 'Attempted' },
+                { id: 'no', label: 'Not attempted' },
+              ],
+            },
+            {
+              label: 'Access',
+              value: access,
+              onChange: setAccess,
+              options: [
+                { id: '', label: 'Free and Pro' },
+                { id: 'free', label: 'Free only' },
+                { id: 'pro', label: 'Pro only' },
+              ],
+            },
+          ]}
+        />
+        {list.length > 0 && matches.length === 0 ? (
+          <p className="px-8 pt-4 text-center text-sm text-slate-500">
+            No tests match your filters.
+          </p>
+        ) : list.length === 0 ? (
           <p className="px-8 pt-4 text-center text-sm text-slate-500">
             No tests in this category yet.
           </p>
         ) : (
           <ul className="grid grid-cols-1 gap-3 px-4 xl:grid-cols-2">
-            {list.map(t => (
+            {matches.map(t => (
               <li key={t.id} className="min-w-0">
                 <MockTestRow
                   examName={soleExamName}
@@ -274,7 +317,7 @@ export default function MockTestsPage() {
   }
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="Mock Tests"
         subtitle="Practice like the real exam"

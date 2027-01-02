@@ -7,7 +7,6 @@ import ScreenLoader from '@/components/common/ScreenLoader';
 import ErrorState from '@/components/feedback/ErrorState';
 import ExamFilterChips from '@/features/exams/components/ExamFilterChips';
 import useExamFilter from '@/features/exams/hooks/useExamFilter';
-import CategoryChips from '@/features/tests/components/CategoryChips';
 import usePaywall from '@/hooks/usePaywall';
 import { PATHS } from '@/routes/routePaths';
 import { selectSelectedExamLabel } from '@/store/selectors/examSelectors';
@@ -17,9 +16,12 @@ import {
   selectViewedPapers,
 } from '@/store/selectors/pyqSelectors';
 import PaperRow from '../components/PaperRow';
+import YearFilter from '../components/YearFilter';
 import usePyqPapers from '../hooks/usePyqPapers';
 import { toggleSavedPaper } from '../store/pyqSlice';
 import { filterPapers, PYQ_FEATURE, paperYears } from '../utils/pyq';
+
+const PAGE_SIZE = 20;
 
 // The previous-year papers uploaded for the student's exams: narrow to one exam, search,
 // filter by year, keep favourites, open the question paper (and answer key) in the viewer.
@@ -42,19 +44,12 @@ export default function PyqPapersPage() {
   const [filter, setFilter] = useState('all'); // all | saved | a year
   const [query, setQuery] = useState('');
 
-  const chips = useMemo(
-    () => [
-      { id: 'all', label: 'All' },
-      { id: 'saved', label: 'Saved' },
-      ...paperYears(papers).map(year => ({
-        id: String(year),
-        label: String(year),
-      })),
-    ],
-    [papers],
-  );
+  const [limit, setLimit] = useState(PAGE_SIZE);
+
+  const years = useMemo(() => paperYears(papers), [papers]);
   // The chosen year may disappear when the exam filter changes: fall back to All.
-  const activeFilter = chips.some(c => c.id === filter) ? filter : 'all';
+  const activeFilter =
+    filter === 'saved' || years.map(String).includes(filter) ? filter : 'all';
   const visible = useMemo(
     () => filterPapers(papers, { filter: activeFilter, query, saved }),
     [papers, activeFilter, query, saved],
@@ -96,7 +91,7 @@ export default function PyqPapersPage() {
   } else {
     body = (
       <ul className="grid grid-cols-1 gap-2 px-4 md:grid-cols-2 2xl:grid-cols-3">
-        {visible.map(paper => (
+        {visible.slice(0, limit).map(paper => (
           <li key={paper.id}>
             <PaperRow
               paper={paper}
@@ -114,7 +109,7 @@ export default function PyqPapersPage() {
   }
 
   return (
-    <div className="app-page pb-8" aria-busy={refreshing}>
+    <div className="app-page pb-3 lg:pb-8" aria-busy={refreshing}>
       <ScreenHeader
         title="Previous Year Papers"
         subtitle={
@@ -150,14 +145,26 @@ export default function PyqPapersPage() {
         />
       </div>
       <ExamFilterChips exams={exams} value={examId} onChange={setExamId} />
-      <CategoryChips
-        label="Filter papers"
-        options={chips}
+      <YearFilter
+        years={years}
         value={activeFilter}
-        onChange={setFilter}
+        onChange={id => {
+          setFilter(id);
+          setLimit(PAGE_SIZE);
+        }}
       />
 
       <div className="mt-3">{body}</div>
+      {hasData && visible.length > limit ? (
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setLimit(n => n + PAGE_SIZE)}
+            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            Show more ({visible.length - limit} left)
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

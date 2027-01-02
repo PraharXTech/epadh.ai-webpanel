@@ -93,16 +93,24 @@ describe('previous year papers', () => {
         within(chips)
           .getAllByRole('button')
           .map(b => b.textContent),
-      ).toEqual([
-        'All',
-        'Saved',
-        '2024',
-        '2023',
-        '2022',
-        '2021',
-        '2019',
+      ).toEqual(['All', 'Saved', '2024', '2023', '2022', '2021', 'More years']);
+
+      // older years are in the picker
+      await userEvent.click(
+        within(chips).getByRole('button', { name: 'More years' }),
+      );
+      const picker = screen.getByRole('dialog');
+      await userEvent.type(
+        within(picker).getByLabelText('Search years'),
         '2018',
-      ]);
+      );
+      await userEvent.click(
+        within(picker).getByRole('button', { name: '2018' }),
+      );
+      expect(
+        within(chips).getByRole('button', { name: '2018' }),
+      ).toBeInTheDocument();
+      await userEvent.click(within(chips).getByRole('button', { name: 'All' }));
 
       const titles = screen
         .getAllByRole('button', { name: /^Open / })

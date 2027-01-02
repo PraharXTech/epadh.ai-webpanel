@@ -99,7 +99,7 @@ export default function PaymentSuccessPage() {
   // A dark celebration header with the receipt card overlapping it. From 768 px the card
   // shows "What's included" and the transaction side by side.
   return (
-    <div className="relative min-h-full overflow-hidden bg-blue-50 pb-8">
+    <div className="relative min-h-full overflow-hidden bg-blue-50 pb-3 lg:pb-8">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-64 rounded-b-[50%_3rem] bg-[#2563eb]"

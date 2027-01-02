@@ -118,7 +118,7 @@ export default function OmrScanPage() {
   };
 
   return (
-    <div className="app-page pb-8" {...dropProps}>
+    <div className="app-page pb-3 lg:pb-8" {...dropProps}>
       <ScreenHeader
         title="OMR Scanner"
         subtitle="Check your answer sheet with AI"

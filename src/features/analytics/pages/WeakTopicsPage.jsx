@@ -33,7 +33,7 @@ export default function WeakTopicsPage() {
   const { openPaywall } = usePaywall();
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="Weak topics" subtitle="Lowest accuracy first" />
       <div className="px-4">
         <FeatureGate

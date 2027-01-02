@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
+import FilterBar from '@/components/common/FilterBar';
 import ScreenHeader from '@/components/common/ScreenHeader';
 import EmptyState from '@/components/feedback/EmptyState';
 import Button from '@/components/ui/Button';
@@ -52,6 +53,8 @@ export default function HistoryPage() {
   const [dateId, setDateId] = useState('all');
   const [subject, setSubject] = useState(null);
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('');
 
   const subjects = useMemo(() => practiceSubjects(practice), [practice]);
   const rows = useMemo(
@@ -66,6 +69,19 @@ export default function HistoryPage() {
       }),
     [tab, practice, mock, omr, dateId, subject],
   );
+
+  const needle = query.trim().toLowerCase();
+  // Newest first unless another order is picked.
+  const shown = rows.filter(
+    r => !needle || `${r.title} ${r.subtitle}`.toLowerCase().includes(needle),
+  );
+  if (sort === 'oldest') {
+    shown.reverse();
+  } else if (sort) {
+    shown.sort((a, b) =>
+      sort === 'high' ? b.accuracy - a.accuracy : a.accuracy - b.accuracy,
+    );
+  }
 
   const reset = fn => value => {
     fn(value);
@@ -104,7 +120,7 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="History" />
       <div className="px-4">
         <Tabs
@@ -115,6 +131,26 @@ export default function HistoryPage() {
           value={tab}
           onChange={id => reset(setTab)(id)}
           className="mb-3 max-w-lg [&>button]:min-w-0 [&>button]:px-1 [&>button]:text-center [&>button]:text-xs [&>button]:leading-4 sm:[&>button]:px-3 sm:[&>button]:text-sm"
+        />
+
+        <FilterBar
+          className="mb-3"
+          query={query}
+          onQuery={reset(setQuery)}
+          placeholder="Search history"
+          selects={[
+            {
+              label: 'Sort',
+              value: sort,
+              onChange: reset(setSort),
+              options: [
+                { id: '', label: 'Newest first' },
+                { id: 'oldest', label: 'Oldest first' },
+                { id: 'high', label: 'Highest accuracy' },
+                { id: 'low', label: 'Lowest accuracy' },
+              ],
+            },
+          ]}
         />
 
         <div className="mb-3">
@@ -150,7 +186,11 @@ export default function HistoryPage() {
           ) : null}
         </div>
 
-        {rows.length === 0 ? (
+        {rows.length > 0 && shown.length === 0 ? (
+          <p className="py-8 text-center text-sm text-slate-500">
+            No results match your filters.
+          </p>
+        ) : rows.length === 0 ? (
           <EmptyState
             icon={tab === 'omr' ? 'camera' : 'clock'}
             title="Nothing here yet"
@@ -163,7 +203,7 @@ export default function HistoryPage() {
         ) : (
           <>
             <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
-              {rows.slice(0, visible).map(item => (
+              {shown.slice(0, visible).map(item => (
                 <li key={`${item.kind}-${item.id}`} className="min-w-0">
                   <button
                     type="button"
@@ -200,12 +240,12 @@ export default function HistoryPage() {
                 </li>
               ))}
             </ul>
-            {rows.length > visible ? (
+            {shown.length > visible ? (
               <div className="mt-4 flex justify-center">
                 <Button
                   variant="outline"
                   onClick={() => setVisible(v => v + PAGE_SIZE)}>
-                  {`Show more (${rows.length - visible} left)`}
+                  {`Show more (${shown.length - visible} left)`}
                 </Button>
               </div>
             ) : null}

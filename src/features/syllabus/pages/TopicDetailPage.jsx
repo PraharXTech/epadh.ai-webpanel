@@ -186,7 +186,7 @@ export default function TopicDetailPage() {
   const siblings = found?.chapter.topics ?? [];
 
   return (
-    <div className="app-page pb-6" {...touchProps}>
+    <div className="app-page pb-3 lg:pb-6" {...touchProps}>
       <ScreenHeader
         title={topic?.name ?? 'Topic'}
         subtitle={

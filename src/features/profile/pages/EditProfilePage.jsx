@@ -65,7 +65,7 @@ export default function EditProfilePage() {
   };
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="Edit profile"
         subtitle="Keep your details up to date"

@@ -71,7 +71,7 @@ export default function MembershipPage() {
   }, []);
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="Membership"
         right={
@@ -109,12 +109,16 @@ export default function MembershipPage() {
         </div>
       ) : null}
 
-      <div className="mx-auto max-w-2xl lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-6 lg:px-4">
-        <div>
+      <div className="mx-auto max-w-2xl lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4 lg:px-4">
+        <div className="lg:contents">
           <section
             aria-label={pro ? 'Your plan' : 'Go Pro'}
-            className="relative mx-4 mb-4 overflow-hidden rounded-3xl bg-sky-100 lg:mx-0">
-            <img src={herobanner} alt="" className="block h-auto w-full" />
+            className="relative mx-4 mb-4 overflow-hidden rounded-3xl bg-sky-100 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:mb-0">
+            <img
+              src={herobanner}
+              alt=""
+              className="block h-32 w-full object-cover sm:h-40"
+            />
             <div className="p-3 sm:p-6">
               <div>
                 <h2 className="text-base leading-6 font-extrabold text-slate-900">
@@ -159,7 +163,9 @@ export default function MembershipPage() {
           </section>
 
           {!pro ? (
-            <section aria-label="Plans" className="mx-4 mb-4 lg:mx-0">
+            <section
+              aria-label="Plans"
+              className="mx-4 mb-4 lg:col-start-1 lg:row-start-2 lg:mx-0">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold text-slate-700">
                   Choose a Plan
@@ -233,24 +239,24 @@ export default function MembershipPage() {
           ) : null}
         </div>
 
-        <div>
-          <h2 className="mx-4 mb-2 text-sm font-bold text-slate-700 lg:mx-0">
+        <div className="mx-4 flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm lg:col-start-2 lg:row-start-1 lg:mx-0">
+          <h2 className="px-2 py-3 text-sm font-bold text-slate-700 sm:px-4">
             Plan Comparison
           </h2>
-          <div className="mx-4 lg:mx-0">
+          <div className="flex-1">
             <ComparisonTable />
           </div>
-
-          <Link
-            to={PATHS.paymentHistory}
-            className="mx-4 mt-4 flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm hover:bg-slate-50 lg:mx-0">
-            <AppIcon name="file-text" size={18} color="#475569" />
-            <span className="ml-3 flex-1 text-sm font-semibold text-slate-700">
-              View Payment History
-            </span>
-            <AppIcon name="chevron-right" size={16} color="#94a3b8" />
-          </Link>
         </div>
+
+        <Link
+          to={PATHS.paymentHistory}
+          className="mx-4 mt-4 flex items-center rounded-2xl bg-white px-4 py-3 shadow-sm hover:bg-slate-50 lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mt-0 lg:self-start">
+          <AppIcon name="file-text" size={18} color="#475569" />
+          <span className="ml-3 flex-1 text-sm font-semibold text-slate-700">
+            View Payment History
+          </span>
+          <AppIcon name="chevron-right" size={16} color="#94a3b8" />
+        </Link>
       </div>
     </div>
   );

@@ -13,7 +13,7 @@ const sectionId = index => `section-${index + 1}`;
 
 export default function LegalDocument({ doc, icon }) {
   return (
-    <article className="app-page pb-8">
+    <article className="app-page pb-3 lg:pb-8">
       <ScreenHeader title={doc.title} />
       <div className="px-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 xl:grid-cols-[15rem_minmax(0,52rem)_16rem]">
         <nav

@@ -81,7 +81,7 @@ export default function HomePage() {
   const refreshing = status === 'loading'; // a silent background refresh shows nothing
 
   return (
-    <div className="app-page pb-28 lg:pb-10" aria-busy={refreshing}>
+    <div className="app-page pb-2 lg:pb-4" aria-busy={refreshing}>
       {status === 'failed' ? (
         <NoticeBanner
           message="Couldn't refresh. Showing your saved data."

@@ -84,7 +84,7 @@ export default function PracticeResultPage() {
   };
 
   return (
-    <div className="app-page pb-6">
+    <div className="app-page pb-3 lg:pb-6">
       <ScreenHeader
         title="Result"
         subtitle={`${result.topicName} · ${MODES[result.mode].label}`}
@@ -95,12 +95,12 @@ export default function PracticeResultPage() {
           mx-4, which spaces the columns). */}
       <div className="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
         <div>
-          <div className="mx-4 flex flex-col items-center rounded-2xl bg-blue-600 px-4 py-6">
-            <AppIcon name="trophy" size={28} color="#fde68a" />
-            <p className="mt-2 text-4xl font-extrabold text-white">
+          <div className="mx-4 flex flex-col items-center rounded-2xl bg-blue-600 px-4 py-4 sm:py-6">
+            <AppIcon name="trophy" size={24} color="#fde68a" />
+            <p className="mt-1 text-3xl font-extrabold text-white sm:mt-2 sm:text-4xl">
               {`${result.score}/${result.total}`}
             </p>
-            <p className="mt-1 text-sm text-blue-100">
+            <p className="mt-1 text-xs text-blue-100 sm:text-sm">
               {`Accuracy ${result.accuracy}% · ${formatDuration(result.timeSpentSec)}`}
             </p>
           </div>
@@ -119,17 +119,17 @@ export default function PracticeResultPage() {
             />
           </div>
 
-          <div className="mx-4 mt-4 flex gap-2">
+          <div className="mx-4 mt-3 flex gap-2 sm:mt-4">
             {missed > 0 ? (
               <Button
-                className="flex-1 bg-amber-500 hover:bg-amber-600"
+                className="flex-1 bg-amber-500 px-2! text-xs! whitespace-nowrap hover:bg-amber-600 sm:text-sm!"
                 onClick={retry}>
                 {`Retry ${missed} missed`}
               </Button>
             ) : null}
             <Button
               variant="outline"
-              className="flex-1"
+              className="flex-1 px-2! text-xs! whitespace-nowrap sm:text-sm!"
               onClick={() => {
                 const topicId = result.topicId;
                 dispatch(clearResult());
@@ -207,8 +207,8 @@ export default function PracticeResultPage() {
         </div>
       </div>
 
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mt-4 border-t border-slate-200 bg-white px-4 pt-3 pb-4 lg:bottom-0 lg:flex lg:justify-end">
-        <Button size="lg" fullWidth className="lg:w-64" onClick={done}>
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] mt-4 border-t border-slate-200 bg-white px-4 py-2 sm:pt-3 sm:pb-4 lg:bottom-0 lg:flex lg:justify-end">
+        <Button size="md" fullWidth className="lg:w-64" onClick={done}>
           Done
         </Button>
       </div>

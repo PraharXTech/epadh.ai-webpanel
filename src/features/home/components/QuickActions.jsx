@@ -10,7 +10,8 @@ export default function QuickActions({ actions, toFor }) {
           <li key={a.id}>
             <Link
               to={toFor(a)}
-              className={`flex min-h-20 flex-col items-center justify-center rounded-2xl px-1 py-2 transition-opacity hover:opacity-80 sm:min-h-24 ${a.bg}`}>
+              style={{ borderColor: `${a.color}40` }}
+              className={`flex min-h-20 flex-col items-center justify-center rounded-2xl border px-1 py-2 transition-opacity hover:opacity-80 sm:min-h-24 ${a.bg}`}>
               <span className="mb-1.5 sm:mb-2">
                 <AppIcon name={a.icon} color={a.color} size={22} />
               </span>

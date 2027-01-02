@@ -12,15 +12,15 @@ export default function SubjectSection({
   onMenu,
 }) {
   return (
-    <section className="mt-4 px-4" aria-label={subject.name}>
+    <section className="mt-3 px-4 sm:mt-4" aria-label={subject.name}>
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center">
           <span
             aria-hidden="true"
-            className={`flex h-8 w-8 items-center justify-center rounded-full ${subject.bg}`}>
+            className={`flex h-7 w-7 items-center justify-center rounded-full sm:h-8 sm:w-8 ${subject.bg}`}>
             <AppIcon name={subject.icon} color={subject.color} size={18} />
           </span>
-          <h2 className="ml-2.5 text-sm font-bold text-slate-900">
+          <h2 className="ml-2 text-xs font-bold text-slate-900 sm:ml-2.5 sm:text-sm">
             {subject.name}
           </h2>
         </div>

@@ -9,7 +9,7 @@ export default function Sidebar({ onNavigate }) {
   return (
     <nav
       aria-label="Main"
-      className="flex h-full flex-col overflow-y-auto bg-white p-4">
+      className="flex h-full flex-col overflow-y-auto bg-white p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <div className="mb-6 px-2">
         <BrandLogo size={32} />
       </div>

@@ -25,19 +25,19 @@ export default function HeroBanner({ hero, onStart }) {
             <AppIcon name="sparkles" color="#2563eb" size={12} />
             <span className="ml-1">{hero.badge}</span>
           </p>
-          <p className="mt-2 text-base leading-6 font-extrabold text-slate-900">
+          <p className="mt-2 text-sm sm:text-base leading-6 font-extrabold text-slate-900">
             {hero.title}
             <br />
             with <span className="text-blue-600">{hero.brand}</span>
           </p>
-          <p className="mt-1 text-sm leading-5 text-slate-600">
+          <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm">
             {hero.subtitle}
           </p>
         </div>
         <button
           type="button"
           onClick={onStart}
-          className="inline-flex items-center self-start rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 sm:px-5 sm:py-2.5">
+          className="inline-flex items-center self-start rounded-full bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 sm:px-5 sm:py-2.5 sm:text-sm">
           <span className="mr-2">{hero.cta}</span>
           <AppIcon name="arrow-right" color="#ffffff" size={16} />
         </button>

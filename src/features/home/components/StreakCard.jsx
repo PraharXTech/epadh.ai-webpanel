@@ -34,7 +34,7 @@ export default function StreakCard({ streak }) {
           Streak
         </span>
       </span>
-      <span className="mt-1.5 text-base font-extrabold text-slate-900">
+      <span className="mt-1.5 text-sm sm:text-base font-extrabold text-slate-900">
         {streak.current}
         <span className="text-sm font-semibold text-slate-500">
           {' '}

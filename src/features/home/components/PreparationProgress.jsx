@@ -59,12 +59,12 @@ export default function PreparationProgress({
             size={72}
             stroke={8}
             label="Syllabus completed">
-            <span className="text-base font-bold text-slate-900">
+            <span className="text-sm sm:text-base font-bold text-slate-900">
               {percent}%
             </span>
           </Ring>
           <div className="ml-3 min-w-0 flex-1 sm:ml-4">
-            <p className="text-base font-bold text-slate-900">
+            <p className="text-sm sm:text-base font-bold text-slate-900">
               {headlineFor(percent)}
             </p>
             <p className="mt-0.5 text-sm text-slate-500">{message}</p>
@@ -82,7 +82,7 @@ export default function PreparationProgress({
                   className={`mb-1.5 flex h-8 w-8 items-center justify-center rounded-full sm:h-9 sm:w-9 ${meta.bg}`}>
                   <AppIcon name={meta.icon} size={16} color={meta.color} />
                 </span>
-                <span className="text-base font-extrabold text-slate-900">
+                <span className="text-sm sm:text-base font-extrabold text-slate-900">
                   {tile.value}
                 </span>
                 <span className="text-center text-xs leading-3 text-slate-500">

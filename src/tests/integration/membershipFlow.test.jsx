@@ -501,9 +501,9 @@ describe('membership and payments', () => {
         );
       });
       at('/membership/payments');
-      expect(await screen.findByText('Pro Monthly')).toBeInTheDocument();
-      expect(screen.getByText('₹149')).toBeInTheDocument();
-      expect(screen.getAllByRole('listitem')).toHaveLength(1);
+      const receipt = await screen.findByRole('listitem');
+      expect(within(receipt).getByText('Pro Monthly')).toBeInTheDocument();
+      expect(within(receipt).getByText('₹149')).toBeInTheDocument();
     });
 
     it('shows an empty state for a student who never paid', async () => {

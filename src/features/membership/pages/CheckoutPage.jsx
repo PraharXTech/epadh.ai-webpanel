@@ -154,7 +154,7 @@ export default function CheckoutPage() {
   const failed = checkout.status === 'failed' && !order;
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="Checkout" />
 
       <div className="px-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">

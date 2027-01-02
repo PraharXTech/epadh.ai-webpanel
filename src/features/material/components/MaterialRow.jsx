@@ -52,7 +52,7 @@ export default function MaterialRow({
 }) {
   return (
     <li
-      className={`flex items-center px-3 py-2 ${
+      className={`flex items-center px-2.5 py-2 sm:px-3 ${
         showDivider ? 'border-b border-slate-100' : ''
       }`}>
       <button
@@ -60,11 +60,11 @@ export default function MaterialRow({
         onClick={() => onPress?.(item)}
         className="flex min-w-0 flex-1 items-center rounded-lg text-left hover:bg-slate-50">
         <MaterialTypeIcon type={item.type} format={item.format} />
-        <span className="ml-2.5 min-w-0 flex-1 pr-2">
-          <span className="block text-sm leading-5 font-semibold break-words text-slate-900">
+        <span className="ml-2 min-w-0 flex-1 pr-1 sm:ml-2.5 sm:pr-2">
+          <span className="block text-xs leading-4 font-semibold sm:text-sm sm:leading-5 break-words text-slate-900">
             {item.title}
           </span>
-          <span className="mt-0.5 block text-xs text-slate-500">
+          <span className="mt-0.5 block text-[11px] leading-4 text-slate-500 sm:text-xs">
             {describeItem(item)}
           </span>
         </span>
@@ -79,7 +79,7 @@ export default function MaterialRow({
         type="button"
         onClick={() => onMenu(item)}
         aria-label={`More options for ${item.title}`}
-        className="ml-2 rounded-full p-1 hover:bg-slate-100">
+        className="ml-0.5 rounded-full p-1 hover:bg-slate-100 sm:ml-2">
         <AppIcon name="more-vertical" color="#334155" size={20} />
       </button>
     </li>
