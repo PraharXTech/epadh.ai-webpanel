@@ -20,9 +20,9 @@ export default function MaterialTypeIcon({ type, format }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${style.bg}`}>
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${style.bg}`}>
       <span
-        className={`flex h-7 w-7 items-center justify-center rounded-md ${style.badge}`}>
+        className={`flex h-6 w-6 items-center justify-center rounded-md sm:h-7 sm:w-7 ${style.badge}`}>
         {symbol ? (
           <AppIcon name={symbol} color="#ffffff" size={16} />
         ) : (

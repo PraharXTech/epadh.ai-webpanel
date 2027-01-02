@@ -77,10 +77,10 @@ export default function ExamSelectionPage({ changing = false }) {
     .filter(Boolean);
 
   // Search and list on the left, "Your selection" on the right. Below 1024 px the selection
-  // panel shrinks to the button, stuck to the bottom (above the tab bar inside the app).
+  // panel shrinks to the button, stuck to the bottom of
+  // the screen (neither route has the tab bar).
   return (
-    <div
-      className={`flex flex-col bg-white ${changing ? 'min-h-full' : 'min-h-dvh'}`}>
+    <div className="flex min-h-dvh flex-col bg-white">
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-4 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between">
           {changing ? (
@@ -153,9 +153,7 @@ export default function ExamSelectionPage({ changing = false }) {
 
           <aside
             aria-label="Your selection"
-            className={`sticky -mx-4 border-t border-slate-200 bg-white px-4 py-3 sm:-mx-6 sm:px-6 lg:top-20 lg:bottom-auto lg:mx-0 lg:rounded-xl lg:border lg:p-4 lg:shadow-sm ${
-              changing ? 'bottom-14' : 'bottom-0'
-            }`}>
+            className="sticky bottom-0 -mx-4 border-t border-slate-200 bg-white px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:top-20 lg:bottom-auto lg:mx-0 lg:rounded-xl lg:border lg:p-4 lg:shadow-sm">
             <h2 className="hidden border-l-2 border-blue-600 pl-2 text-sm font-extrabold text-slate-900 lg:block">
               Your selection
             </h2>
@@ -198,7 +196,7 @@ export default function ExamSelectionPage({ changing = false }) {
                 <AppIcon name="arrow-right" color="currentColor" size={18} />
               ) : null}
             </Button>
-            <p className="mt-2 text-center text-[11px] text-slate-400">
+            <p className="mt-1.5 text-center text-[11px] text-slate-400">
               {count > 0 ? (
                 <span className="lg:hidden">
                   {count} {count === 1 ? 'exam' : 'exams'} selected ·{' '}

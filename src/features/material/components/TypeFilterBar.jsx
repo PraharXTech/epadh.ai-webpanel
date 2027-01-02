@@ -16,14 +16,14 @@ export default function TypeFilterBar({ value, onChange }) {
             aria-pressed={active}
             style={active ? undefined : { borderColor: `${filter.color}40` }}
             onClick={() => onChange(filter.id)}
-            className={`flex h-[60px] flex-col items-center justify-center rounded-xl border transition-colors ${
+            className={`flex h-14 flex-col sm:h-[60px] items-center justify-center rounded-xl border transition-colors ${
               active
                 ? 'border-blue-500 bg-blue-50'
                 : 'bg-white hover:bg-slate-50'
             }`}>
-            <AppIcon name={filter.icon} color={filter.color} size={22} />
+            <AppIcon name={filter.icon} color={filter.color} size={20} />
             <span
-              className={`mt-1.5 text-xs break-words ${
+              className={`mt-1 text-xs break-words sm:mt-1.5 ${
                 active
                   ? 'font-bold text-slate-900'
                   : 'font-medium text-slate-700'
