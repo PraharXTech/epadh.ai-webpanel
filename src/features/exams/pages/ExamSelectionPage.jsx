@@ -81,7 +81,7 @@ export default function ExamSelectionPage({ changing = false }) {
   return (
     <div
       className={`flex flex-col bg-white ${changing ? 'min-h-full' : 'min-h-dvh'}`}>
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 pt-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-4 sm:px-6 lg:px-8">
         <div className="mb-3 flex items-center justify-between">
           {changing ? (
             <button
@@ -111,7 +111,7 @@ export default function ExamSelectionPage({ changing = false }) {
           your learning.
         </p>
 
-        <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-5 lg:pb-8">
+        <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-5 lg:pb-8">
           <div className="min-w-0 flex-1">
             <TextField
               label="Search exams"

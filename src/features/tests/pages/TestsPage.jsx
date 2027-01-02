@@ -314,7 +314,7 @@ export default function TestsPage() {
   const sheetSelect = isSort ? setSort : setStatusFilter;
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <div className="flex items-start justify-between gap-3 px-4 pt-2 pb-1">
         <div className="min-w-0 flex-1">
           <h1 className="text-base font-extrabold text-slate-900">Tests</h1>

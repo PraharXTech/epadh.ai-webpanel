@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import AppIcon from '@/components/common/AppIcon';
+import FilterBar from '@/components/common/FilterBar';
 import NoticeBanner from '@/components/common/NoticeBanner';
 import ScreenHeader from '@/components/common/ScreenHeader';
 import ScreenLoader from '@/components/common/ScreenLoader';
@@ -21,7 +22,12 @@ import {
   markAllRead,
   openNotification,
 } from '../store/notificationsSlice';
-import { FILTERS, applyFilter, groupByDay } from '../utils/notifications';
+import {
+  FILTERS,
+  TYPE_FILTERS,
+  applyFilter,
+  groupByDay,
+} from '../utils/notifications';
 
 // Notification centre (mobile plan.md 5.19): what the server and the app have told the
 // student, newest first, grouped by day. Clicking one marks it read and opens its page (the
@@ -34,15 +40,23 @@ export default function NotificationsPage() {
   const status = useSelector(selectNotificationsStatus);
   const unread = useSelector(selectUnreadNotificationCount);
   const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
+  const [type, setType] = useState('');
 
   useEffect(() => {
     dispatch(fetchNotifications());
   }, [dispatch]);
 
-  const sections = useMemo(
-    () => groupByDay(applyFilter(items, filter)),
-    [items, filter],
-  );
+  const sections = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const matches = applyFilter(items, filter).filter(
+      n =>
+        (!type || n.type === type) &&
+        (!needle || `${n.title} ${n.body}`.toLowerCase().includes(needle)),
+    );
+    return groupByDay(matches);
+  }, [items, filter, query, type]);
+  const filtering = Boolean(query || type);
 
   const open = item => {
     dispatch(openNotification(item.id));
@@ -70,7 +84,7 @@ export default function NotificationsPage() {
   const loadingFirst = status === 'loading' && items.length === 0;
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="Notifications"
         subtitle={unread > 0 ? `${unread} unread` : 'You are all caught up'}
@@ -118,6 +132,22 @@ export default function NotificationsPage() {
       ) : null}
 
       <div className="px-4">
+        {items.length > 0 ? (
+          <FilterBar
+            className="mb-3"
+            query={query}
+            onQuery={setQuery}
+            placeholder="Search notifications"
+            selects={[
+              {
+                label: 'Type',
+                value: type,
+                onChange: setType,
+                options: TYPE_FILTERS,
+              },
+            ]}
+          />
+        ) : null}
         <div
           role="group"
           aria-label="Show"
@@ -140,9 +170,11 @@ export default function NotificationsPage() {
               <AppIcon name="bell" size={24} color="#94a3b8" />
             </span>
             <p className="mt-3 max-w-sm text-sm text-slate-500">
-              {filter === 'unread'
-                ? 'No unread notifications.'
-                : 'No notifications yet. Reminders, new tests and payment updates show up here.'}
+              {filtering
+                ? 'No notifications match your filters.'
+                : filter === 'unread'
+                  ? 'No unread notifications.'
+                  : 'No notifications yet. Reminders, new tests and payment updates show up here.'}
             </p>
           </div>
         ) : (

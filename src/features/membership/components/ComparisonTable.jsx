@@ -59,11 +59,11 @@ function Cell({ value, isPro }) {
 // Free versus Pro, one feature per row.
 export default function ComparisonTable() {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
-      <table className="w-full border-collapse text-left">
+    <div className="h-full">
+      <table className="h-full w-full border-collapse text-left">
         <caption className="sr-only">Free and Pro plans compared</caption>
         <thead>
-          <tr className="border-b border-slate-100 bg-slate-50">
+          <tr className="border-y border-slate-100 bg-slate-50">
             <th
               scope="col"
               className="px-2 py-2.5 text-xs font-bold text-slate-500 uppercase sm:px-4">

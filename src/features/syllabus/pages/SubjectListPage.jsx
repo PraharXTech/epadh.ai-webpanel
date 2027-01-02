@@ -87,7 +87,7 @@ export default function SubjectListPage() {
   }
 
   return (
-    <div className="app-page pb-6" aria-busy={refreshing}>
+    <div className="app-page pb-3 lg:pb-6" aria-busy={refreshing}>
       <div className="flex items-center justify-between px-4 pt-2 pb-3">
         <h1 className="text-base font-extrabold text-slate-900">Syllabus</h1>
         <button

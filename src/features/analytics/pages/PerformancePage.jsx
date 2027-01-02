@@ -29,7 +29,7 @@ export default function PerformancePage() {
   const hours = Math.round((perf.studySeconds / 3600) * 10) / 10;
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="Performance" />
       <div className="px-4">
         <div
@@ -47,7 +47,7 @@ export default function PerformancePage() {
         </div>
 
         {perf.tests === 0 ? (
-          <p className="mb-3 rounded-2xl bg-white p-4 text-sm text-slate-600 shadow-sm">
+          <p className="mb-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
             No tests in this period yet. Take a practice test or a mock and your
             numbers will show here.
           </p>
@@ -76,7 +76,7 @@ export default function PerformancePage() {
           aria-label={`Study minutes per day: ${perf.activity
             .map(a => `${a.label} ${a.minutes}`)
             .join(', ')}`}
-          className="flex items-end rounded-2xl bg-white px-3 pt-4 pb-3 shadow-sm">
+          className="flex items-end rounded-2xl border border-slate-200 bg-white px-3 pt-4 pb-3 shadow-sm">
           {perf.activity.map(a => (
             <div key={a.day} className="flex flex-1 flex-col items-center">
               <span className="mb-1 h-4 text-xs text-slate-400">
@@ -108,7 +108,7 @@ export default function PerformancePage() {
           <div className="grid grid-cols-1 gap-x-4 lg:grid-cols-2">
             <section>
               <Heading>Subjects</Heading>
-              <div className="rounded-2xl bg-white px-4 py-2 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 bg-white px-4 py-2 shadow-sm">
                 {perf.subjects.length === 0 ? (
                   <p className="py-3 text-sm text-slate-500">
                     Nothing to rank yet.
@@ -128,7 +128,7 @@ export default function PerformancePage() {
 
             <section>
               <Heading>Strong topics</Heading>
-              <div className="rounded-2xl bg-white px-4 py-2 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 bg-white px-4 py-2 shadow-sm">
                 {perf.strongTopics.length === 0 ? (
                   <p className="py-3 text-sm text-slate-500">
                     Keep practising: topics at 80% or more show here.

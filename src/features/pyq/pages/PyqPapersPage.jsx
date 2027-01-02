@@ -114,7 +114,7 @@ export default function PyqPapersPage() {
   }
 
   return (
-    <div className="app-page pb-8" aria-busy={refreshing}>
+    <div className="app-page pb-3 lg:pb-8" aria-busy={refreshing}>
       <ScreenHeader
         title="Previous Year Papers"
         subtitle={

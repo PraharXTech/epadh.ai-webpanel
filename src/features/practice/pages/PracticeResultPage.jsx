@@ -84,7 +84,7 @@ export default function PracticeResultPage() {
   };
 
   return (
-    <div className="app-page pb-6">
+    <div className="app-page pb-3 lg:pb-6">
       <ScreenHeader
         title="Result"
         subtitle={`${result.topicName} · ${MODES[result.mode].label}`}

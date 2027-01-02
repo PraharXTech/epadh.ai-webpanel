@@ -51,7 +51,7 @@ export default function TopicListPage() {
   }
 
   return (
-    <div className="app-page pb-6">
+    <div className="app-page pb-3 lg:pb-6">
       <ScreenHeader
         title={chapter?.name ?? 'Topics'}
         subtitle={

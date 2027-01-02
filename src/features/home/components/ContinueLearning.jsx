@@ -15,7 +15,7 @@ function ContinueCard({ item, onContinue }) {
         <p className="text-xs font-bold tracking-wide text-amber-600 uppercase">
           {item.typeLabel}
         </p>
-        <p className="text-base font-bold break-words text-slate-900">
+        <p className="text-sm sm:text-base font-bold break-words text-slate-900">
           {item.title}
         </p>
         <p className="text-xs leading-4 break-words text-slate-500">
@@ -58,7 +58,7 @@ export default function ContinueLearning({ items, onContinue, onBrowse }) {
         <ContinueCard item={item} onContinue={onContinue} />
       ) : (
         <div className="flex-1 rounded-2xl bg-white p-4 shadow-sm">
-          <p className="text-base font-bold text-slate-900">
+          <p className="text-sm sm:text-base font-bold text-slate-900">
             Nothing to continue yet
           </p>
           <p className="mt-1 text-xs text-slate-500">

@@ -159,6 +159,7 @@ export default function DateField({
   min,
   error,
   placeholder = 'Select a date',
+  compact = false, // a short filter box with its label only for screen readers
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -172,13 +173,17 @@ export default function DateField({
     <div>
       <label
         htmlFor={id}
-        className="mb-1 ml-1 block text-sm font-medium text-slate-700">
+        className={
+          compact
+            ? 'sr-only'
+            : 'mb-1 ml-1 block text-sm font-medium text-slate-700'
+        }>
         {label}
       </label>
       <div
-        className={`flex h-14 items-center rounded-2xl border bg-white px-5 focus-within:ring-2 focus-within:ring-blue-200 ${
-          error ? 'border-red-400' : 'border-slate-200'
-        }`}>
+        className={`flex items-center border bg-white focus-within:ring-2 focus-within:ring-blue-200 ${
+          compact ? 'h-10 rounded-xl px-3' : 'h-14 rounded-2xl px-5'
+        } ${error ? 'border-red-400' : 'border-slate-200'}`}>
         <button
           id={id}
           type="button"
@@ -186,11 +191,15 @@ export default function DateField({
           aria-describedby={error ? `${id}-error` : `${id}-value`}
           onClick={() => setOpen(true)}
           className="flex h-full min-w-0 flex-1 items-center text-left outline-none">
-          <AppIcon name="calendar" color="#64748b" size={20} />
+          <AppIcon name="calendar" color="#64748b" size={compact ? 15 : 20} />
           <span
             id={`${id}-value`}
             className={`ml-3 flex-1 ${
-              value ? 'text-base text-slate-900' : 'text-sm text-slate-400'
+              compact
+                ? 'text-xs text-slate-700'
+                : value
+                  ? 'text-base text-slate-900'
+                  : 'text-sm text-slate-400'
             }`}>
             {value ? shortDate(value) : placeholder}
           </span>

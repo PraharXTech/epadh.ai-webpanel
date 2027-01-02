@@ -66,7 +66,7 @@ export default function StreakPage() {
   );
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="Streak" subtitle="Your study activity" />
 
       {/* From 1024 px: streak, totals and heatmap left; study time and history right (the

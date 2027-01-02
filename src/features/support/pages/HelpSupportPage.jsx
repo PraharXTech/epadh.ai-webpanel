@@ -64,7 +64,7 @@ export default function HelpSupportPage() {
   }, [query, searching, category]);
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="Help & support"
         subtitle="Answers and ways to reach us"

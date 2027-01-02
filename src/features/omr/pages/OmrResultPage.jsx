@@ -54,7 +54,7 @@ export default function OmrResultPage() {
   }
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="OMR Result"
         subtitle={result?.testName ?? 'Your scanned answer sheet'}

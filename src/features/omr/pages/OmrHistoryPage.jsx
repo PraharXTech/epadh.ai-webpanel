@@ -39,7 +39,7 @@ export default function OmrHistoryPage() {
     );
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="OMR History" subtitle="Your scanned answer sheets" />
       <div className="px-4">
         {history.length > 0 ? (

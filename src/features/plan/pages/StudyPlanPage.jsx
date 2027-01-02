@@ -76,7 +76,7 @@ export default function StudyPlanPage() {
   const { openPaywall } = usePaywall();
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader
         title="Study plan"
         subtitle={pro ? 'Personal planner' : 'Basic daily plan'}

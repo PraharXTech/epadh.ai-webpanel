@@ -55,7 +55,7 @@ export default function DeleteAccountPage() {
   };
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="Delete account" />
       <form
         noValidate

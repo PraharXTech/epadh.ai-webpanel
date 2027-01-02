@@ -6,7 +6,7 @@ export default function MotivationBanner({ message }) {
       <span className="mr-2 shrink-0 sm:mr-3" aria-hidden="true">
         <AppIcon name="trophy" color="#15803d" size={18} />
       </span>
-      <p className="text-sm leading-4 font-semibold text-green-800">
+      <p className="text-xs leading-4 font-semibold text-green-800 sm:text-sm">
         {message}
       </p>
     </aside>

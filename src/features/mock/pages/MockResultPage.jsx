@@ -92,7 +92,7 @@ export default function MockResultPage() {
   });
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title="Result" subtitle={result.testName} onBack={done} />
 
       {/* From 1024 px: score, rank and sections left, solutions right (the blocks keep their

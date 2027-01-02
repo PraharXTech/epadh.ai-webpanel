@@ -112,7 +112,7 @@ export default function MockInstructionsPage() {
   ];
 
   return (
-    <div className="app-page pb-8">
+    <div className="app-page pb-3 lg:pb-8">
       <ScreenHeader title={test.name} subtitle={test.subtitle} />
 
       {/* From 1024 px: the test at a glance left, rules and Start right (the blocks keep

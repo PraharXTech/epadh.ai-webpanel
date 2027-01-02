@@ -12,6 +12,18 @@ export const TYPE_STYLES = {
   info: { icon: 'bell', color: '#475569', bg: 'bg-slate-100' },
 };
 
+export const TYPE_FILTERS = [
+  { id: '', label: 'All types' },
+  { id: 'new_mock', label: 'Mock tests' },
+  { id: 'plan', label: 'Study plan' },
+  { id: 'streak', label: 'Streak' },
+  { id: 'result', label: 'Results' },
+  { id: 'payment', label: 'Payments' },
+  { id: 'expiry', label: 'Plan expiry' },
+  { id: 'offer', label: 'Offers' },
+  { id: 'info', label: 'General' },
+];
+
 export const styleOf = type => TYPE_STYLES[type] ?? TYPE_STYLES.info;
 
 export const FILTERS = [
